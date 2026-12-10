@@ -100,7 +100,16 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
 .tag{display:inline-block;font-size:10px;line-height:1.5;border-radius:20px;background:var(--soft);padding:2px 8px;color:var(--green);margin:2px 3px 2px 0;white-space:nowrap}
 .intro{font-size:15px;line-height:1.65}
 .meta{font-size:11px;letter-spacing:.015em}
-@media(max-width:760px){.paper{padding:21px 18px;font-size:14.5px}.paper h2{font-size:21px;margin-top:25px}.paper h3{font-size:16px;margin-top:20px}.paper p{font-size:14.5px}.paper li{font-size:14px}.paper td,.paper th{padding:9px 10px}.intro{font-size:14px}}
+.paper li{margin:8px 0}
+.paper p{max-width:78ch}
+.paper .fact-break{display:block;margin-top:3px}
+.paper td .fact-break,.paper th .fact-break{margin-top:2px}
+.paper.mcq-review{font-size:14px}
+.paper.mcq-review ol{columns:2;column-gap:32px;padding-left:27px}
+.paper.mcq-review ol>li{break-inside:avoid;padding:8px 9px 9px 3px;margin:0 0 6px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.62}
+.paper.mcq-review ol>li::marker{font-size:12px;color:var(--green);font-weight:850}
+.paper.mcq-review .tag{font-size:9.5px}
+@media(max-width:760px){.paper.mcq-review ol{columns:1;column-gap:0}.paper.mcq-review ol>li{font-size:13.5px;padding:8px 4px 9px 2px}.paper{padding:21px 18px;font-size:14.5px}.paper h2{font-size:21px;margin-top:25px}.paper h3{font-size:16px;margin-top:20px}.paper p{font-size:14.5px}.paper li{font-size:14px}.paper td,.paper th{padding:9px 10px}.intro{font-size:14px}}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}.progress{height:4px;background:var(--line);margin-top:12px;border-radius:9px;overflow:hidden}.bar{height:100%;background:var(--green);width:0;transition:width .2s}
 .progress-text{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:7px}.complete-row{display:flex;justify-content:flex-end;margin-top:14px}
 @media(max-width:760px){.top{padding:0 16px}.wrap{margin:29px auto 45px}.nav .btn{padding:8px 10px}.side{padding:19px 15px}.tree{margin-top:17px}.lesson-list{max-height:55vh;overflow:auto}} 
@@ -545,6 +554,35 @@ function renderNav(){
   return topicCount+" topics · "+trackableLessons.length+" headings";
  }
 }
+function formatLessonMarkup(markup){
+ const template=document.createElement('template');
+ template.innerHTML=markup;
+ const targets=template.content.querySelectorAll('li,p,td,th');
+ targets.forEach(element=>{
+  const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
+  const nodes=[];let node;
+  while((node=walker.nextNode())){
+   if(node.parentElement&&node.parentElement.closest('.tag,.reader-highlight'))continue;
+   if(node.nodeValue.includes('; '))nodes.push(node);
+  }
+  nodes.forEach(textNode=>{
+   const parts=textNode.nodeValue.split('; ');
+   if(parts.length<2||!textNode.parentNode)return;
+   const fragment=document.createDocumentFragment();
+   parts.forEach((part,index)=>{
+    if(index)fragment.append(document.createTextNode(';'));
+    fragment.append(document.createTextNode(part));
+    if(index<parts.length-1){
+     const br=document.createElement('br');
+     br.className='fact-break';
+     fragment.append(br);
+    }
+   });
+   textNode.parentNode.replaceChild(fragment,textNode);
+  });
+ });
+ return template.innerHTML;
+}
 function render(){
  const d=lessons[current],trackable=isTrackable(d),doneCount=trackableLessons.filter(lesson=>completed.has(lesson.id)).length;
  selectedWebText="";hideSelectionMenu();
@@ -552,7 +590,10 @@ function render(){
  $("crumb").textContent="COMMUNITY MEDICINE / BLOCK "+d.block;
  $("eyebrow").textContent="BLOCK "+d.block+" · "+d.chapter;
  $("title").textContent=d.title;$("intro").textContent=d.intro;$("lo").textContent=d.lo;$("pagecount").textContent="Heading "+(current+1)+" of "+lessons.length;
- $("lesson").innerHTML=savedHighlights[d.id]||d.body;$("count").textContent=(current+1)+" / "+lessons.length;
+ const mcqReview=/High-Yield MCQ Review/i.test(d.title);
+ $("lesson").classList.toggle("mcq-review",mcqReview);
+ $("lesson").innerHTML=formatLessonMarkup(savedHighlights[d.id]||d.body);
+ $("count").textContent=(current+1)+" / "+lessons.length;
  $("penCanvas").classList.toggle("drawing",penMode);$("penCanvas").style.pointerEvents=penMode?"auto":"none";
  $("penToggle").classList.toggle("active",penMode);$("penToggle").setAttribute("aria-pressed",String(penMode));
  $("highlightToggle").classList.toggle("active",highlightMode);$("highlightToggle").setAttribute("aria-pressed",String(highlightMode));
