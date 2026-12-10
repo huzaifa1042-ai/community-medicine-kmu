@@ -61,21 +61,14 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
 @media(max-width:760px){.top{padding:0 16px}.wrap{margin:29px auto 45px}.nav .btn{padding:8px 10px}.side{padding:19px 15px}.tree{margin-top:17px}.lesson-list{max-height:55vh;overflow:auto}} 
 
 /* Study tools */
-.study-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
-.tool-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;border-radius:10px;font:600 12px system-ui,sans-serif;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
+.study-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.tool-hint{font-size:11px;color:var(--muted);margin-right:auto}
+.tool-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;border-radius:10px;font:600 12px system-ui,sans-serif;cursor:pointer;transition:background .16s,border-color .16s}
 .tool-btn:hover{background:var(--soft);border-color:color-mix(in srgb,var(--green) 30%,var(--line))}
 .tool-btn.active{background:var(--soft);border-color:var(--green);color:var(--green);box-shadow:0 0 0 2px color-mix(in srgb,var(--green) 10%,transparent)}
 .tool-icon{font-size:16px;line-height:1}
 .tool-panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin:0 0 14px;box-shadow:var(--shadow)}
-.tool-panel[hidden]{display:none}
-.search-row{display:flex;gap:8px;align-items:center}
-.search-input{width:100%;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:var(--ink);font:inherit;font-size:13px;outline:none}
-.search-input:focus{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 12%,transparent)}
-.search-results{display:grid;gap:5px;margin-top:9px;max-height:245px;overflow:auto}
-.search-result{border:0;background:transparent;text-align:left;padding:9px 10px;border-radius:8px;cursor:pointer;color:var(--ink);font:inherit}
-.search-result:hover{background:var(--soft)}
-.search-result strong{display:block;color:var(--green);font-size:12px}
-.search-result span{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:2px}
+.tool-panel[hidden],[hidden]{display:none!important}
 .tool-caption{color:var(--muted);font-size:11px;margin:0 0 8px}
 .palette-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .palette-label{font-size:11px;color:var(--muted);margin-right:3px}
@@ -95,8 +88,13 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
 .hl-sage{background:linear-gradient(transparent 53%,rgba(169,203,183,.52) 53%);border-bottom:1px solid rgba(74,133,97,.56)}
 .hl-rose{background:linear-gradient(transparent 53%,rgba(233,183,189,.50) 53%);border-bottom:1px solid rgba(180,103,116,.56)}
 .hl-lilac{background:linear-gradient(transparent 53%,rgba(201,188,232,.56) 53%);border-bottom:1px solid rgba(132,108,183,.58)}
-.search-hit{background:rgba(243,190,82,.38);border-radius:3px;box-shadow:0 0 0 1px rgba(190,139,44,.18)}
-@media(max-width:600px){.study-tools{gap:6px}.tool-btn{padding:8px 10px;font-size:11px}.tool-panel{padding:10px}.search-row{align-items:stretch}.pen-options{gap:9px}.paper-stage .paper{min-height:280px}}
+.selection-menu{position:fixed;z-index:120;width:min(285px,calc(100vw - 20px));padding:7px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.18);color:var(--ink)}
+.selection-menu-preview{padding:7px 9px 8px;color:var(--muted);font-size:11px;line-height:1.45;border-bottom:1px solid var(--line);margin-bottom:5px;overflow-wrap:anywhere}
+.selection-menu button{display:flex;align-items:center;gap:9px;width:100%;padding:10px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:600 12px system-ui,sans-serif;text-align:left;cursor:pointer}
+.selection-menu button span:last-child{margin-left:auto;color:var(--muted)}
+.selection-menu button:hover,.selection-menu button:focus-visible{outline:none;background:var(--soft);color:var(--green)}
+#storageStatus{margin:4px 0 10px}
+@media(max-width:600px){.study-tools{gap:7px}.tool-hint{width:100%;margin:0 0 2px}.tool-btn{padding:8px 10px;font-size:11px}.tool-panel{padding:10px}.pen-options{gap:9px}.paper-stage .paper{min-height:280px}}
 
 @media(prefers-reduced-motion:reduce){.side,.drawer-backdrop{transition:none}}
 </style>
@@ -124,13 +122,14 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
     <p class="intro" id="intro"></p>
     <div class="meta"><span id="lo"></span><span id="pagecount"></span></div>
     <div class="study-tools" aria-label="Study tools">
-      <button class="tool-btn" id="searchToggle" type="button" aria-expanded="false"><span class="tool-icon">⌕</span> Search</button>
+      <span class="tool-hint">Select text and right-click to search the web.</span>
       <button class="tool-btn" id="highlightToggle" type="button" aria-pressed="false"><span class="tool-icon">▰</span> Highlighter</button>
       <button class="tool-btn" id="penToggle" type="button" aria-pressed="false"><span class="tool-icon">✎</span> Pen</button>
     </div>
-    <div class="tool-panel" id="searchPanel" hidden>
-      <div class="search-row"><input class="search-input" id="searchInput" type="search" placeholder="Search all Block K headings and notes…" autocomplete="off"><button class="pen-action" id="clearSearch" type="button">Clear</button></div>
-      <div class="search-results" id="searchResults"></div>
+    <p class="tool-caption" id="storageStatus" role="status" aria-live="polite" hidden></p>
+    <div class="selection-menu" id="selectionMenu" role="menu" aria-label="Selected text actions" hidden>
+      <div class="selection-menu-preview" id="selectionPreview"></div>
+      <button type="button" id="searchWebAction" role="menuitem"><span>⌕</span><span>Search the web for this text</span><span>↗</span></button>
     </div>
     <div class="tool-panel" id="highlightPanel" hidden>
       <p class="tool-caption">Select the text by dragging across it. Release to apply the highlight.</p>
@@ -159,7 +158,7 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
       <article class="paper" id="lesson"></article>
       <canvas class="pen-canvas" id="penCanvas" aria-label="Freehand pen layer"></canvas>
     </div>
-    <div class="complete-row"><button class="btn subtle" id="mark" type="button">Mark heading complete ✓</button></div>
+    <div class="complete-row" id="completeRow"><button class="btn subtle" id="mark" type="button">Mark heading complete ✓</button></div>
     <div class="nav">
       <button class="btn" id="prev" type="button">← Previous</button>
       <span class="muted small" id="count"></span>
@@ -206,13 +205,71 @@ const lessons = [
 {block:"L",chapter:"Content pending",title:"Block L · Content Pending",lo:"Add your Block L notes when ready",intro:"The Block L area is reserved for the chapters and headings from your source notes.",body:"<p>Block L content has not been added yet. When you provide its notes, it will be organised into chapters and individual heading pages here.</p>"}
 ];
 const $=id=>document.getElementById(id);
-const completed=new Set(JSON.parse(localStorage.getItem("cm-completed")||"[]"));
-let current=Math.min(Number(localStorage.getItem("cm-current")||0),lessons.length-1);
-function readLocalObject(key){try{return JSON.parse(localStorage.getItem(key)||"{}")||{};}catch{return {};}}
-const savedHighlights=readLocalObject("cm-reader-highlights");
-const penStrokes=readLocalObject("cm-pen-strokes");
-let highlightMode=false,penMode=false,highlightColor="sun",penColor="#315d49",penWidth=2.5,searchTerm="";
+
+function readJSON(key,fallback){
+ try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw);}
+ catch{return fallback;}
+}
+function readText(key,fallback){
+ try{const raw=localStorage.getItem(key);return raw===null?fallback:raw;}
+ catch{return fallback;}
+}
+function showStorageStatus(message){
+ const el=$("storageStatus");
+ if(!el)return;
+ el.textContent=message||"";
+ el.hidden=!message;
+}
+function writeJSON(key,value){
+ try{localStorage.setItem(key,JSON.stringify(value));return true;}
+ catch(error){
+  showStorageStatus("Your browser could not save this annotation. Its local storage may be full. Clear some pen marks or browser site data, then try again.");
+  return false;
+ }
+}
+function writeText(key,value){
+ try{localStorage.setItem(key,String(value));return true;}
+ catch{return false;}
+}
+function slug(value){
+ return String(value).normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+}
+lessons.forEach(lesson=>{
+ lesson.id="block-"+slug(lesson.block)+"-"+slug(lesson.chapter)+"-"+slug(lesson.title);
+});
+function isTrackable(lesson){return !/content pending/i.test(lesson.title);}
+const trackableLessons=lessons.filter(isTrackable);
+
+function migrateIndexedMap(value){
+ const source=value&&typeof value==="object"&&!Array.isArray(value)?value:{};
+ const migrated={};
+ Object.entries(source).forEach(([key,item])=>{if(!/^\d+$/.test(key))migrated[key]=item;});
+ Object.entries(source).forEach(([key,item])=>{
+  if(!/^\d+$/.test(key))return;
+  const lesson=lessons[Number(key)];
+  if(lesson&&migrated[lesson.id]===undefined)migrated[lesson.id]=item;
+ });
+ return migrated;
+}
+const savedHighlights=migrateIndexedMap(readJSON("cm-reader-highlights",{}));
+const penStrokes=migrateIndexedMap(readJSON("cm-pen-strokes",{}));
+writeJSON("cm-reader-highlights",savedHighlights);
+writeJSON("cm-pen-strokes",penStrokes);
+
+const oldCompleted=readJSON("cm-completed",[]);
+const completed=new Set((Array.isArray(oldCompleted)?oldCompleted:[]).map(value=>{
+ if(typeof value==="number")return lessons[value]&&lessons[value].id;
+ return value;
+}).filter(id=>typeof id==="string"&&trackableLessons.some(lesson=>lesson.id===id)));
+writeJSON("cm-completed",[...completed]);
+
+const savedCurrent=Number(readText("cm-current","0"));
+let current=Number.isInteger(savedCurrent)?Math.max(0,Math.min(savedCurrent,lessons.length-1)):0;
+let highlightMode=false,penMode=false,highlightColor="sun",penColor="#315d49",penWidth=2.5;
+let activeStroke=null,penDrawQueued=false,selectedWebText="";
 const penColors={ink:"#315d49",blue:"#477cb8",berry:"#a85d73",charcoal:"#4a514d"};
+const MAX_STROKES_PER_HEADING=24,MAX_POINTS_PER_STROKE=450,MIN_POINT_DISTANCE=2.5;
+
 function renderNav(){
  const tree=$("tree");
  const openBlocks=new Set([...tree.querySelectorAll(".block-group[open]")].map(d=>d.dataset.block));
@@ -232,7 +289,11 @@ function renderNav(){
    const list=document.createElement("div");list.className="lesson-list";
    lessons.forEach((lesson,index)=>{
     if(lesson.block!==block||lesson.chapter!==chapter)return;
-    const b=document.createElement("button");b.type="button";b.className="item"+(completed.has(index)?" done":"")+(index===current?" active":"");b.textContent=lesson.title;b.onclick=()=>{current=index;render();};
+    const b=document.createElement("button");
+    b.type="button";
+    b.className="item"+(completed.has(lesson.id)?" done":"")+(index===current?" active":"");
+    b.textContent=lesson.title;
+    b.onclick=()=>{current=index;setDrawer(false);render();};
     list.append(b);
    });
    cd.append(list);bd.append(cd);
@@ -241,100 +302,61 @@ function renderNav(){
  });
 }
 function render(){
- const d=lessons[current];
+ const d=lessons[current],trackable=isTrackable(d),doneCount=trackableLessons.filter(lesson=>completed.has(lesson.id)).length;
+ selectedWebText="";hideSelectionMenu();
  $("crumb").textContent="COMMUNITY MEDICINE / BLOCK "+d.block;
  $("eyebrow").textContent="BLOCK "+d.block+" · "+d.chapter;
  $("title").textContent=d.title;$("intro").textContent=d.intro;$("lo").textContent=d.lo;$("pagecount").textContent="Heading "+(current+1)+" of "+lessons.length;
- $("lesson").innerHTML=savedHighlights[current]||d.body;$("count").textContent=(current+1)+" / "+lessons.length;
+ $("lesson").innerHTML=savedHighlights[d.id]||d.body;$("count").textContent=(current+1)+" / "+lessons.length;
  $("penCanvas").classList.toggle("drawing",penMode);$("penCanvas").style.pointerEvents=penMode?"auto":"none";
  $("penToggle").classList.toggle("active",penMode);$("penToggle").setAttribute("aria-pressed",String(penMode));
  $("highlightToggle").classList.toggle("active",highlightMode);$("highlightToggle").setAttribute("aria-pressed",String(highlightMode));
- requestAnimationFrame(()=>{resizePenCanvas();if(searchTerm)applySearchHighlights(searchTerm);});
+ $("completeRow").hidden=!trackable;
  $("prev").disabled=current===0;$("next").disabled=current===lessons.length-1;
- $("mark").textContent=completed.has(current)?"✓ Heading completed — undo":"Mark heading complete ✓";
- $("bar").style.width=(completed.size/lessons.length*100)+"%";
- $("progressLabel").textContent=completed.size+" of "+lessons.length+" headings completed";
- $("progressPct").textContent=Math.round(completed.size/lessons.length*100)+"%";
- localStorage.setItem("cm-current",String(current));renderNav();window.scrollTo({top:0,behavior:"smooth"});
+ $("mark").textContent=completed.has(d.id)?"✓ Heading completed — undo":"Mark heading complete ✓";
+ $("bar").style.width=(trackableLessons.length?doneCount/trackableLessons.length*100:0)+"%";
+ $("progressLabel").textContent=doneCount+" of "+trackableLessons.length+" content headings completed";
+ $("progressPct").textContent=Math.round(trackableLessons.length?doneCount/trackableLessons.length*100:0)+"%";
+ writeText("cm-current",current);
+ renderNav();
+ requestAnimationFrame(resizePenCanvas);
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function clearSearchHighlights(){
- $("lesson").querySelectorAll(".search-hit").forEach(el=>{const parent=el.parentNode;if(!parent)return;parent.replaceChild(document.createTextNode(el.textContent||""),el);parent.normalize();});
+function saveHighlights(){
+ const lesson=lessons[current];
+ savedHighlights[lesson.id]=$("lesson").innerHTML;
+ writeJSON("cm-reader-highlights",savedHighlights);
 }
-function markTextMatches(root,query,className){
- if(!query)return;
- const escaped=query.replace(/[.*+?^${}()|[\]\\]/g, ch => "\\" + ch);
- const regex=new RegExp(escaped,"gi"),walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
- const nodes=[];let n;
- while((n=walker.nextNode())){
-  if(!n.nodeValue||!n.nodeValue.toLowerCase().includes(query.toLowerCase()))continue;
-  if(n.parentElement&&n.parentElement.closest("button,.swatch,.tag,.search-hit"))continue;
-  nodes.push(n);
- }
- nodes.reverse().forEach(node=>{
-  const value=node.nodeValue,frag=document.createDocumentFragment();let last=0,m;
-  regex.lastIndex=0;
-  while((m=regex.exec(value))!==null){
-   if(m.index>last)frag.append(document.createTextNode(value.slice(last,m.index)));
-   const span=document.createElement("span");span.className=className;span.textContent=m[0];frag.append(span);last=m.index+m[0].length;
-   if(m[0].length===0)regex.lastIndex++;
-  }
-  if(last<value.length)frag.append(document.createTextNode(value.slice(last)));
-  if(node.parentNode)node.parentNode.replaceChild(frag,node);
- });
-}
-function applySearchHighlights(query){clearSearchHighlights();if(query.trim())markTextMatches($("lesson"),query.trim(), "search-hit");}
-function lessonPlainText(lesson){
- const box=document.createElement("div");box.innerHTML=lesson.body;return (box.textContent||"").replace(/\s+/g," ").trim();
-}
-function updateSearchResults(query){
- const box=$("searchResults");box.innerHTML="";
- const q=query.trim();
- if(!q){const hint=document.createElement("div");hint.className="tool-caption";hint.textContent="Search lesson titles and note content across the study room.";box.append(hint);return;}
- const matches=[];
- lessons.forEach((lesson,index)=>{
-  const hay=(lesson.title+" "+lesson.chapter+" "+lessonPlainText(lesson)).toLowerCase();
-  const at=hay.indexOf(q.toLowerCase());
-  if(at<0)return;
-  const plain=lessonPlainText(lesson),pos=plain.toLowerCase().indexOf(q.toLowerCase());
-  const snippet=pos>=0?"…"+plain.slice(Math.max(0,pos-55),Math.min(plain.length,pos+q.length+95))+"…":lesson.chapter;
-  matches.push({index,lesson,snippet});
- });
- if(!matches.length){const empty=document.createElement("div");empty.className="tool-caption";empty.textContent="No matching headings found.";box.append(empty);return;}
- const count=document.createElement("div");count.className="tool-caption";count.textContent=matches.length+" matching heading"+(matches.length===1?"":"s");box.append(count);
- matches.slice(0,15).forEach(match=>{
-  const button=document.createElement("button");button.type="button";button.className="search-result";
-  const strong=document.createElement("strong");strong.textContent=match.lesson.title;
-  const detail=document.createElement("span");detail.textContent="Block "+match.lesson.block+" · "+match.lesson.chapter+" — "+match.snippet;
-  button.append(strong,detail);button.onclick=()=>{current=match.index;render();$("lesson").scrollIntoView({behavior:"smooth",block:"start"});};
-  box.append(button);
- });
- if(matches.length>15){const more=document.createElement("div");more.className="tool-caption";more.textContent="Showing the first 15 matches. Add more words to narrow your search.";box.append(more);}
-}
-function saveHighlights(){savedHighlights[current]=$("lesson").innerHTML;localStorage.setItem("cm-reader-highlights",JSON.stringify(savedHighlights));}
 function applySelectionHighlight(){
  if(!highlightMode)return;
- const selection=window.getSelection();if(!selection||selection.isCollapsed||!selection.toString().trim())return;
+ const selection=window.getSelection();
+ if(!selection||selection.isCollapsed||!selection.toString().trim())return;
  const range=selection.getRangeAt(0);
- if(!$("lesson").contains(range.commonAncestorContainer))return;
- clearSearchHighlights();
- const walker=document.createTreeWalker($("lesson"),NodeFilter.SHOW_TEXT);
+ const root=$("lesson");
+ if(!root.contains(range.commonAncestorContainer))return;
+
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  const nodes=[];let node;
  while((node=walker.nextNode())){
   if(!range.intersectsNode(node))continue;
   if(node.parentElement&&node.parentElement.closest(".reader-highlight,.tag,button"))continue;
-  let start=node===range.startContainer?range.startOffset:0;
-  let end=node===range.endContainer?range.endOffset:node.nodeValue.length;
-  start=Math.max(0,Math.min(start,node.nodeValue.length));end=Math.max(start,Math.min(end,node.nodeValue.length));
-  if(end>start)nodes.push({node,start,end});
+  const start=node===range.startContainer?range.startOffset:0;
+  const end=node===range.endContainer?range.endOffset:node.nodeValue.length;
+  const safeStart=Math.max(0,Math.min(start,node.nodeValue.length));
+  const safeEnd=Math.max(safeStart,Math.min(end,node.nodeValue.length));
+  if(safeEnd>safeStart)nodes.push({node,start:safeStart,end:safeEnd});
  }
  let applied=false;
  for(let i=nodes.length-1;i>=0;i--){
-  const {node,start,end}=nodes[i],value=node.nodeValue,fragment=document.createDocumentFragment();
-  if(start)fragment.append(document.createTextNode(value.slice(0,start)));
-  const mark=document.createElement("span");mark.className="reader-highlight hl-"+highlightColor;mark.textContent=value.slice(start,end);fragment.append(mark);
-  if(end<value.length)fragment.append(document.createTextNode(value.slice(end)));
-  if(node.parentNode){node.parentNode.replaceChild(fragment,node);applied=true;}
+  const item=nodes[i],value=item.node.nodeValue,fragment=document.createDocumentFragment();
+  if(item.start)fragment.append(document.createTextNode(value.slice(0,item.start)));
+  const mark=document.createElement("span");
+  mark.className="reader-highlight hl-"+highlightColor;
+  mark.textContent=value.slice(item.start,item.end);
+  fragment.append(mark);
+  if(item.end<value.length)fragment.append(document.createTextNode(value.slice(item.end)));
+  if(item.node.parentNode){item.node.parentNode.replaceChild(fragment,item.node);applied=true;}
  }
  selection.removeAllRanges();
  if(applied)saveHighlights();
@@ -354,70 +376,160 @@ function setPenMode(active){
  $("penCanvas").classList.toggle("drawing",active);$("penCanvas").style.pointerEvents=active?"auto":"none";
  if(active)requestAnimationFrame(resizePenCanvas);
 }
-function getCurrentStrokes(){return penStrokes[current]||(penStrokes[current]=[]);}
-function persistPen(){localStorage.setItem("cm-pen-strokes",JSON.stringify(penStrokes));}
+function getCurrentStrokes(){
+ const id=lessons[current].id;
+ if(!Array.isArray(penStrokes[id]))penStrokes[id]=[];
+ return penStrokes[id];
+}
+function persistPen(){writeJSON("cm-pen-strokes",penStrokes);}
 function drawPen(){
  const canvas=$("penCanvas"),stage=$("paperStage");if(!canvas||!stage)return;
- const rect=stage.getBoundingClientRect(),ctx=canvas.getContext("2d"),ratio=Math.max(1,window.devicePixelRatio||1);
- ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,rect.width,rect.height);
- (penStrokes[current]||[]).forEach(stroke=>{
+ const rect=stage.getBoundingClientRect(),ratio=Math.min(2,Math.max(1,window.devicePixelRatio||1));
+ const ctx=canvas.getContext("2d");
+ ctx.setTransform(ratio,0,0,ratio,0,0);
+ ctx.clearRect(0,0,canvas.width/ratio,canvas.height/ratio);
+ (penStrokes[lessons[current].id]||[]).forEach(stroke=>{
   if(!stroke.points||!stroke.points.length)return;
   ctx.strokeStyle=stroke.color;ctx.fillStyle=stroke.color;ctx.lineWidth=stroke.width;ctx.lineCap="round";ctx.lineJoin="round";
-  if(stroke.points.length===1){const p=stroke.points[0];ctx.beginPath();ctx.arc(p.x*rect.width,p.y*rect.height,stroke.width/2,0,Math.PI*2);ctx.fill();return;}
-  ctx.beginPath();stroke.points.forEach((p,i)=>{const x=p.x*rect.width,y=p.y*rect.height;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();
+  if(stroke.points.length===1){
+   const point=stroke.points[0];ctx.beginPath();ctx.arc(point.x*rect.width,point.y*rect.height,stroke.width/2,0,Math.PI*2);ctx.fill();return;
+  }
+  ctx.beginPath();
+  stroke.points.forEach((point,index)=>{
+   const x=point.x*rect.width,y=point.y*rect.height;
+   if(index===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  });
+  ctx.stroke();
  });
+}
+function schedulePenDraw(){
+ if(penDrawQueued)return;
+ penDrawQueued=true;
+ requestAnimationFrame(()=>{penDrawQueued=false;drawPen();});
 }
 function resizePenCanvas(){
  const canvas=$("penCanvas"),stage=$("paperStage");if(!canvas||!stage)return;
- const rect=stage.getBoundingClientRect(),ratio=Math.max(1,window.devicePixelRatio||1);
+ const rect=stage.getBoundingClientRect(),ratio=Math.min(2,Math.max(1,window.devicePixelRatio||1));
+ if(rect.width<=0||rect.height<=0)return;
  canvas.width=Math.max(1,Math.round(rect.width*ratio));canvas.height=Math.max(1,Math.round(rect.height*ratio));
- canvas.style.width=rect.width+"px";canvas.style.height=rect.height+"px";drawPen();
+ canvas.style.width=rect.width+"px";canvas.style.height=rect.height+"px";
+ drawPen();
+}
+
+function hideSelectionMenu(){
+ const menu=$("selectionMenu");if(menu)menu.hidden=true;
+}
+function showSelectionMenu(event){
+ const selection=window.getSelection();
+ if(!selection||selection.isCollapsed)return;
+ const range=selection.getRangeAt(0),root=$("lesson");
+ if(!root.contains(range.commonAncestorContainer))return;
+ const value=selection.toString().replace(/\s+/g," ").trim();
+ if(!value)return;
+ selectedWebText=value.slice(0,1500);
+ $("selectionPreview").textContent="“"+(selectedWebText.length>105?selectedWebText.slice(0,105)+"…":selectedWebText)+"”";
+ const menu=$("selectionMenu");
+ menu.hidden=false;
+ menu.style.left=Math.max(10,Math.min(event.clientX,window.innerWidth-295))+"px";
+ menu.style.top=Math.max(10,Math.min(event.clientY,window.innerHeight-100))+"px";
+ requestAnimationFrame(()=>{
+  const rect=menu.getBoundingClientRect();
+  menu.style.left=Math.max(10,Math.min(event.clientX,window.innerWidth-rect.width-10))+"px";
+  menu.style.top=Math.max(10,Math.min(event.clientY,window.innerHeight-rect.height-10))+"px";
+ });
 }
 $("lesson").addEventListener("mouseup",applySelectionHighlight);
 $("lesson").addEventListener("touchend",()=>{if(highlightMode)setTimeout(applySelectionHighlight,0);});
-$("searchToggle").onclick=()=>{
- const panel=$("searchPanel"),opening=panel.hidden;panel.hidden=!opening;
- $("searchToggle").classList.toggle("active",opening);$("searchToggle").setAttribute("aria-expanded",String(opening));
- if(opening){$("searchInput").focus();updateSearchResults($("searchInput").value);}
-};
-$("searchInput").addEventListener("input",e=>{searchTerm=e.target.value.trim();updateSearchResults(searchTerm);applySearchHighlights(searchTerm);});
-$("clearSearch").onclick=()=>{$("searchInput").value="";searchTerm="";updateSearchResults("");clearSearchHighlights();$("searchInput").focus();};
+$("lesson").addEventListener("contextmenu",event=>{
+ const selection=window.getSelection();
+ if(!selection||selection.isCollapsed)return;
+ const range=selection.getRangeAt(0);
+ if(!$("lesson").contains(range.commonAncestorContainer))return;
+ event.preventDefault();showSelectionMenu(event);
+});
+$("searchWebAction").addEventListener("click",()=>{
+ if(!selectedWebText)return;
+ const url="https://www.bing.com/search?q="+encodeURIComponent(selectedWebText);
+ window.open(url,"_blank","noopener,noreferrer");
+ hideSelectionMenu();selectedWebText="";
+});
+document.addEventListener("pointerdown",event=>{
+ if(!$("selectionMenu").hidden&&!$("selectionMenu").contains(event.target))hideSelectionMenu();
+});
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape")hideSelectionMenu();
+ const target=event.target;
+ const isEditing=target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+ if(isEditing||event.altKey||event.ctrlKey||event.metaKey)return;
+ if(event.key==="ArrowRight"&&current<lessons.length-1){current++;render();}
+ if(event.key==="ArrowLeft"&&current>0){current--;render();}
+});
+window.addEventListener("scroll",hideSelectionMenu,true);
+window.addEventListener("resize",()=>{hideSelectionMenu();requestAnimationFrame(resizePenCanvas);});
+
 $("highlightToggle").onclick=()=>setHighlightMode(!highlightMode);
 $("penToggle").onclick=()=>setPenMode(!penMode);
 document.querySelectorAll("[data-highlight]").forEach(button=>button.onclick=()=>{
  highlightColor=button.dataset.highlight;
- document.querySelectorAll("[data-highlight]").forEach(x=>x.setAttribute("aria-pressed",String(x===button)));
+ document.querySelectorAll("[data-highlight]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
 });
 document.querySelectorAll("[data-pen]").forEach(button=>button.onclick=()=>{
  penColor=penColors[button.dataset.pen];
- document.querySelectorAll("[data-pen]").forEach(x=>x.setAttribute("aria-pressed",String(x===button)));
+ document.querySelectorAll("[data-pen]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
 });
-$("penSize").addEventListener("input",e=>{penWidth=Number(e.target.value);$("penSizeValue").textContent=penWidth;});
-$("undoPen").onclick=()=>{const strokes=getCurrentStrokes();strokes.pop();persistPen();drawPen();};
-$("clearPen").onclick=()=>{if(!getCurrentStrokes().length)return;if(!confirm("Clear all pen marks on this heading?"))return;penStrokes[current]=[];persistPen();drawPen();};
-let activeStroke=null;
-$("penCanvas").addEventListener("pointerdown",e=>{
- if(!penMode)return;e.preventDefault();
+$("penSize").addEventListener("input",event=>{
+ penWidth=Number(event.target.value);$("penSizeValue").textContent=penWidth;
+});
+$("undoPen").onclick=()=>{
+ const strokes=getCurrentStrokes();strokes.pop();persistPen();schedulePenDraw();
+};
+$("clearPen").onclick=()=>{
+ const strokes=getCurrentStrokes();if(!strokes.length)return;
+ if(!confirm("Clear all pen marks on this heading?"))return;
+ penStrokes[lessons[current].id]=[];persistPen();schedulePenDraw();
+};
+$("penCanvas").addEventListener("pointerdown",event=>{
+ if(!penMode)return;
  const rect=$("paperStage").getBoundingClientRect();
- activeStroke={color:penColor,width:penWidth,points:[{x:(e.clientX-rect.left)/rect.width,y:(e.clientY-rect.top)/rect.height}]};
- getCurrentStrokes().push(activeStroke);$("penCanvas").setPointerCapture(e.pointerId);drawPen();
+ if(rect.width<=0||rect.height<=0)return;
+ const strokes=getCurrentStrokes();
+ if(strokes.length>=MAX_STROKES_PER_HEADING){
+  showStorageStatus("This heading has reached its pen-mark limit. Undo or clear older strokes to draw more.");
+  return;
+ }
+ event.preventDefault();
+ activeStroke={color:penColor,width:penWidth,points:[{x:(event.clientX-rect.left)/rect.width,y:(event.clientY-rect.top)/rect.height}]};
+ strokes.push(activeStroke);
+ $("penCanvas").setPointerCapture(event.pointerId);
+ schedulePenDraw();
 });
-$("penCanvas").addEventListener("pointermove",e=>{
+$("penCanvas").addEventListener("pointermove",event=>{
  if(!activeStroke||!penMode)return;
  const rect=$("paperStage").getBoundingClientRect();
- activeStroke.points.push({x:(e.clientX-rect.left)/rect.width,y:(e.clientY-rect.top)/rect.height});drawPen();
+ if(rect.width<=0||rect.height<=0)return;
+ const x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;
+ const last=activeStroke.points[activeStroke.points.length-1];
+ const dx=(x-last.x)*rect.width,dy=(y-last.y)*rect.height;
+ if(dx*dx+dy*dy<MIN_POINT_DISTANCE*MIN_POINT_DISTANCE)return;
+ if(activeStroke.points.length>=MAX_POINTS_PER_STROKE)return;
+ activeStroke.points.push({x:Number(x.toFixed(4)),y:Number(y.toFixed(4))});
+ schedulePenDraw();
 });
-function finishPenStroke(){if(!activeStroke)return;activeStroke=null;persistPen();}
+function finishPenStroke(){
+ if(!activeStroke)return;
+ activeStroke=null;persistPen();schedulePenDraw();
+}
 $("penCanvas").addEventListener("pointerup",finishPenStroke);
 $("penCanvas").addEventListener("pointercancel",finishPenStroke);
-window.addEventListener("resize",()=>requestAnimationFrame(resizePenCanvas));
-document.addEventListener("keydown",e=>{
- if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("searchPanel").hidden=false;$("searchToggle").classList.add("active");$("searchToggle").setAttribute("aria-expanded","true");$("searchInput").focus();}
-});
+$("penCanvas").addEventListener("lostpointercapture",finishPenStroke);
 
 $("prev").onclick=()=>{if(current>0){current--;render();}};
 $("next").onclick=()=>{if(current<lessons.length-1){current++;render();}};
-$("mark").onclick=()=>{if(completed.has(current))completed.delete(current);else completed.add(current);localStorage.setItem("cm-completed",JSON.stringify([...completed]));render();};
+$("mark").onclick=()=>{
+ const lesson=lessons[current];if(!isTrackable(lesson))return;
+ if(completed.has(lesson.id))completed.delete(lesson.id);else completed.add(lesson.id);
+ writeJSON("cm-completed",[...completed]);render();
+};
 function setDrawer(open){
  const side=$("sidebar"),backdrop=$("drawerBackdrop"),toggle=$("menuToggle");
  side.classList.toggle("open",open);backdrop.classList.toggle("open",open);
@@ -428,11 +540,19 @@ function setDrawer(open){
 }
 $("menuToggle").onclick=()=>setDrawer(!$("sidebar").classList.contains("open"));
 $("drawerBackdrop").onclick=()=>setDrawer(false);
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sidebar").classList.contains("open"))setDrawer(false);});
-$("theme").onclick=()=>{const dark=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=dark?"dark":"light";localStorage.setItem("cm-theme",dark?"dark":"light");};
-if(localStorage.getItem("cm-theme")==="dark")document.documentElement.dataset.theme="dark";
-document.addEventListener("keydown",e=>{if(e.target.closest("button")||e.target.closest("summary"))return;if(e.key==="ArrowRight"&&current<lessons.length-1){current++;render();}if(e.key==="ArrowLeft"&&current>0){current--;render();}});
+$("theme").onclick=()=>{
+ const dark=document.documentElement.dataset.theme!=="dark";
+ document.documentElement.dataset.theme=dark?"dark":"light";
+ writeText("cm-theme",dark?"dark":"light");
+};
+if(readText("cm-theme","light")==="dark")document.documentElement.dataset.theme="dark";
+
+if("ResizeObserver" in window){
+ const observer=new ResizeObserver(()=>requestAnimationFrame(resizePenCanvas));
+ observer.observe($("paperStage"));
+}
 render();
+
 </script>
 </body>
 </html>
