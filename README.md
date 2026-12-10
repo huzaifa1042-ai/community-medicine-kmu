@@ -31,6 +31,8 @@ Each topic is divided into individual headings, with a separate high-yield MCQ r
 - Drag-select text with Highlighter enabled to apply a soft pastel highlight with a fine underline
 - Four highlighter colours
 - Freehand pen overlay with colour and size controls, undo and clear
+- Eraser mode removes individual highlights or pen strokes by tapping or dragging over them
+- Clear all highlights and pen lines on the current heading (confirmation required; other headings are untouched)
 - Highlights and pen marks are saved locally per heading in the current browser
 - Stable lesson IDs keep saved annotations attached to the correct heading when new pages are added
 - Pen sampling and stroke limits help keep drawing responsive and protect browser storage
