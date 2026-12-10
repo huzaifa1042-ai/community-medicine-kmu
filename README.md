@@ -35,7 +35,10 @@ Each topic is divided into individual headings, with a separate high-yield MCQ r
 
 ## Website features
 - One heading at a time with Previous / Next navigation
-- Collapsible sidebar: hamburger menu → Block → section → heading
+- Searchable course tree: Block → numbered section → individual lesson
+- Tree chevrons, branch connectors, current-lesson highlighting, and per-section completion meters
+- Search across lesson titles, introductions and note content; press Ctrl+K to open and focus navigation search
+- Current section opens automatically; search Escape clears the filter before closing the drawer
 - Mark individual content headings complete; placeholder blocks are excluded from progress
 - Reading progress saved on the current device
 - Light and dark themes
