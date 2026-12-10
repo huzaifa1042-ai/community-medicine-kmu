@@ -164,7 +164,7 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
   <label class="tree-search">
     <span class="tree-search-icon" aria-hidden="true">⌕</span>
     <input id="treeSearch" type="search" placeholder="Find a topic or heading…" autocomplete="off" aria-label="Find a topic or heading">
-    <kbd>Ctrl K</kbd>
+    <kbd>Ctrl / ⌘ K</kbd>
   </label>
   <div class="tree-search-status" id="treeSearchStatus" aria-live="polite"></div>
   <nav class="tree" id="tree" aria-label="Course contents"></nav>
@@ -705,7 +705,7 @@ document.addEventListener("keydown",event=>{
  if(event.key==="Escape"){
   hideSelectionMenu();
   const search=$("treeSearch");
-  if(search&&document.activeElement===search&&search.value){
+  if(search&&search.value){
    search.value="";
    renderNav();
    return;
