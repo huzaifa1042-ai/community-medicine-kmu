@@ -65,6 +65,7 @@ details[open]>summary .tree-chevron{transform:rotate(45deg)}
 .item.done .tree-item-index{color:var(--green);font-weight:850}
 .item.active .tree-item-index{color:var(--green)}
 .side-note{margin:14px 5px 0;padding-top:12px;border-top:1px solid var(--line);font-size:10px;line-height:1.5}
+.tree-empty{margin:12px 5px;padding:13px 11px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:11px;line-height:1.5;text-align:center}
 .main{min-width:0}.top{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;gap:16px}
 .top-left{display:flex;align-items:center;gap:14px;min-width:0}
 .menu-btn{width:42px;height:42px;display:grid;place-items:center;font-size:21px;line-height:1;padding:0;border-radius:11px}
@@ -400,7 +401,7 @@ writeJSON("cm-completed",[...completed]);
 const savedCurrent=Number(readText("cm-current","0"));
 let current=Number.isInteger(savedCurrent)?Math.max(0,Math.min(savedCurrent,lessons.length-1)):0;
 let highlightMode=false,penMode=false,highlightColor="sun",penColor="#315d49",penWidth=2.5;
-let activeStroke=null,penDrawQueued=false,selectedWebText="";
+let activeStroke=null,penDrawQueued=false,selectedWebText="",navSearchOpenState=null;
 const penColors={ink:"#315d49",blue:"#477cb8",berry:"#a85d73",charcoal:"#4a514d"};
 const MAX_STROKES_PER_HEADING=24,MAX_POINTS_PER_STROKE=450,MIN_POINT_DISTANCE=2.5;
 
@@ -408,8 +409,19 @@ function renderNav(){
  const tree=$("tree");
  const search=$("treeSearch");
  const query=(search?search.value:"").trim().toLocaleLowerCase();
- const openBlocks=new Set([...tree.querySelectorAll(".block-group[open]")].map(d=>d.dataset.block));
- const openChapters=new Set([...tree.querySelectorAll(".chapter-group[open]")].map(d=>d.dataset.key));
+ const wasSearching=tree.dataset.searching==="true";
+ let openBlocks,openChapters;
+ if(query&&!wasSearching){
+  navSearchOpenState={blocks:[...tree.querySelectorAll(".block-group[open]")].map(d=>d.dataset.block),chapters:[...tree.querySelectorAll(".chapter-group[open]")].map(d=>d.dataset.key)};
+  openBlocks=new Set();openChapters=new Set();
+ }else if(!query&&wasSearching&&navSearchOpenState){
+  openBlocks=new Set(navSearchOpenState.blocks);openChapters=new Set(navSearchOpenState.chapters);
+  navSearchOpenState=null;
+ }else{
+  openBlocks=new Set([...tree.querySelectorAll(".block-group[open]")].map(d=>d.dataset.block));
+  openChapters=new Set([...tree.querySelectorAll(".chapter-group[open]")].map(d=>d.dataset.key));
+ }
+ tree.dataset.searching=query?"true":"false";
  const doneCount=trackableLessons.filter(lesson=>completed.has(lesson.id)).length;
  const pct=Math.round(trackableLessons.length?doneCount/trackableLessons.length*100:0);
  $("navProgressLabel").textContent=doneCount+" of "+trackableLessons.length+" headings completed";
@@ -464,14 +476,14 @@ function renderNav(){
    sectionChevron.setAttribute("aria-hidden","true");
    const sectionNumber=document.createElement("span");
    sectionNumber.className="tree-section-number";
-   const numberMatch=chapter.match(/^\\s*(\\d+)/);
+   const numberMatch=chapter.match(/^\s*(\d+)/);
    sectionNumber.textContent=numberMatch?numberMatch[1].padStart(2,"0"):"—";
    sectionNumber.setAttribute("aria-hidden","true");
    const main=document.createElement("span");
    main.className="tree-section-main";
    const name=document.createElement("span");
    name.className="tree-section-name";
-   name.textContent=chapter.replace(/^\\s*\\d+\\s*[·—:-]\\s*/,"");
+   name.textContent=chapter.replace(/^\s*\d+\s*[·—:-]\s*/,"");
    const sectionTotal=entries.filter(x=>isTrackable(x.lesson)).length;
    const sectionDone=entries.filter(x=>isTrackable(x.lesson)&&completed.has(x.lesson.id)).length;
    const sectionPct=Math.round(sectionTotal?sectionDone/sectionTotal*100:0);
@@ -519,8 +531,15 @@ function renderNav(){
   tree.append(bd);
  });
  const status=$("treeSearchStatus");
- if(query)status.textContent=resultsCount+" matching headings";
- else status.textContent=chaptersStatusText();
+ if(query){
+  status.textContent=resultsCount+" matching headings";
+  if(!resultsCount){
+   const empty=document.createElement("div");
+   empty.className="tree-empty";
+   empty.textContent="No matching headings. Try another term.";
+   tree.append(empty);
+  }
+ }else status.textContent=chaptersStatusText();
  function chaptersStatusText(){
   const topicCount=[...new Set(trackableLessons.map(x=>x.chapter))].length;
   return topicCount+" topics · "+trackableLessons.length+" headings";
