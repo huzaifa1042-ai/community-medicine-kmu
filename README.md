@@ -12,6 +12,7 @@ A lightweight, responsive, offline-friendly study website for KMU Community Medi
 2. Primary Health Care
 3. Hospital Administration
 4. Health Plans and Health Planning
+5. Health Policy and Bioethics
 
 Each topic is divided into individual headings, with a separate high-yield MCQ review page. Content follows the supplied Haroon 2026 Block K PDF. Source discrepancies are flagged rather than silently reconciled.
 
