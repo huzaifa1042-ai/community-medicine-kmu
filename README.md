@@ -15,6 +15,7 @@ A lightweight, responsive, offline-friendly study website for KMU Community Medi
 5. Health Policy and Bioethics
 6. MDGs, SDGs and International Health Agencies
 7. Health Education and Health Promotion
+8. Health Management Information System (HMIS)
 
 Each topic is divided into individual headings, with a separate high-yield MCQ review page. Content follows the supplied Haroon 2026 Block K PDF. Source discrepancies are flagged rather than silently reconciled.
 
