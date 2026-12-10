@@ -144,6 +144,9 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
 .paper-stage{position:relative}
 .pen-canvas{position:absolute;z-index:5;top:0;left:0;display:block;pointer-events:none;touch-action:none}
 .pen-canvas.drawing{pointer-events:auto;cursor:crosshair}
+.pen-canvas.erasing{pointer-events:auto;cursor:cell}
+.pen-action.danger{border-color:color-mix(in srgb,#b65b5b 35%,var(--line));color:#a34444;background:color-mix(in srgb,#b65b5b 8%,var(--paper))}
+.pen-action.danger:hover{background:color-mix(in srgb,#b65b5b 15%,var(--paper))}
 .reader-highlight{border-radius:2px;padding:0 .025em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hl-sun{background:linear-gradient(transparent 53%,rgba(240,217,138,.50) 53%);border-bottom:1px solid rgba(184,143,54,.64)}
 .hl-sage{background:linear-gradient(transparent 53%,rgba(169,203,183,.52) 53%);border-bottom:1px solid rgba(74,133,97,.56)}
@@ -208,6 +211,7 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
       <span class="tool-hint">Select text and right-click to search the web.</span>
       <button class="tool-btn" id="highlightToggle" type="button" aria-pressed="false"><span class="tool-icon">▰</span> Highlighter</button>
       <button class="tool-btn" id="penToggle" type="button" aria-pressed="false"><span class="tool-icon">✎</span> Pen</button>
+      <button class="tool-btn" id="eraserToggle" type="button" aria-pressed="false"><span class="tool-icon">⌫</span> Eraser</button>
     </div>
     <p class="tool-caption" id="storageStatus" role="status" aria-live="polite" hidden></p>
     <div class="selection-menu" id="selectionMenu" role="menu" aria-label="Selected text actions" hidden>
@@ -231,6 +235,13 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
         <button class="swatch" type="button" data-pen="berry" aria-label="Berry pen" aria-pressed="false"></button>
         <button class="swatch" type="button" data-pen="charcoal" aria-label="Charcoal pen" aria-pressed="false"></button>
       </div>
+    <div class="tool-panel" id="eraserPanel" hidden>
+      <p class="tool-caption">Tap or drag over a highlight or pen line to erase it. Erasing affects this heading only.</p>
+      <div class="pen-options">
+        <button class="pen-action danger" id="clearPageAnnotations" type="button">Clear all highlights &amp; lines on this page</button>
+      </div>
+    </div>
+
       <div class="pen-options">
         <label>Size <input id="penSize" type="range" min="1" max="7" value="2.5" step=".5"><span id="penSizeValue">2.5</span></label>
         <button class="pen-action" id="undoPen" type="button">Undo</button>
@@ -420,8 +431,8 @@ writeJSON("cm-completed",[...completed]);
 
 const savedCurrent=Number(readText("cm-current","0"));
 let current=Number.isInteger(savedCurrent)?Math.max(0,Math.min(savedCurrent,lessons.length-1)):0;
-let highlightMode=false,penMode=false,highlightColor="sun",penColor="#315d49",penWidth=2.5;
-let activeStroke=null,penDrawQueued=false,selectedWebText="",navSearchOpenState=null;
+let highlightMode=false,penMode=false,eraserMode=false,highlightColor="sun",penColor="#315d49",penWidth=2.5;
+let activeStroke=null,activeEraser=false,penDrawQueued=false,selectedWebText="",navSearchOpenState=null;
 const penColors={ink:"#315d49",blue:"#477cb8",berry:"#a85d73",charcoal:"#4a514d"};
 const MAX_STROKES_PER_HEADING=24,MAX_POINTS_PER_STROKE=450,MIN_POINT_DISTANCE=2.5;
 
@@ -605,9 +616,11 @@ function render(){
  $("lesson").classList.toggle("mcq-review",mcqReview);
  $("lesson").innerHTML=formatLessonMarkup(savedHighlights[d.id]||d.body);
  $("count").textContent=(current+1)+" / "+lessons.length;
- $("penCanvas").classList.toggle("drawing",penMode);$("penCanvas").style.pointerEvents=penMode?"auto":"none";
+ $("penCanvas").classList.toggle("drawing",penMode);$("penCanvas").classList.toggle("erasing",eraserMode);
+ $("penCanvas").style.pointerEvents=(penMode||eraserMode)?"auto":"none";
  $("penToggle").classList.toggle("active",penMode);$("penToggle").setAttribute("aria-pressed",String(penMode));
  $("highlightToggle").classList.toggle("active",highlightMode);$("highlightToggle").setAttribute("aria-pressed",String(highlightMode));
+ $("eraserToggle").classList.toggle("active",eraserMode);$("eraserToggle").setAttribute("aria-pressed",String(eraserMode));
  $("completeRow").hidden=!trackable;
  $("prev").disabled=current===0;$("next").disabled=current===lessons.length-1;
  $("mark").textContent=completed.has(d.id)?"✓ Heading completed — undo":"Mark heading complete ✓";
@@ -624,6 +637,77 @@ function saveHighlights(){
  const lesson=lessons[current];
  savedHighlights[lesson.id]=$("lesson").innerHTML;
  writeJSON("cm-reader-highlights",savedHighlights);
+}
+function removeHighlightAtPoint(clientX,clientY){
+ const canvas=$("penCanvas"),previousPointerEvents=canvas.style.pointerEvents;
+ canvas.style.pointerEvents="none";
+ const target=document.elementFromPoint(clientX,clientY);
+ canvas.style.pointerEvents=previousPointerEvents;
+ const mark=target&&target.closest?target.closest(".reader-highlight"):null;
+ if(!mark||!$("lesson").contains(mark))return false;
+ const parent=mark.parentNode;
+ while(mark.firstChild)parent.insertBefore(mark.firstChild,mark);
+ parent.removeChild(mark);
+ parent.normalize();
+ saveHighlights();
+ return true;
+}
+function erasePenAtPoint(clientX,clientY){
+ const stage=$("paperStage"),rect=stage.getBoundingClientRect();
+ if(rect.width<=0||rect.height<=0)return false;
+ const x=clientX-rect.left,y=clientY-rect.top;
+ const strokes=getCurrentStrokes();
+ let bestIndex=-1,bestDistance=Infinity;
+ const segmentDistance=(px,py,ax,ay,bx,by)=>{
+  const dx=bx-ax,dy=by-ay;
+  const lengthSquared=dx*dx+dy*dy;
+  const t=lengthSquared?Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/lengthSquared)):0;
+  return Math.hypot(px-(ax+t*dx),py-(ay+t*dy));
+ };
+ strokes.forEach((stroke,index)=>{
+  const points=stroke.points||[];
+  if(!points.length)return;
+  let distance=Infinity;
+  if(points.length===1){
+   distance=Math.hypot(x-points[0].x*rect.width,y-points[0].y*rect.height);
+  }else{
+   for(let i=1;i<points.length;i++){
+    const a=points[i-1],b=points[i];
+    distance=Math.min(distance,segmentDistance(x,y,a.x*rect.width,a.y*rect.height,b.x*rect.width,b.y*rect.height));
+   }
+  }
+  const hitRadius=Math.max(11,(Number(stroke.width)||2)/2+7);
+  if(distance<=hitRadius&&distance<bestDistance){bestDistance=distance;bestIndex=index;}
+ });
+ if(bestIndex<0)return false;
+ strokes.splice(bestIndex,1);
+ persistPen();
+ schedulePenDraw();
+ return true;
+}
+function eraseAnnotationAtPoint(clientX,clientY){
+ if(removeHighlightAtPoint(clientX,clientY))return true;
+ return erasePenAtPoint(clientX,clientY);
+}
+function clearCurrentPageAnnotations(){
+ const lesson=lessons[current];
+ const hasHighlights=!!$("lesson").querySelector(".reader-highlight");
+ const hasLines=Array.isArray(penStrokes[lesson.id])&&penStrokes[lesson.id].length>0;
+ if(!hasHighlights&&!hasLines){
+  showStorageStatus("There are no saved highlights or pen lines on this heading.");
+  return;
+ }
+ if(!confirm("Remove every highlight and pen line from “"+lesson.title+"”? This affects only this heading."))return;
+ delete savedHighlights[lesson.id];
+ delete penStrokes[lesson.id];
+ activeStroke=null;activeEraser=false;
+ const highlightsSaved=writeJSON("cm-reader-highlights",savedHighlights);
+ const penSaved=writeJSON("cm-pen-strokes",penStrokes);
+ $("lesson").innerHTML=formatLessonMarkup(lesson.body);
+ schedulePenDraw();
+ if(!highlightsSaved||!penSaved)return;
+ showStorageStatus("All highlights and pen lines removed from this heading.");
+ setEraserMode(false);
 }
 function applySelectionHighlight(){
  if(!highlightMode)return;
@@ -658,19 +742,33 @@ function applySelectionHighlight(){
  selection.removeAllRanges();
  if(applied)saveHighlights();
 }
+function refreshAnnotationModes(){
+ $("highlightPanel").hidden=!highlightMode;
+ $("penPanel").hidden=!penMode;
+ $("eraserPanel").hidden=!eraserMode;
+ $("highlightToggle").classList.toggle("active",highlightMode);
+ $("highlightToggle").setAttribute("aria-pressed",String(highlightMode));
+ $("penToggle").classList.toggle("active",penMode);
+ $("penToggle").setAttribute("aria-pressed",String(penMode));
+ $("eraserToggle").classList.toggle("active",eraserMode);
+ $("eraserToggle").setAttribute("aria-pressed",String(eraserMode));
+ const canvas=$("penCanvas");
+ canvas.classList.toggle("drawing",penMode);
+ canvas.classList.toggle("erasing",eraserMode);
+ canvas.style.pointerEvents=(penMode||eraserMode)?"auto":"none";
+}
 function setHighlightMode(active){
- highlightMode=active;penMode=false;
- $("highlightPanel").hidden=!active;$("penPanel").hidden=true;
- $("highlightToggle").classList.toggle("active",active);$("highlightToggle").setAttribute("aria-pressed",String(active));
- $("penToggle").classList.remove("active");$("penToggle").setAttribute("aria-pressed","false");
- $("penCanvas").classList.remove("drawing");$("penCanvas").style.pointerEvents="none";
+ highlightMode=active;penMode=false;eraserMode=false;activeEraser=false;
+ refreshAnnotationModes();
 }
 function setPenMode(active){
- penMode=active;highlightMode=false;
- $("penPanel").hidden=!active;$("highlightPanel").hidden=true;
- $("penToggle").classList.toggle("active",active);$("penToggle").setAttribute("aria-pressed",String(active));
- $("highlightToggle").classList.remove("active");$("highlightToggle").setAttribute("aria-pressed","false");
- $("penCanvas").classList.toggle("drawing",active);$("penCanvas").style.pointerEvents=active?"auto":"none";
+ penMode=active;highlightMode=false;eraserMode=false;activeEraser=false;
+ refreshAnnotationModes();
+ if(active)requestAnimationFrame(resizePenCanvas);
+}
+function setEraserMode(active){
+ eraserMode=active;highlightMode=false;penMode=false;activeEraser=false;
+ refreshAnnotationModes();
  if(active)requestAnimationFrame(resizePenCanvas);
 }
 function getCurrentStrokes(){
@@ -783,6 +881,8 @@ window.addEventListener("resize",()=>{hideSelectionMenu();requestAnimationFrame(
 
 $("highlightToggle").onclick=()=>setHighlightMode(!highlightMode);
 $("penToggle").onclick=()=>setPenMode(!penMode);
+$("eraserToggle").onclick=()=>setEraserMode(!eraserMode);
+$("clearPageAnnotations").onclick=clearCurrentPageAnnotations;
 document.querySelectorAll("[data-highlight]").forEach(button=>button.onclick=()=>{
  highlightColor=button.dataset.highlight;
  document.querySelectorAll("[data-highlight]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
@@ -803,6 +903,13 @@ $("clearPen").onclick=()=>{
  penStrokes[lessons[current].id]=[];persistPen();schedulePenDraw();
 };
 $("penCanvas").addEventListener("pointerdown",event=>{
+ if(eraserMode){
+  event.preventDefault();
+  activeEraser=true;
+  $("penCanvas").setPointerCapture(event.pointerId);
+  eraseAnnotationAtPoint(event.clientX,event.clientY);
+  return;
+ }
  if(!penMode)return;
  const rect=$("paperStage").getBoundingClientRect();
  if(rect.width<=0||rect.height<=0)return;
@@ -818,6 +925,10 @@ $("penCanvas").addEventListener("pointerdown",event=>{
  schedulePenDraw();
 });
 $("penCanvas").addEventListener("pointermove",event=>{
+ if(eraserMode&&activeEraser){
+  eraseAnnotationAtPoint(event.clientX,event.clientY);
+  return;
+ }
  if(!activeStroke||!penMode)return;
  const rect=$("paperStage").getBoundingClientRect();
  if(rect.width<=0||rect.height<=0)return;
@@ -830,6 +941,7 @@ $("penCanvas").addEventListener("pointermove",event=>{
  schedulePenDraw();
 });
 function finishPenStroke(){
+ if(activeEraser){activeEraser=false;return;}
  if(!activeStroke)return;
  activeStroke=null;persistPen();schedulePenDraw();
 }
