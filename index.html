@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#f5f4ee">
 <title>Community Medicine · Study Room</title>
 <style>
-:root{--bg:#f5f4ee;--paper:#fffefa;--ink:#202a25;--muted:#78827b;--line:#e6e8df;--green:#315d49;--soft:#e8f0e9;--gold:#b68b4a;--shadow:0 12px 35px rgba(30,45,35,.06)}
-[data-theme=dark]{--bg:#151b18;--paper:#1e2722;--ink:#edf1eb;--muted:#a3afa6;--line:#344139;--green:#a6c7ae;--soft:#293a30;--gold:#d6b478;--shadow:none}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
+:root{color-scheme:light;--bg:#f5f4ee;--paper:#fffefa;--ink:#202a25;--muted:#78827b;--line:#e6e8df;--green:#315d49;--soft:#e8f0e9;--gold:#b68b4a;--shadow:0 12px 35px rgba(30,45,35,.06)}
+[data-theme=dark]{color-scheme:dark;--bg:#151b18;--paper:#1e2722;--ink:#edf1eb;--muted:#a3afa6;--line:#344139;--green:#a6c7ae;--soft:#293a30;--gold:#d6b478;--shadow:none}
+*{box-sizing:border-box}button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
 .app{min-height:100vh;display:block}
-.side{position:fixed;z-index:30;inset:0 auto 0 0;width:min(320px,88vw);height:100vh;min-height:100vh;overflow:auto;background:var(--paper);border-right:1px solid var(--line);padding:24px 17px;transform:translateX(-105%);transition:transform .24s ease;box-shadow:var(--shadow)}
+.side{position:fixed;z-index:30;inset:0 auto 0 0;width:min(360px,92vw);height:100vh;min-height:100vh;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-right:1px solid var(--line);padding:24px 17px;transform:translateX(-105%);transition:transform .24s ease;box-shadow:var(--shadow)}
 .side.open{transform:translateX(0)}
 .drawer-backdrop{position:fixed;z-index:20;inset:0;background:rgba(8,14,10,.42);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
 .drawer-backdrop.open{opacity:1;visibility:visible}
@@ -358,7 +358,7 @@ function showStorageStatus(message){
 function writeJSON(key,value){
  try{localStorage.setItem(key,JSON.stringify(value));showStorageStatus("");return true;}
  catch(error){
-  showStorageStatus("Your browser could not save this annotation. Its local storage may be full. Clear some pen marks or browser site data, then try again.");
+  showStorageStatus("Your browser could not save this change. Local storage may be full; clear older pen marks or browser site data, then try again.");
   return false;
  }
 }
@@ -548,6 +548,7 @@ function renderNav(){
 function render(){
  const d=lessons[current],trackable=isTrackable(d),doneCount=trackableLessons.filter(lesson=>completed.has(lesson.id)).length;
  selectedWebText="";hideSelectionMenu();
+ document.title=d.title+" · Community Medicine Study Room";
  $("crumb").textContent="COMMUNITY MEDICINE / BLOCK "+d.block;
  $("eyebrow").textContent="BLOCK "+d.block+" · "+d.chapter;
  $("title").textContent=d.title;$("intro").textContent=d.intro;$("lo").textContent=d.lo;$("pagecount").textContent="Heading "+(current+1)+" of "+lessons.length;
@@ -720,7 +721,8 @@ document.addEventListener("keydown",event=>{
  }
  const target=event.target;
  const isEditing=target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
- if(isEditing||event.altKey||event.ctrlKey||event.metaKey)return;
+ const isControl=target&&target.closest("button,a,summary,[role=button],#sidebar");
+ if(isEditing||isControl||event.altKey||event.ctrlKey||event.metaKey)return;
  if(event.key==="ArrowRight"&&current<lessons.length-1){current++;render();}
  if(event.key==="ArrowLeft"&&current>0){current--;render();}
 });
@@ -810,12 +812,19 @@ $("menuToggle").onclick=()=>setDrawer(!$("sidebar").classList.contains("open"));
 $("sideClose").onclick=()=>setDrawer(false);
 $("drawerBackdrop").onclick=()=>setDrawer(false);
 $("treeSearch").addEventListener("input",renderNav);
+function setTheme(theme){
+ const dark=theme==="dark";
+ document.documentElement.dataset.theme=dark?"dark":"light";
+ $("theme").textContent=dark?"☀ Light":"◐ Theme";
+ $("theme").setAttribute("aria-pressed",String(dark));
+ $("theme").setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme");
+}
 $("theme").onclick=()=>{
  const dark=document.documentElement.dataset.theme!=="dark";
- document.documentElement.dataset.theme=dark?"dark":"light";
+ setTheme(dark?"dark":"light");
  writeText("cm-theme",dark?"dark":"light");
 };
-if(readText("cm-theme","light")==="dark")document.documentElement.dataset.theme="dark";
+setTheme(readText("cm-theme","light")==="dark"?"dark":"light");
 
 if("ResizeObserver" in window){
  const observer=new ResizeObserver(()=>requestAnimationFrame(resizePenCanvas));
