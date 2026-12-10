@@ -17,6 +17,10 @@ A lightweight, responsive, offline-friendly study website for KMU Community Medi
 7. Health Education and Health Promotion
 8. Health Management Information System (HMIS)
 9. Viral Hepatitis — Epidemiology and Prevention
+10. Intestinal Worm Infestations — Epidemiology and Control
+11. Dysentery and Diarrhoeal Disease Control
+12. Food Hygiene
+13. Other Topics — Vectors, Sterilisation, MCH and Prevention
 
 Each topic is divided into individual headings, with a separate high-yield MCQ review page. Content follows the supplied Haroon 2026 Block K PDF. Source discrepancies are flagged rather than silently reconciled.
 
