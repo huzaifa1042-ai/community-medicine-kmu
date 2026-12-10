@@ -68,6 +68,12 @@ details[open]>summary .tree-chevron{transform:rotate(45deg)}
 .tree-empty{margin:12px 5px;padding:13px 11px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:11px;line-height:1.5;text-align:center}
 .main{min-width:0}.top{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;gap:16px}
 .top-left{display:flex;align-items:center;gap:14px;min-width:0}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
+.fullscreen-btn{white-space:nowrap}
+.fullscreen-status{max-width:180px;font-size:10px;line-height:1.25;text-align:right}
+:fullscreen{background:var(--bg);overflow:auto}
+:fullscreen body{min-height:100vh}
+:fullscreen .app{min-height:100vh}
 .menu-btn{width:42px;height:42px;display:grid;place-items:center;font-size:21px;line-height:1;padding:0;border-radius:11px}
 .top-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 13px;border-radius:10px;cursor:pointer;font:inherit;font-size:13px}.btn:disabled{opacity:.35;cursor:not-allowed}.btn.primary{background:var(--green);border-color:var(--green);color:#fff}.btn.subtle{background:var(--soft);border-color:transparent;color:var(--green)}
@@ -112,6 +118,7 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
 @media(max-width:760px){.paper.mcq-review ol{columns:1;column-gap:0}.paper.mcq-review ol>li{font-size:13.5px;padding:8px 4px 9px 2px}.paper{padding:21px 18px;font-size:14.5px}.paper h2{font-size:21px;margin-top:25px}.paper h3{font-size:16px;margin-top:20px}.paper p{font-size:14.5px}.paper li{font-size:14px}.paper td,.paper th{padding:9px 10px}.intro{font-size:14px}}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}.progress{height:4px;background:var(--line);margin-top:12px;border-radius:9px;overflow:hidden}.bar{height:100%;background:var(--green);width:0;transition:width .2s}
 .progress-text{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:7px}.complete-row{display:flex;justify-content:flex-end;margin-top:14px}
+@media(max-width:520px){.top-actions{gap:6px}.fullscreen-btn{padding:8px 9px;font-size:11px}.fullscreen-status{display:none}}
 @media(max-width:760px){.top{padding:0 16px}.wrap{margin:29px auto 45px}.nav .btn{padding:8px 10px}.side{padding:19px 15px}.tree{margin-top:17px}.lesson-list{max-height:55vh;overflow:auto}} 
 
 /* Study tools */
@@ -186,7 +193,11 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
       <button class="btn menu-btn" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">☰</button>
       <span class="muted small top-title" id="crumb">COMMUNITY MEDICINE / BLOCK K</span>
     </div>
-    <button class="btn" id="theme" type="button">◐ Theme</button>
+    <div class="top-actions">
+      <span class="muted small fullscreen-status" id="fullscreenStatus" role="status" aria-live="polite" hidden></span>
+      <button class="btn fullscreen-btn" id="fullscreenToggle" type="button" aria-pressed="false" aria-label="Enter fullscreen">⛶ Fullscreen</button>
+      <button class="btn" id="theme" type="button">◐ Theme</button>
+    </div>
   </header>
   <section class="wrap">
     <div class="eyebrow" id="eyebrow">BLOCK K</div>
@@ -860,6 +871,45 @@ function setTheme(theme){
  $("theme").setAttribute("aria-pressed",String(dark));
  $("theme").setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme");
 }
+function getFullscreenElement(){
+ return document.fullscreenElement||document.webkitFullscreenElement||null;
+}
+function updateFullscreenButton(){
+ const active=!!getFullscreenElement();
+ const button=$("fullscreenToggle");
+ if(!button)return;
+ button.textContent=active?"⛶ Exit fullscreen":"⛶ Fullscreen";
+ button.setAttribute("aria-pressed",String(active));
+ button.setAttribute("aria-label",active?"Exit fullscreen":"Enter fullscreen");
+ button.title=active?"Exit fullscreen (Esc)":"Enter fullscreen";
+}
+async function toggleFullscreen(){
+ const status=$("fullscreenStatus");
+ if(status){status.hidden=true;status.textContent="";}
+ try{
+  if(getFullscreenElement()){
+   if(document.exitFullscreen)await document.exitFullscreen();
+   else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+   else throw new Error("Fullscreen exit is not supported by this browser.");
+  }else{
+   const root=document.documentElement;
+   if(root.requestFullscreen)await root.requestFullscreen();
+   else if(root.webkitRequestFullscreen)root.webkitRequestFullscreen();
+   else throw new Error("Fullscreen is not supported by this browser.");
+  }
+ }catch(error){
+  if(status){
+   status.textContent=error&&error.message?error.message:"Fullscreen could not be changed. Try again.";
+   status.hidden=false;
+  }
+ }
+ updateFullscreenButton();
+}
+$("fullscreenToggle").addEventListener("click",toggleFullscreen);
+document.addEventListener("fullscreenchange",updateFullscreenButton);
+document.addEventListener("webkitfullscreenchange",updateFullscreenButton);
+updateFullscreenButton();
+
 $("theme").onclick=()=>{
  const dark=document.documentElement.dataset.theme!=="dark";
  setTheme(dark?"dark":"light");
