@@ -25,6 +25,8 @@ A lightweight, responsive, offline-friendly study website for KMU Community Medi
 Each topic is divided into individual headings, with a separate high-yield MCQ review page. Content follows the supplied Haroon 2026 Block K PDF. Source discrepancies are flagged rather than silently reconciled.
 
 ## Study tools
+- Fact-heavy points are spaced across separate lines where the source uses semicolon-separated clauses; wording and figures are retained
+- MCQ review pages use a two-column layout on desktop and a single column on smaller screens
 - Select text in a lesson and right-click to open a custom **Search the web** action (Bing)
 - Drag-select text with Highlighter enabled to apply a soft pastel highlight with a fine underline
 - Four highlighter colours
