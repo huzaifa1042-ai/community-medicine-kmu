@@ -235,17 +235,16 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
         <button class="swatch" type="button" data-pen="berry" aria-label="Berry pen" aria-pressed="false"></button>
         <button class="swatch" type="button" data-pen="charcoal" aria-label="Charcoal pen" aria-pressed="false"></button>
       </div>
-    <div class="tool-panel" id="eraserPanel" hidden>
-      <p class="tool-caption">Tap or drag over a highlight or pen line to erase it. Erasing affects this heading only.</p>
-      <div class="pen-options">
-        <button class="pen-action danger" id="clearPageAnnotations" type="button">Clear all highlights &amp; lines on this page</button>
-      </div>
-    </div>
-
       <div class="pen-options">
         <label>Size <input id="penSize" type="range" min="1" max="7" value="2.5" step=".5"><span id="penSizeValue">2.5</span></label>
         <button class="pen-action" id="undoPen" type="button">Undo</button>
         <button class="pen-action" id="clearPen" type="button">Clear marks</button>
+      </div>
+    </div>
+    <div class="tool-panel" id="eraserPanel" hidden>
+      <p class="tool-caption">Tap or drag over a highlight or pen line to erase it. Erasing affects this heading only.</p>
+      <div class="pen-options">
+        <button class="pen-action danger" id="clearPageAnnotations" type="button">Clear all highlights &amp; lines on this page</button>
       </div>
     </div>
     <div class="paper-stage" id="paperStage">
@@ -705,7 +704,10 @@ function clearCurrentPageAnnotations(){
  const penSaved=writeJSON("cm-pen-strokes",penStrokes);
  $("lesson").innerHTML=formatLessonMarkup(lesson.body);
  schedulePenDraw();
- if(!highlightsSaved||!penSaved)return;
+ if(!highlightsSaved||!penSaved){
+  showStorageStatus("The page was cleared on screen, but the browser could not save both changes. Some annotations may return after refresh.");
+  return;
+ }
  showStorageStatus("All highlights and pen lines removed from this heading.");
  setEraserMode(false);
 }
