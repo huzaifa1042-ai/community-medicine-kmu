@@ -221,7 +221,7 @@ function showStorageStatus(message){
  el.hidden=!message;
 }
 function writeJSON(key,value){
- try{localStorage.setItem(key,JSON.stringify(value));return true;}
+ try{localStorage.setItem(key,JSON.stringify(value));showStorageStatus("");return true;}
  catch(error){
   showStorageStatus("Your browser could not save this annotation. Its local storage may be full. Clear some pen marks or browser site data, then try again.");
   return false;
@@ -457,7 +457,11 @@ document.addEventListener("pointerdown",event=>{
  if(!$("selectionMenu").hidden&&!$("selectionMenu").contains(event.target))hideSelectionMenu();
 });
 document.addEventListener("keydown",event=>{
- if(event.key==="Escape")hideSelectionMenu();
+ if(event.key==="Escape"){
+  hideSelectionMenu();
+  if($("sidebar").classList.contains("open"))setDrawer(false);
+  return;
+ }
  const target=event.target;
  const isEditing=target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
  if(isEditing||event.altKey||event.ctrlKey||event.metaKey)return;
