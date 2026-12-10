@@ -59,6 +59,45 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
 .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}.progress{height:4px;background:var(--line);margin-top:12px;border-radius:9px;overflow:hidden}.bar{height:100%;background:var(--green);width:0;transition:width .2s}
 .progress-text{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:7px}.complete-row{display:flex;justify-content:flex-end;margin-top:14px}
 @media(max-width:760px){.top{padding:0 16px}.wrap{margin:29px auto 45px}.nav .btn{padding:8px 10px}.side{padding:19px 15px}.tree{margin-top:17px}.lesson-list{max-height:55vh;overflow:auto}} 
+
+/* Study tools */
+.study-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.tool-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;border-radius:10px;font:600 12px system-ui,sans-serif;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
+.tool-btn:hover{background:var(--soft);border-color:color-mix(in srgb,var(--green) 30%,var(--line))}
+.tool-btn.active{background:var(--soft);border-color:var(--green);color:var(--green);box-shadow:0 0 0 2px color-mix(in srgb,var(--green) 10%,transparent)}
+.tool-icon{font-size:16px;line-height:1}
+.tool-panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin:0 0 14px;box-shadow:var(--shadow)}
+.tool-panel[hidden]{display:none}
+.search-row{display:flex;gap:8px;align-items:center}
+.search-input{width:100%;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:var(--ink);font:inherit;font-size:13px;outline:none}
+.search-input:focus{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 12%,transparent)}
+.search-results{display:grid;gap:5px;margin-top:9px;max-height:245px;overflow:auto}
+.search-result{border:0;background:transparent;text-align:left;padding:9px 10px;border-radius:8px;cursor:pointer;color:var(--ink);font:inherit}
+.search-result:hover{background:var(--soft)}
+.search-result strong{display:block;color:var(--green);font-size:12px}
+.search-result span{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:2px}
+.tool-caption{color:var(--muted);font-size:11px;margin:0 0 8px}
+.palette-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.palette-label{font-size:11px;color:var(--muted);margin-right:3px}
+.swatch{width:25px;height:25px;border-radius:50%;border:2px solid var(--line);cursor:pointer;position:relative}
+.swatch[aria-pressed="true"]{outline:2px solid var(--green);outline-offset:2px}
+.swatch[data-highlight="sun"]{background:#f0d98a}.swatch[data-highlight="sage"]{background:#a9cbb7}.swatch[data-highlight="rose"]{background:#e9b7bd}.swatch[data-highlight="lilac"]{background:#c9bce8}
+.swatch[data-pen="ink"]{background:#315d49}.swatch[data-pen="blue"]{background:#477cb8}.swatch[data-pen="berry"]{background:#a85d73}.swatch[data-pen="charcoal"]{background:#4a514d}
+.pen-options{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.pen-options label{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.pen-options input[type="range"]{width:95px;accent-color:var(--green)}
+.pen-action{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 9px;font-size:11px;cursor:pointer}
+.paper-stage{position:relative}
+.pen-canvas{position:absolute;z-index:5;top:0;left:0;display:block;pointer-events:none;touch-action:none}
+.pen-canvas.drawing{pointer-events:auto;cursor:crosshair}
+.reader-highlight{border-radius:2px;padding:0 .025em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hl-sun{background:linear-gradient(transparent 53%,rgba(240,217,138,.50) 53%);border-bottom:1px solid rgba(184,143,54,.64)}
+.hl-sage{background:linear-gradient(transparent 53%,rgba(169,203,183,.52) 53%);border-bottom:1px solid rgba(74,133,97,.56)}
+.hl-rose{background:linear-gradient(transparent 53%,rgba(233,183,189,.50) 53%);border-bottom:1px solid rgba(180,103,116,.56)}
+.hl-lilac{background:linear-gradient(transparent 53%,rgba(201,188,232,.56) 53%);border-bottom:1px solid rgba(132,108,183,.58)}
+.search-hit{background:rgba(243,190,82,.38);border-radius:3px;box-shadow:0 0 0 1px rgba(190,139,44,.18)}
+@media(max-width:600px){.study-tools{gap:6px}.tool-btn{padding:8px 10px;font-size:11px}.tool-panel{padding:10px}.search-row{align-items:stretch}.pen-options{gap:9px}.paper-stage .paper{min-height:280px}}
+
 @media(prefers-reduced-motion:reduce){.side,.drawer-backdrop{transition:none}}
 </style>
 </head>
@@ -84,7 +123,42 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
     <h1 id="title">Health Care System of Pakistan</h1>
     <p class="intro" id="intro"></p>
     <div class="meta"><span id="lo"></span><span id="pagecount"></span></div>
-    <article class="paper" id="lesson"></article>
+    <div class="study-tools" aria-label="Study tools">
+      <button class="tool-btn" id="searchToggle" type="button" aria-expanded="false"><span class="tool-icon">⌕</span> Search</button>
+      <button class="tool-btn" id="highlightToggle" type="button" aria-pressed="false"><span class="tool-icon">▰</span> Highlighter</button>
+      <button class="tool-btn" id="penToggle" type="button" aria-pressed="false"><span class="tool-icon">✎</span> Pen</button>
+    </div>
+    <div class="tool-panel" id="searchPanel" hidden>
+      <div class="search-row"><input class="search-input" id="searchInput" type="search" placeholder="Search all Block K headings and notes…" autocomplete="off"><button class="pen-action" id="clearSearch" type="button">Clear</button></div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <div class="tool-panel" id="highlightPanel" hidden>
+      <p class="tool-caption">Select the text by dragging across it. Release to apply the highlight.</p>
+      <div class="palette-row"><span class="palette-label">Colour</span>
+        <button class="swatch" type="button" data-highlight="sun" aria-label="Soft yellow" aria-pressed="true"></button>
+        <button class="swatch" type="button" data-highlight="sage" aria-label="Sage green" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-highlight="rose" aria-label="Soft rose" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-highlight="lilac" aria-label="Soft lilac" aria-pressed="false"></button>
+      </div>
+    </div>
+    <div class="tool-panel" id="penPanel" hidden>
+      <p class="tool-caption">Draw directly over the page. Your pen marks are saved for this heading.</p>
+      <div class="palette-row"><span class="palette-label">Pen</span>
+        <button class="swatch" type="button" data-pen="ink" aria-label="Green pen" aria-pressed="true"></button>
+        <button class="swatch" type="button" data-pen="blue" aria-label="Blue pen" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-pen="berry" aria-label="Berry pen" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-pen="charcoal" aria-label="Charcoal pen" aria-pressed="false"></button>
+      </div>
+      <div class="pen-options">
+        <label>Size <input id="penSize" type="range" min="1" max="7" value="2.5" step=".5"><span id="penSizeValue">2.5</span></label>
+        <button class="pen-action" id="undoPen" type="button">Undo</button>
+        <button class="pen-action" id="clearPen" type="button">Clear marks</button>
+      </div>
+    </div>
+    <div class="paper-stage" id="paperStage">
+      <article class="paper" id="lesson"></article>
+      <canvas class="pen-canvas" id="penCanvas" aria-label="Freehand pen layer"></canvas>
+    </div>
     <div class="complete-row"><button class="btn subtle" id="mark" type="button">Mark heading complete ✓</button></div>
     <div class="nav">
       <button class="btn" id="prev" type="button">← Previous</button>
@@ -134,6 +208,11 @@ const lessons = [
 const $=id=>document.getElementById(id);
 const completed=new Set(JSON.parse(localStorage.getItem("cm-completed")||"[]"));
 let current=Math.min(Number(localStorage.getItem("cm-current")||0),lessons.length-1);
+function readLocalObject(key){try{return JSON.parse(localStorage.getItem(key)||"{}")||{};}catch{return {};}}
+const savedHighlights=readLocalObject("cm-reader-highlights");
+const penStrokes=readLocalObject("cm-pen-strokes");
+let highlightMode=false,penMode=false,highlightColor="sun",penColor="#315d49",penWidth=2.5,searchTerm="";
+const penColors={ink:"#315d49",blue:"#477cb8",berry:"#a85d73",charcoal:"#4a514d"};
 function renderNav(){
  const tree=$("tree");
  const openBlocks=new Set([...tree.querySelectorAll(".block-group[open]")].map(d=>d.dataset.block));
@@ -166,7 +245,11 @@ function render(){
  $("crumb").textContent="COMMUNITY MEDICINE / BLOCK "+d.block;
  $("eyebrow").textContent="BLOCK "+d.block+" · "+d.chapter;
  $("title").textContent=d.title;$("intro").textContent=d.intro;$("lo").textContent=d.lo;$("pagecount").textContent="Heading "+(current+1)+" of "+lessons.length;
- $("lesson").innerHTML=d.body;$("count").textContent=(current+1)+" / "+lessons.length;
+ $("lesson").innerHTML=savedHighlights[current]||d.body;$("count").textContent=(current+1)+" / "+lessons.length;
+ $("penCanvas").classList.toggle("drawing",penMode);$("penCanvas").style.pointerEvents=penMode?"auto":"none";
+ $("penToggle").classList.toggle("active",penMode);$("penToggle").setAttribute("aria-pressed",String(penMode));
+ $("highlightToggle").classList.toggle("active",highlightMode);$("highlightToggle").setAttribute("aria-pressed",String(highlightMode));
+ requestAnimationFrame(()=>{resizePenCanvas();if(searchTerm)applySearchHighlights(searchTerm);});
  $("prev").disabled=current===0;$("next").disabled=current===lessons.length-1;
  $("mark").textContent=completed.has(current)?"✓ Heading completed — undo":"Mark heading complete ✓";
  $("bar").style.width=(completed.size/lessons.length*100)+"%";
@@ -174,6 +257,164 @@ function render(){
  $("progressPct").textContent=Math.round(completed.size/lessons.length*100)+"%";
  localStorage.setItem("cm-current",String(current));renderNav();window.scrollTo({top:0,behavior:"smooth"});
 }
+
+function clearSearchHighlights(){
+ $("lesson").querySelectorAll(".search-hit").forEach(el=>{const parent=el.parentNode;if(!parent)return;parent.replaceChild(document.createTextNode(el.textContent||""),el);parent.normalize();});
+}
+function markTextMatches(root,query,className){
+ if(!query)return;
+ const escaped=query.replace(/[.*+?^${}()|[\]\\]/g,"\\$("prev").onclick=()=>{if(current>0){current--;render();}};");
+ const regex=new RegExp(escaped,"gi"),walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const nodes=[];let n;
+ while((n=walker.nextNode())){
+  if(!n.nodeValue||!n.nodeValue.toLowerCase().includes(query.toLowerCase()))continue;
+  if(n.parentElement&&n.parentElement.closest("button,.swatch,.tag,.search-hit"))continue;
+  nodes.push(n);
+ }
+ nodes.reverse().forEach(node=>{
+  const value=node.nodeValue,frag=document.createDocumentFragment();let last=0,m;
+  regex.lastIndex=0;
+  while((m=regex.exec(value))!==null){
+   if(m.index>last)frag.append(document.createTextNode(value.slice(last,m.index)));
+   const span=document.createElement("span");span.className=className;span.textContent=m[0];frag.append(span);last=m.index+m[0].length;
+   if(m[0].length===0)regex.lastIndex++;
+  }
+  if(last<value.length)frag.append(document.createTextNode(value.slice(last)));
+  if(node.parentNode)node.parentNode.replaceChild(frag,node);
+ });
+}
+function applySearchHighlights(query){clearSearchHighlights();if(query.trim())markTextMatches($("lesson"),query.trim(), "search-hit");}
+function lessonPlainText(lesson){
+ const box=document.createElement("div");box.innerHTML=lesson.body;return (box.textContent||"").replace(/\\s+/g," ").trim();
+}
+function updateSearchResults(query){
+ const box=$("searchResults");box.innerHTML="";
+ const q=query.trim();
+ if(!q){const hint=document.createElement("div");hint.className="tool-caption";hint.textContent="Search lesson titles and note content across the study room.";box.append(hint);return;}
+ const matches=[];
+ lessons.forEach((lesson,index)=>{
+  const hay=(lesson.title+" "+lesson.chapter+" "+lessonPlainText(lesson)).toLowerCase();
+  const at=hay.indexOf(q.toLowerCase());
+  if(at<0)return;
+  const plain=lessonPlainText(lesson),pos=plain.toLowerCase().indexOf(q.toLowerCase());
+  const snippet=pos>=0?"…"+plain.slice(Math.max(0,pos-55),Math.min(plain.length,pos+q.length+95))+"…":lesson.chapter;
+  matches.push({index,lesson,snippet});
+ });
+ if(!matches.length){const empty=document.createElement("div");empty.className="tool-caption";empty.textContent="No matching headings found.";box.append(empty);return;}
+ const count=document.createElement("div");count.className="tool-caption";count.textContent=matches.length+" matching heading"+(matches.length===1?"":"s");box.append(count);
+ matches.slice(0,15).forEach(match=>{
+  const button=document.createElement("button");button.type="button";button.className="search-result";
+  const strong=document.createElement("strong");strong.textContent=match.lesson.title;
+  const detail=document.createElement("span");detail.textContent="Block "+match.lesson.block+" · "+match.lesson.chapter+" — "+match.snippet;
+  button.append(strong,detail);button.onclick=()=>{current=match.index;render();$("lesson").scrollIntoView({behavior:"smooth",block:"start"});};
+  box.append(button);
+ });
+ if(matches.length>15){const more=document.createElement("div");more.className="tool-caption";more.textContent="Showing the first 15 matches. Add more words to narrow your search.";box.append(more);}
+}
+function saveHighlights(){savedHighlights[current]=$("lesson").innerHTML;localStorage.setItem("cm-reader-highlights",JSON.stringify(savedHighlights));}
+function applySelectionHighlight(){
+ if(!highlightMode)return;
+ const selection=window.getSelection();if(!selection||selection.isCollapsed||!selection.toString().trim())return;
+ const range=selection.getRangeAt(0);
+ if(!$("lesson").contains(range.commonAncestorContainer))return;
+ clearSearchHighlights();
+ const walker=document.createTreeWalker($("lesson"),NodeFilter.SHOW_TEXT);
+ const nodes=[];let node;
+ while((node=walker.nextNode())){
+  if(!range.intersectsNode(node))continue;
+  if(node.parentElement&&node.parentElement.closest(".reader-highlight,.tag,button"))continue;
+  let start=node===range.startContainer?range.startOffset:0;
+  let end=node===range.endContainer?range.endOffset:node.nodeValue.length;
+  start=Math.max(0,Math.min(start,node.nodeValue.length));end=Math.max(start,Math.min(end,node.nodeValue.length));
+  if(end>start)nodes.push({node,start,end});
+ }
+ let applied=false;
+ for(let i=nodes.length-1;i>=0;i--){
+  const {node,start,end}=nodes[i],value=node.nodeValue,fragment=document.createDocumentFragment();
+  if(start)fragment.append(document.createTextNode(value.slice(0,start)));
+  const mark=document.createElement("span");mark.className="reader-highlight hl-"+highlightColor;mark.textContent=value.slice(start,end);fragment.append(mark);
+  if(end<value.length)fragment.append(document.createTextNode(value.slice(end)));
+  if(node.parentNode){node.parentNode.replaceChild(fragment,node);applied=true;}
+ }
+ selection.removeAllRanges();
+ if(applied)saveHighlights();
+}
+function setHighlightMode(active){
+ highlightMode=active;penMode=false;
+ $("highlightPanel").hidden=!active;$("penPanel").hidden=true;
+ $("highlightToggle").classList.toggle("active",active);$("highlightToggle").setAttribute("aria-pressed",String(active));
+ $("penToggle").classList.remove("active");$("penToggle").setAttribute("aria-pressed","false");
+ $("penCanvas").classList.remove("drawing");$("penCanvas").style.pointerEvents="none";
+}
+function setPenMode(active){
+ penMode=active;highlightMode=false;
+ $("penPanel").hidden=!active;$("highlightPanel").hidden=true;
+ $("penToggle").classList.toggle("active",active);$("penToggle").setAttribute("aria-pressed",String(active));
+ $("highlightToggle").classList.remove("active");$("highlightToggle").setAttribute("aria-pressed","false");
+ $("penCanvas").classList.toggle("drawing",active);$("penCanvas").style.pointerEvents=active?"auto":"none";
+ if(active)requestAnimationFrame(resizePenCanvas);
+}
+function getCurrentStrokes(){return penStrokes[current]||(penStrokes[current]=[]);}
+function persistPen(){localStorage.setItem("cm-pen-strokes",JSON.stringify(penStrokes));}
+function drawPen(){
+ const canvas=$("penCanvas"),stage=$("paperStage");if(!canvas||!stage)return;
+ const rect=stage.getBoundingClientRect(),ctx=canvas.getContext("2d"),ratio=Math.max(1,window.devicePixelRatio||1);
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,rect.width,rect.height);
+ (penStrokes[current]||[]).forEach(stroke=>{
+  if(!stroke.points||!stroke.points.length)return;
+  ctx.strokeStyle=stroke.color;ctx.fillStyle=stroke.color;ctx.lineWidth=stroke.width;ctx.lineCap="round";ctx.lineJoin="round";
+  if(stroke.points.length===1){const p=stroke.points[0];ctx.beginPath();ctx.arc(p.x*rect.width,p.y*rect.height,stroke.width/2,0,Math.PI*2);ctx.fill();return;}
+  ctx.beginPath();stroke.points.forEach((p,i)=>{const x=p.x*rect.width,y=p.y*rect.height;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();
+ });
+}
+function resizePenCanvas(){
+ const canvas=$("penCanvas"),stage=$("paperStage");if(!canvas||!stage)return;
+ const rect=stage.getBoundingClientRect(),ratio=Math.max(1,window.devicePixelRatio||1);
+ canvas.width=Math.max(1,Math.round(rect.width*ratio));canvas.height=Math.max(1,Math.round(rect.height*ratio));
+ canvas.style.width=rect.width+"px";canvas.style.height=rect.height+"px";drawPen();
+}
+$("lesson").addEventListener("mouseup",applySelectionHighlight);
+$("lesson").addEventListener("touchend",()=>{if(highlightMode)setTimeout(applySelectionHighlight,0);});
+$("searchToggle").onclick=()=>{
+ const panel=$("searchPanel"),opening=panel.hidden;panel.hidden=!opening;
+ $("searchToggle").classList.toggle("active",opening);$("searchToggle").setAttribute("aria-expanded",String(opening));
+ if(opening){$("searchInput").focus();updateSearchResults($("searchInput").value);}
+};
+$("searchInput").addEventListener("input",e=>{searchTerm=e.target.value.trim();updateSearchResults(searchTerm);applySearchHighlights(searchTerm);});
+$("clearSearch").onclick=()=>{$("searchInput").value="";searchTerm="";updateSearchResults("");clearSearchHighlights();$("searchInput").focus();};
+$("highlightToggle").onclick=()=>setHighlightMode(!highlightMode);
+$("penToggle").onclick=()=>setPenMode(!penMode);
+document.querySelectorAll("[data-highlight]").forEach(button=>button.onclick=()=>{
+ highlightColor=button.dataset.highlight;
+ document.querySelectorAll("[data-highlight]").forEach(x=>x.setAttribute("aria-pressed",String(x===button)));
+});
+document.querySelectorAll("[data-pen]").forEach(button=>button.onclick=()=>{
+ penColor=penColors[button.dataset.pen];
+ document.querySelectorAll("[data-pen]").forEach(x=>x.setAttribute("aria-pressed",String(x===button)));
+});
+$("penSize").addEventListener("input",e=>{penWidth=Number(e.target.value);$("penSizeValue").textContent=penWidth;});
+$("undoPen").onclick=()=>{const strokes=getCurrentStrokes();strokes.pop();persistPen();drawPen();};
+$("clearPen").onclick=()=>{if(!getCurrentStrokes().length)return;if(!confirm("Clear all pen marks on this heading?"))return;penStrokes[current]=[];persistPen();drawPen();};
+let activeStroke=null;
+$("penCanvas").addEventListener("pointerdown",e=>{
+ if(!penMode)return;e.preventDefault();
+ const rect=$("paperStage").getBoundingClientRect();
+ activeStroke={color:penColor,width:penWidth,points:[{x:(e.clientX-rect.left)/rect.width,y:(e.clientY-rect.top)/rect.height}]};
+ getCurrentStrokes().push(activeStroke);$("penCanvas").setPointerCapture(e.pointerId);drawPen();
+});
+$("penCanvas").addEventListener("pointermove",e=>{
+ if(!activeStroke||!penMode)return;
+ const rect=$("paperStage").getBoundingClientRect();
+ activeStroke.points.push({x:(e.clientX-rect.left)/rect.width,y:(e.clientY-rect.top)/rect.height});drawPen();
+});
+function finishPenStroke(){if(!activeStroke)return;activeStroke=null;persistPen();}
+$("penCanvas").addEventListener("pointerup",finishPenStroke);
+$("penCanvas").addEventListener("pointercancel",finishPenStroke);
+window.addEventListener("resize",()=>requestAnimationFrame(resizePenCanvas));
+document.addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("searchPanel").hidden=false;$("searchToggle").classList.add("active");$("searchToggle").setAttribute("aria-expanded","true");$("searchInput").focus();}
+});
+
 $("prev").onclick=()=>{if(current>0){current--;render();}};
 $("next").onclick=()=>{if(current<lessons.length-1){current++;render();}};
 $("mark").onclick=()=>{if(completed.has(current))completed.delete(current);else completed.add(current);localStorage.setItem("cm-completed",JSON.stringify([...completed]));render();};
