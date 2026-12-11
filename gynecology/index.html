@@ -123,6 +123,12 @@ body.drawer-open{overflow:hidden}
 .article{min-height:260px}
 @media(max-width:760px){.section-summary{font-size:10px}.planned-note{margin-left:35px}}
 
+
+.lesson-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 35px}
+.lesson-nav .btn:disabled{opacity:.35;cursor:not-allowed}
+.lesson-nav #count{font-variant-numeric:tabular-nums;text-align:center}
+@media(max-width:520px){.lesson-nav .btn{padding:8px 9px;font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -268,7 +274,8 @@ body.drawer-open{overflow:hidden}
 <div class="source-note">Source: Irfan Masood &amp; Wida Elyassi, <em>Obstetrics &amp; Gynaecology</em>, Third Edition, Part I (Gynaecology), Chapter 1, printed pages 3–12. This is a simplified, reorganised study aid based on the supplied pages; it is not a substitute for the original textbook or clinical supervision. Numerical cut-offs and examination conventions are retained as presented in this edition.</div>
 </article>
 <div id="phasePlaceholder" class="empty-state" hidden><strong>This chapter is scheduled for a later phase.</strong>The chapter title and page range are already mapped from the book's contents. I will add its notes after reviewing the corresponding scanned pages, rather than filling the section with generic or unverified material.</div>
-<div class="complete-row"><p id="completeText">Mark this chapter complete when you have finished revising it. Your progress is saved in this browser.</p><button id="markDone" type="button">Mark chapter complete ✓</button></div>
+<div class="complete-row"><p id="completeText">Mark this heading complete when you have finished revising it. Your progress is saved in this browser.</p><button id="markDone" type="button">Mark heading complete ✓</button></div>
+<div class="lesson-nav"><button class="btn" id="prev" type="button">← Previous heading</button><span class="muted small" id="count"></span><button class="btn" id="next" type="button">Next heading →</button></div>
 </main></div>
 <script>
 (()=>{'use strict';
@@ -304,7 +311,7 @@ const article=$('article'),sourceMarkup=article.innerHTML;
 function parseSections(markup){
  const template=document.createElement('template');template.innerHTML=markup;
  const sections=[];let section=null,lesson=null,prelude=[];
- const flushPrelude=()=>{if(section&&prelude.length){const meaningful=prelude.some(n=>n.textContent.trim());if(meaningful)section.lessons.push({title:'Overview',body:prelude.map(n=>n.outerHTML||n.textContent).join('')});prelude=[]}};
+ const flushPrelude=()=>{if(section&&prelude.length){const meaningful=prelude.some(n=>n.textContent.trim());if(meaningful)section.lessons.push({title:section.title.toLowerCase().includes('quick revision checklist')?'Checklist':'Overview',body:prelude.map(n=>n.outerHTML||n.textContent).join('')});prelude=[]}};
  [...template.content.childNodes].forEach(node=>{
   if(node.nodeType===Node.TEXT_NODE&&!node.textContent.trim())return;
   if(node.nodeType===Node.ELEMENT_NODE&&node.tagName==='H2'){
