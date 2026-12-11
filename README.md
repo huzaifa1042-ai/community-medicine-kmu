@@ -67,3 +67,4 @@ Open [the study website](https://huzaifa1042-ai.github.io/community-medicine-kmu
 - Section 13: Protein-Energy Malnutrition and Obesity (7 individual pages, including all 24 source MCQ pointers).
 - Section 14: Food Hygiene and Food-Borne Disease (4 individual pages, including all 3 source MCQ pointers).
 - Section 15: Safe Motherhood and Antenatal Care (7 individual pages, including all 27 source MCQ pointers).
+- Section 16: Child Health — GOBI-FFF, Growth Monitoring, Breastfeeding and IMNCI (9 individual pages, including all 27 source MCQ pointers).
