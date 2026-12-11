@@ -1,0 +1,36 @@
+name: Validate study room
+on:
+  pull_request:
+    paths:
+      - "study/**"
+      - "gynecology/**"
+      - ".github/workflows/validate-study-room.yml"
+  push:
+    branches:
+      - "feature/medical-study-hub-gynaecology"
+jobs:
+  javascript-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check inline JavaScript
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('gynecology/index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+            .map(match => match[1].trim()).filter(Boolean);
+          if (!scripts.length) throw new Error('No inline JavaScript found');
+          scripts.forEach((script, index) => {
+            const file = `/tmp/gynae-inline-${index}.js`;
+            fs.writeFileSync(file, script);
+            require('child_process').execFileSync('node', ['--check', file], {stdio: 'inherit'});
+          });
+          console.log(`Checked ${scripts.length} inline script(s).`);
+          NODE
+      - name: Ensure Community Medicine root remains untouched
+        run: |
+          git diff --exit-code origin/main...HEAD -- index.html
