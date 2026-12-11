@@ -453,7 +453,7 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
     <p class="intro" id="intro"></p>
     <div class="meta"><span id="lo"></span><span id="pagecount"></span></div>
     <div class="study-tools" aria-label="Study tools">
-      <span class="tool-hint">Select text and right-click to search the web.</span>
+      <span class="tool-hint">Select text and right-click to search the web. · Text size: Ctrl + + / Ctrl + − (Mac: ⌘ + + / ⌘ + −), Ctrl + 0 resets.</span>
       <button class="tool-btn" id="highlightToggle" type="button" aria-pressed="false"><span class="tool-icon">▰</span> Highlighter</button>
       <button class="tool-btn" id="penToggle" type="button" aria-pressed="false"><span class="tool-icon">✎</span> Pen</button>
       <button class="tool-btn" id="eraserToggle" type="button" aria-pressed="false"><span class="tool-icon">⌫</span> Eraser</button>
@@ -820,6 +820,15 @@ const completed=new Set((Array.isArray(oldCompleted)?oldCompleted:[]).map(value=
 }).filter(id=>typeof id==="string"&&trackableLessons.some(lesson=>lesson.id===id)));
 writeJSON("cm-completed",[...completed]);
 
+let readingFontSize=15;
+function setReadingFontSize(next){readingFontSize=Math.max(12,Math.min(22,next));$("lesson").style.fontSize=readingFontSize+"px";}
+document.addEventListener("keydown",event=>{
+ const target=event.target,isEditing=target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+ if(isEditing||!(event.ctrlKey||event.metaKey)||event.altKey)return;
+ if(event.key==="+"||event.key==="="||event.key==="Add"||event.code==="NumpadAdd"){event.preventDefault();setReadingFontSize(readingFontSize+1);}
+ else if(event.key==="-"||event.key==="_"||event.key==="Subtract"||event.code==="NumpadSubtract"){event.preventDefault();setReadingFontSize(readingFontSize-1);}
+ else if(event.key==="0"){event.preventDefault();setReadingFontSize(15);}
+});
 const savedCurrent=Number(readText("cm-current","0"));
 let current=Number.isInteger(savedCurrent)?Math.max(0,Math.min(savedCurrent,lessons.length-1)):0;
 let highlightMode=false,penMode=false,eraserMode=false,highlightColor="sun",penColor="#315d49",penWidth=2.5;
@@ -1019,7 +1028,7 @@ function render(){
  const mcqReview=/High-Yield MCQ Review/i.test(d.title);
  $("lesson").classList.toggle("mcq-review",mcqReview);
  const savedMarkup=savedHighlights[d.id];
- $("lesson").innerHTML=formatLessonMarkup(savedMarkup?mergeSavedLessonVisuals(savedMarkup,d.body):d.body);
+ $("lesson").innerHTML=formatLessonMarkup(savedMarkup?mergeSavedLessonVisuals(savedMarkup,d.body):d.body);$("lesson").style.fontSize=readingFontSize+"px";
  $("count").textContent=(current+1)+" / "+lessons.length;
  $("penCanvas").classList.toggle("drawing",penMode);$("penCanvas").classList.toggle("erasing",eraserMode);
  $("penCanvas").style.pointerEvents=(penMode||eraserMode)?"auto":"none";
