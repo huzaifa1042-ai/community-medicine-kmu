@@ -129,6 +129,32 @@ body.drawer-open{overflow:hidden}
 .lesson-nav #count{font-variant-numeric:tabular-nums;text-align:center}
 @media(max-width:520px){.lesson-nav .btn{padding:8px 9px;font-size:11px}}
 
+
+/* Clear, readable nested lesson links in the chapter drawer */
+.chapter-group{margin:5px 0 9px}
+.chapter-group>summary{display:flex;align-items:flex-start;gap:10px;list-style:none;padding:10px 9px;border:1px solid var(--line);border-radius:11px;background:var(--paper);cursor:pointer}
+.chapter-group>summary::-webkit-details-marker{display:none}
+.chapter-group>summary:hover,.chapter-group[open]>summary{background:var(--soft);border-color:color-mix(in srgb,var(--green) 22%,var(--line))}
+.tree-chevron{display:inline-block;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .16s ease;flex:0 0 7px;margin:5px 2px 0 0}
+details[open]>summary .tree-chevron{transform:rotate(45deg);margin-top:3px}
+.tree-section-number{display:grid;place-items:center;flex:0 0 27px;height:27px;border:1px solid var(--line);border-radius:8px;color:var(--green);font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.tree-section-main{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.tree-section-name{font-size:12px;line-height:1.4;font-weight:700;color:var(--ink)}
+.tree-section-meta{font-size:10px;line-height:1.35;color:var(--muted)}
+.section-group{margin:7px 0 8px 15px;padding-left:10px}
+.section-summary{padding:9px 8px;font-size:11px;line-height:1.45;border:1px solid transparent}
+.section-summary:hover{border-color:var(--line)}
+.section-count{font-size:10px;font-weight:650}
+.lesson-list{display:flex;flex-direction:column;gap:3px;margin:5px 0 8px 12px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.item{display:flex;align-items:flex-start;gap:9px;width:100%;padding:8px 9px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--ink);text-align:left;cursor:pointer;font:500 12px/1.45 system-ui,sans-serif}
+.item:hover{background:var(--soft);border-color:var(--line)}
+.item.active{background:var(--soft);border-color:color-mix(in srgb,var(--green) 30%,var(--line));color:var(--green);font-weight:700;box-shadow:inset 2px 0 0 var(--green)}
+.item.done .tree-item-title{color:var(--muted)}
+.tree-item-index{display:grid;place-items:center;flex:0 0 21px;min-height:21px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:9px;font-weight:750;font-variant-numeric:tabular-nums}
+.item.active .tree-item-index{border-color:var(--green);color:var(--green)}
+.tree-item-title{flex:1;min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){.item{font-size:11.5px;padding:8px}.tree-section-name{font-size:11.5px}}
+
 </style>
 </head>
 <body>
@@ -183,6 +209,8 @@ body.drawer-open{overflow:hidden}
 <h3>Obstetric history</h3>
 <p>For every pregnancy, ask about the outcome and relevant maternal and child details.</p>
 <ul><li><strong>Pregnancies:</strong> number of children, mode of delivery, whether the case was booked, and complications during pregnancy, after pregnancy or during delivery.</li><li><strong>Abortions or miscarriages:</strong> ask about any previous history.</li><li><strong>Contraception:</strong> current method and methods used previously.</li><li><strong>STDs and Pap smear:</strong> ask about relevant history.</li><li><strong>Sexual activity:</strong> ask about concerns when clinically relevant.</li><li><strong>For each child:</strong> sex, birth weight, post-delivery complications, immunisation status and current health.</li></ul>
+<p><strong>Keep a separate record for each pregnancy:</strong> the textbook's sample obstetric-history table records the year, location, duration of pregnancy, mode of delivery, maternal and infant complications, child's sex, birth weight and current health status.</p>
+<table><thead><tr><th>Pregnancy details</th><th>Child and outcome</th></tr></thead><tbody><tr><td>Year; location; duration; mode of delivery; complications affecting mother or infant</td><td>Sex; birth weight; current health status</td></tr></tbody></table>
 <h3>Recording the number of pregnancies: GPA</h3>
 <p>The textbook describes the GPA system as Gravida, Parity and Abortion.</p>
 <table><thead><tr><th>Term</th><th>Meaning in the source</th></tr></thead><tbody>
@@ -228,7 +256,7 @@ body.drawer-open{overflow:hidden}
 <h3>Lifestyle</h3><p>Ask about exercise and diet.</p>
 <h3>Sexual history</h3>
 <p>Take a detailed sexual history only when indicated. Ask sensitively, objectively and with respect for confidentiality. The textbook suggests covering:</p>
-<ul><li>Whether the patient is currently in a sexual relationship.</li><li>Sexual preference, when relevant to care.</li><li>Number of sexual partners in the past year, if there is a history of multiple partners.</li><li>Use of barrier contraception (condoms).</li><li>Any difficulty with sexual function.</li><li>Previous sexually transmitted disease.</li><li>Any concerns about sexual issues.</li><li>Previous HIV testing.</li></ul>
+<ul><li>Ask whether the patient is married. If she is married, the source advises not to ask questions about partners.</li><li>Ask whether she is currently in a sexual relationship.</li><li>Ask about sexual preference when relevant.</li><li>Ask about the number of sexual partners in the past year when there is a history of multiple partners.</li><li>Ask about barrier contraception (condom use).</li><li>Ask about difficulty with sexual function.</li><li>Ask about previous sexually transmitted disease, concerns about sexual issues and previous HIV testing.</li></ul>
 <h3>Smoking history</h3>
 <ul><li>Always ask about smoking.</li><li>Counsel patients about the adverse effects of smoking.</li><li>Ask whether the patient is willing to quit.</li></ul>
 <div class="callout pearl"><strong>Pack-year calculation</strong>One pack is defined in the source as 20 cigarettes. Pack-years = (number of cigarettes smoked per day × number of years smoked) ÷ 20.</div>
