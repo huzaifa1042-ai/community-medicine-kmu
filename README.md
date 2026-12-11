@@ -46,9 +46,12 @@ Each topic is divided into individual headings, with a separate high-yield MCQ r
 - Mark individual content headings complete; placeholder blocks are excluded from progress
 - Reading progress saved on the current device
 - Light and dark themes
+- Three appearance themes: Light, Dark, and Luxe (white paper, deep teal and champagne accents, larger reading typography)
 - Keyboard navigation with arrow keys (disabled while typing)
 - Responsive desktop and mobile layout
-- Selected inline vector diagrams for water purification and sanitary wells, hospital waste segregation, disaster management, population pyramids, ANC timing, IMNCI, diabetes thresholds, occupational control and snakebite first aid
+- Icon-only Home control returns to the first page of the study room
+- Selected inline vector diagrams for water purification
+- Visual memory aids across all 22 Block L sections, including process flows, comparison grids, timelines, diagnostic thresholds and classification maps; all diagrams are embedded and work offline and sanitary wells, hospital waste segregation, disaster management, population pyramids, ANC timing, IMNCI, diabetes thresholds, occupational control and snakebite first aid
 - Corrected text-only fallback preserved as `index.text-only.backup.html`
 
 ## Use
