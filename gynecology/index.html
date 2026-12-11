@@ -108,13 +108,28 @@ body.drawer-open{overflow:hidden}
 @media(max-width:520px){.top-actions{gap:6px}.top-actions .btn{padding:8px 9px;font-size:11px}.main h1{font-size:31px}}
 @media(prefers-reduced-motion:reduce){.side,.drawer-backdrop,.meter span{transition:none}}
 
+
+/* Hierarchical chapter → section → focused heading navigation */
+.section-group{position:relative;margin:4px 0 5px 14px;padding-left:10px;border-left:1px solid var(--line)}
+.section-summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:8px 7px;border-radius:8px;color:var(--green);background:color-mix(in srgb,var(--soft) 45%,var(--paper));font-size:10.5px;font-weight:750;line-height:1.35}
+.section-summary::-webkit-details-marker{display:none}
+.section-summary:hover{background:var(--soft)}
+.section-summary .tree-chevron{width:6px;height:6px;flex:0 0 6px}
+.section-name{flex:1;min-width:0}
+.section-count{flex:0 0 auto;color:var(--muted);font-size:9px;font-variant-numeric:tabular-nums}
+.section-group .lesson-list{margin:3px 0 6px 13px;padding-left:12px}
+.planned-note{margin:7px 10px 10px 45px;padding:8px 10px;border-left:1px solid var(--line);color:var(--muted);font-size:10px;line-height:1.5}
+.eyebrow{max-width:100%;line-height:1.5}
+.article{min-height:260px}
+@media(max-width:760px){.section-summary{font-size:10px}.planned-note{margin-left:35px}}
+
 </style>
 </head>
 <body>
 <header class="top"><div class="top-left"><button class="btn menu-btn" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">☰</button><a class="back" href="../study/" aria-label="Back to Medical Study Hub">← Hub</a><div class="brand"><strong>Obstetrics &amp; Gynaecology</strong><small>Embedded Notes · Irfan Masood &amp; Wida Elyassi</small></div></div><div class="top-actions"><button class="btn" id="theme" type="button">☾ Theme</button><button class="btn" id="full" type="button">⛶ Fullscreen</button></div></header>
 <div class="layout">
 <aside class="side" id="sidebar" aria-label="Study navigation"><div class="side-head"><div><h2>The Study Room</h2><div class="muted">KMU · Obstetrics &amp; Gynaecology</div></div><button class="side-close" id="sideClose" type="button" aria-label="Close navigation">×</button></div><div class="overview"><div class="overview-line"><span id="doneText">0 of 17 chapters completed</span><strong id="donePct">0%</strong></div><div class="meter"><span id="doneBar"></span></div></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Find a chapter…" aria-label="Find a chapter"></label><div class="search-status" id="searchStatus" aria-live="polite"></div><div class="section-label">Part I · Gynaecology</div><nav class="chapter-list" id="chapters" aria-label="Gynaecology chapters"></nav></aside><div class="drawer-backdrop" id="drawerBackdrop"></div>
-<main class="main"><div class="eyebrow">Part I · Gynaecology</div><h1 id="chapterTitle">The Gynecologic History &amp; Examination</h1><p class="intro" id="chapterIntro">Clear, structured notes based on the supplied Third Edition textbook. The notes are built into this page; no PDF selection or upload is needed.</p><div class="chapter-meta"><span class="chip ready" id="chapterStatus">Phase 1 · Notes available</span><span class="chip" id="pageRange">Printed pages 3–12</span><span class="chip">Source-based rewrite</span></div>
+<main class="main"><div class="eyebrow" id="sectionLabel">1 · History taking</div><h1 id="chapterTitle">Before starting the consultation</h1><p class="intro" id="chapterIntro">Chapter 1 · The Gynecologic History &amp; Examination</p><div class="chapter-meta"><span class="chip ready" id="chapterStatus">Phase 1 · Notes available</span><span class="chip" id="pageRange">Printed pages 3–12</span><span class="chip">Source-based rewrite</span></div>
 <div class="toolbar"><span class="hint" id="toolbarHint">Reading tools · adjust the text or use your browser's print option to save a copy.</span><button id="fontDown" type="button" title="Decrease text size"><span aria-hidden="true">A−</span> Text</button><button id="fontUp" type="button" title="Increase text size"><span aria-hidden="true">A＋</span> Text</button><button id="print" type="button"><span aria-hidden="true">▤</span> Print notes</button></div>
 <article class="article" id="article">
 <h2>1. History taking</h2>
@@ -257,6 +272,7 @@ body.drawer-open{overflow:hidden}
 </main></div>
 <script>
 (()=>{'use strict';
+const $=id=>document.getElementById(id),root=document.documentElement;
 const chapters=[
 ['The Gynecologic History & Examination',3,12,true],
 ['Embryology & Anatomy',13,21,false],
@@ -276,21 +292,111 @@ const chapters=[
 ['Menopause',151,157,false],
 ['Instruments',159,164,false]
 ];
-const $=id=>document.getElementById(id),root=document.documentElement;
+const read=(key,fallback)=>{try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch{return fallback}};
+const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
 const sidebar=$('sidebar'),backdrop=$('drawerBackdrop'),menu=$('menuToggle');
 function closeNav(){sidebar.classList.remove('open');backdrop.classList.remove('open');document.body.classList.remove('drawer-open');menu.setAttribute('aria-expanded','false')}
 function openNav(){sidebar.classList.add('open');backdrop.classList.add('open');document.body.classList.add('drawer-open');menu.setAttribute('aria-expanded','true')}
-menu.addEventListener('click',()=>sidebar.classList.contains('open')?closeNav():openNav());$('sideClose').addEventListener('click',closeNav);backdrop.addEventListener('click',closeNav);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
-const read=(key,fallback)=>{try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch{return fallback}};
-const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
-let completed=new Set(read('gynae:completed',[])),active=0,fontSize=15;
-function progress(){const count=completed.size,pct=Math.round(count/chapters.length*100);$('doneText').textContent=count+' of '+chapters.length+' chapters completed';$('donePct').textContent=pct+'%';$('doneBar').style.width=pct+'%';document.querySelectorAll('.chapter').forEach(el=>{const i=Number(el.dataset.index);el.querySelector('.done-mark').textContent=completed.has(i)?'✓':''});$('markDone').textContent=completed.has(active)?'✓ Chapter completed — undo':'Mark chapter complete ✓'}
-function renderNav(){const query=$('search').value.trim().toLowerCase(),nav=$('chapters');nav.replaceChildren();let shown=0;chapters.forEach((c,i)=>{if(query&&!c[0].toLowerCase().includes(query))return;shown++;const b=document.createElement('button');b.type='button';b.dataset.index=i;b.className='chapter'+(i===active?' active':'')+(!c[3]?' locked':'');const num=document.createElement('span');num.className='num';num.textContent=String(i+1).padStart(2,'0');const wrap=document.createElement('span');wrap.className='chapter-text';wrap.textContent=c[0];const small=document.createElement('small');small.textContent='Printed pages '+c[1]+'–'+c[2]+' · '+(c[3]?'Notes available':'Planned phase');wrap.append(small);const done=document.createElement('span');done.className='done-mark';done.textContent=completed.has(i)?'✓':'';b.append(num,wrap,done);b.addEventListener('click',()=>select(i));nav.append(b)});$('searchStatus').textContent=query?shown+' matching chapters':chapters.length+' chapters'}
-function select(i){active=i;const c=chapters[i];closeNav();$('chapterTitle').textContent='Chapter '+(i+1)+': '+c[0];$('pageRange').textContent='Printed pages '+c[1]+'–'+c[2];$('chapterStatus').textContent=c[3]?'Phase 1 · Notes available':'Planned · Notes not yet added';$('chapterStatus').classList.toggle('ready',c[3]);$('chapterIntro').textContent=c[3]?'Clear, structured notes based on the supplied Third Edition textbook. The notes are built into this page; no PDF selection or upload is needed.':'This chapter is mapped to the textbook contents. Its notes will be added after the corresponding pages have been reviewed.';$('article').hidden=!c[3];$('phasePlaceholder').hidden=c[3];$('markDone').disabled=!c[3];$('completeText').textContent=c[3]?'Mark this chapter complete when you have finished revising it. Your progress is saved in this browser.':'Completion tracking will become available when this chapter’s notes are added.';renderNav();progress();window.scrollTo({top:0,behavior:'smooth'})}
-$('search').addEventListener('input',renderNav);$('markDone').addEventListener('click',()=>{if(completed.has(active))completed.delete(active);else completed.add(active);write('gynae:completed',[...completed]);progress()});
-$('theme').addEventListener('click',()=>{if(root.dataset.theme==='dark')delete root.dataset.theme;else root.dataset.theme='dark';write('gynae:theme',root.dataset.theme||'light');$('theme').textContent=root.dataset.theme==='dark'?'☀ Theme':'☾ Theme'});if(read('gynae:theme','light')==='dark')root.dataset.theme='dark';$('theme').textContent=root.dataset.theme==='dark'?'☀ Light':'◐ Theme';$('theme').setAttribute('aria-pressed',String(root.dataset.theme==='dark'));
-$('full').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{$('toolbarHint').textContent='Fullscreen is not available in this browser window.'}});document.addEventListener('fullscreenchange',()=>$('full').textContent=document.fullscreenElement?'✕ Exit':'⛶ Fullscreen');
-$('fontUp').addEventListener('click',()=>{fontSize=Math.min(20,fontSize+1);$('article').style.fontSize=fontSize+'px'});$('fontDown').addEventListener('click',()=>{fontSize=Math.max(12,fontSize-1);$('article').style.fontSize=fontSize+'px'});$('print').addEventListener('click',()=>window.print());
+menu.addEventListener('click',()=>sidebar.classList.contains('open')?closeNav():openNav());
+$('sideClose').addEventListener('click',closeNav);backdrop.addEventListener('click',closeNav);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
+const article=$('article'),sourceMarkup=article.innerHTML;
+function parseSections(markup){
+ const template=document.createElement('template');template.innerHTML=markup;
+ const sections=[];let section=null,lesson=null,prelude=[];
+ const flushPrelude=()=>{if(section&&prelude.length){const meaningful=prelude.some(n=>n.textContent.trim());if(meaningful)section.lessons.push({title:'Overview',body:prelude.map(n=>n.outerHTML||n.textContent).join('')});prelude=[]}};
+ [...template.content.childNodes].forEach(node=>{
+  if(node.nodeType===Node.TEXT_NODE&&!node.textContent.trim())return;
+  if(node.nodeType===Node.ELEMENT_NODE&&node.tagName==='H2'){
+   flushPrelude();section={title:node.textContent.trim().replace(/^\d+\.\s*/,''),number:sections.length+1,lessons:[]};sections.push(section);lesson=null;prelude=[];
+  }else if(node.nodeType===Node.ELEMENT_NODE&&node.tagName==='H3'){
+   flushPrelude();lesson={title:node.textContent.trim(),body:''};section.lessons.push(lesson);
+  }else{
+   const markupNode=node.nodeType===Node.ELEMENT_NODE?node.outerHTML:node.textContent;
+   if(lesson)lesson.body+=markupNode;
+   else if(section)prelude.push(node.cloneNode(true));
+  }
+ });
+ flushPrelude();
+ return sections.map(section=>({...section,lessons:section.lessons.filter(x=>x.body.trim())}));
+}
+const sections=parseSections(sourceMarkup);
+const lessons=sections.flatMap((section,si)=>section.lessons.map((lesson,li)=>({...lesson,section:section.title,sectionNumber:section.number,sectionIndex:si,lessonNumber:li+1,id:'gynae-c1-'+section.number+'-'+(li+1)})));
+let active=0,fontSize=15,completed=new Set(read('gynae:heading-completed-v2',[]));
+function current(){return lessons[active]}
+function progress(){
+ const done=lessons.filter(x=>completed.has(x.id)).length,pct=Math.round(done/lessons.length*100);
+ $('doneText').textContent=done+' of '+lessons.length+' headings completed';
+ $('donePct').textContent=pct+'%';$('doneBar').style.width=pct+'%';
+ $('markDone').textContent=completed.has(current().id)?'✓ Heading completed — undo':'Mark heading complete ✓';
+}
+function renderNav(){
+ const q=$('search').value.trim().toLowerCase(),nav=$('chapters');nav.replaceChildren();let shown=0;
+ chapters.forEach((chapter,ci)=>{
+  const chapterLessons=ci===0?lessons:[];
+  const matched=chapterLessons.filter(x=>!q||(chapter[0]+' '+x.section+' '+x.title+' '+x.body.replace(/<[^>]*>/g,' ')).toLowerCase().includes(q));
+  if(q&&!matched.length&&(!chapter[3]||!chapter[0].toLowerCase().includes(q)))return;
+  shown++;
+  const wrap=document.createElement('details');wrap.className='chapter-group';wrap.open=ci===0&&(!q||matched.length>0);
+  const summary=document.createElement('summary');
+  const chevron=document.createElement('span');chevron.className='tree-chevron';
+  const num=document.createElement('span');num.className='tree-section-number';num.textContent=String(ci+1).padStart(2,'0');
+  const main=document.createElement('span');main.className='tree-section-main';
+  const name=document.createElement('span');name.className='tree-section-name';name.textContent=chapter[0];
+  const meta=document.createElement('span');meta.className='tree-section-meta';meta.textContent=chapter[3]?lessons.filter(x=>completed.has(x.id)).length+' of '+lessons.length+' headings completed':'Printed pages '+chapter[1]+'–'+chapter[2]+' · Notes planned';
+  main.append(name,meta);summary.append(chevron,num,main);wrap.append(summary);
+  if(chapter[3]){
+   sections.forEach(section=>{
+    const sectionLessons=section.lessons.map(x=>lessons.find(y=>y.sectionNumber===section.number&&y.title===x.title)).filter(Boolean);
+    const matches=sectionLessons.filter(x=>!q||(x.section+' '+x.title+' '+x.body.replace(/<[^>]*>/g,' ')).toLowerCase().includes(q));
+    if(q&&!matches.length)return;
+    const group=document.createElement('details');group.className='section-group';group.open=!!q||sectionLessons.some(x=>x.id===current().id);
+    const head=document.createElement('summary');head.className='section-summary';
+    const arrow=document.createElement('span');arrow.className='tree-chevron';
+    const label=document.createElement('span');label.className='section-name';label.textContent=section.number+'. '+section.title;
+    const count=document.createElement('span');count.className='section-count';count.textContent=sectionLessons.filter(x=>completed.has(x.id)).length+'/'+sectionLessons.length;
+    head.append(arrow,label,count);group.append(head);
+    const list=document.createElement('div');list.className='lesson-list';
+    matches.forEach(x=>{
+     const b=document.createElement('button');b.type='button';b.className='item'+(x.id===current().id?' active':'')+(completed.has(x.id)?' done':'');
+     const ix=document.createElement('span');ix.className='tree-item-index';ix.textContent=completed.has(x.id)?'✓':String(x.lessonNumber).padStart(2,'0');
+     const title=document.createElement('span');title.className='tree-item-title';title.textContent=x.title;b.append(ix,title);
+     b.addEventListener('click',()=>select(lessons.indexOf(x)));list.append(b);
+    });
+    group.append(list);wrap.append(group);
+   });
+  }else{
+   const note=document.createElement('div');note.className='planned-note';note.textContent='Printed pages '+chapter[1]+'–'+chapter[2]+' · Notes will be added after review.';wrap.append(note);
+  }
+  nav.append(wrap);
+ });
+ $('searchStatus').textContent=q?shown+' matching chapters / sections':chapters.length+' chapters · '+lessons.length+' focused headings';
+}
+function select(i){
+ active=Math.max(0,Math.min(i,lessons.length-1));const x=current(),section=sections[x.sectionIndex];
+ closeNav();$('sectionLabel').textContent='Chapter 1 · '+x.sectionNumber+'. '+x.section;
+ $('chapterTitle').textContent=x.title;
+ $('chapterIntro').textContent='The Gynecologic History & Examination · Printed pages 3–12';
+ $('pageRange').textContent='Printed pages 3–12';
+ $('chapterStatus').textContent='Phase 1 · Source-based notes';$('chapterStatus').classList.add('ready');
+ article.innerHTML=x.body;
+ $('completeText').textContent='Mark this heading complete when you have finished revising it. Progress is saved in this browser.';
+ $('markDone').disabled=false;
+ $('count').textContent='Heading '+(active+1)+' of '+lessons.length;
+ $('prev').disabled=active===0;$('next').disabled=active===lessons.length-1;
+ renderNav();progress();article.style.fontSize=fontSize+'px';window.scrollTo({top:0,behavior:'smooth'});
+}
+$('search').addEventListener('input',renderNav);
+$('markDone').addEventListener('click',()=>{const id=current().id;if(completed.has(id))completed.delete(id);else completed.add(id);write('gynae:heading-completed-v2',[...completed]);renderNav();progress()});
+$('prev').addEventListener('click',()=>select(active-1));$('next').addEventListener('click',()=>select(active+1));
+$('theme').addEventListener('click',()=>{if(root.dataset.theme==='dark')delete root.dataset.theme;else root.dataset.theme='dark';write('gynae:theme',root.dataset.theme||'light');paintTheme()});
+function paintTheme(){$('theme').textContent=root.dataset.theme==='dark'?'☀ Light':'◐ Theme';$('theme').setAttribute('aria-pressed',String(root.dataset.theme==='dark'))}
+if(read('gynae:theme','light')==='dark')root.dataset.theme='dark';paintTheme();
+$('full').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{$('toolbarHint').textContent='Fullscreen is not available in this browser window.'}});
+document.addEventListener('fullscreenchange',()=>$('full').textContent=document.fullscreenElement?'✕ Exit':'⛶ Fullscreen');
+$('fontUp').addEventListener('click',()=>{fontSize=Math.min(20,fontSize+1);article.style.fontSize=fontSize+'px'});
+$('fontDown').addEventListener('click',()=>{fontSize=Math.max(12,fontSize-1);article.style.fontSize=fontSize+'px'});
+$('print').addEventListener('click',()=>window.print());
 renderNav();select(0);
 })();
 </script>
