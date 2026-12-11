@@ -1471,8 +1471,7 @@ function goHome(){
  setDrawer(false);
  highlightMode=false;penMode=false;eraserMode=false;
  hideSelectionMenu();
- render();
- window.scrollTo({top:0,behavior:"instant"});
+ window.location.assign("./");
 }
 $("homeToggle").onclick=goHome;
 const savedTheme=readText("cm-theme","light");
