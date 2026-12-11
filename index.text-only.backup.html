@@ -333,7 +333,7 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
   <header class="top">
     <div class="top-left">
       <button class="btn menu-btn" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">☰</button>
-      <button class="btn home-btn" id="homeToggle" type="button" aria-label="Return to study-room home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.7 8.5-7 8.5 7M5.5 9.4v10h13v-10M9.5 19.4v-6h5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a class="btn home-btn" id="homeToggle" href="./study/" aria-label="Return to Medical Study Hub" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.7 8.5-7 8.5 7M5.5 9.4v10h13v-10M9.5 19.4v-6h5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <span class="muted small top-title" id="crumb">COMMUNITY MEDICINE / BLOCK K</span>
     </div>
     <div class="top-actions">
@@ -1354,15 +1354,6 @@ $("theme").onclick=()=>{
  setTheme(nextMode);
  writeText("cm-theme",nextMode);
 };
-function goHome(){
- current=0;
- writeText("cm-current",0);
- setDrawer(false);
- highlightMode=false;penMode=false;eraserMode=false;
- hideSelectionMenu();
- window.location.assign("https://huzaifa1042-ai.github.io/");
-}
-$("homeToggle").onclick=goHome;
 const savedTheme=readText("cm-theme","light");
 setTheme(["light","dark","luxe","neon"].includes(savedTheme)?savedTheme:"light");
 
