@@ -53,3 +53,4 @@ Each topic is divided into individual headings, with a separate high-yield MCQ r
 Open [the study website](https://huzaifa1042-ai.github.io/community-medicine-kmu/) or open `index.html` directly. No build step, framework, external library, or internet connection is required for the study content. Web searching requires an internet connection. Browser local storage is used for progress and annotations.
 
 - Section 1: Water – Sources, Pollution, Purification and Quality.
+- Section 2: Air Pollution and Thermal Comfort (8 individual pages, including all 23 source MCQ pointers).
