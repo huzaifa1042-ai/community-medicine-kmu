@@ -64,3 +64,4 @@ Open [the study website](https://huzaifa1042-ai.github.io/community-medicine-kmu
 - Section 10: Demography and Vital Indicators (9 individual pages, including all 30 source MCQ pointers).
 - Section 11: Nutrients, Energy and Macronutrients (7 individual pages, including all 11 source MCQ pointers).
 - Section 12: Micronutrients and Iodine Deficiency (7 individual pages, including all 27 source MCQ pointers).
+- Section 13: Protein-Energy Malnutrition and Obesity (7 individual pages, including all 24 source MCQ pointers).
