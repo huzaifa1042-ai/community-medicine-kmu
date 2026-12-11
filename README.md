@@ -69,3 +69,4 @@ Open [the study website](https://huzaifa1042-ai.github.io/community-medicine-kmu
 - Section 15: Safe Motherhood and Antenatal Care (7 individual pages, including all 27 source MCQ pointers).
 - Section 16: Child Health — GOBI-FFF, Growth Monitoring, Breastfeeding and IMNCI (9 individual pages, including all 27 source MCQ pointers).
 - Section 17: Family Planning and Post-Abortion Care (7 individual pages, including all 30 source MCQ pointers).
+- Section 18: Screening and Prevention of Breast Cancer (5 individual pages, including all 8 source MCQ pointers).
