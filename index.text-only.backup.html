@@ -8,6 +8,13 @@
 <style>
 :root{color-scheme:light;--bg:#f5f4ee;--paper:#fffefa;--ink:#202a25;--muted:#78827b;--line:#e6e8df;--green:#315d49;--soft:#e8f0e9;--gold:#b68b4a;--shadow:0 12px 35px rgba(30,45,35,.06)}
 [data-theme=dark]{color-scheme:dark;--bg:#151b18;--paper:#1e2722;--ink:#edf1eb;--muted:#a3afa6;--line:#344139;--green:#a6c7ae;--soft:#293a30;--gold:#d6b478;--shadow:none}
+[data-theme=neon]{color-scheme:dark;--bg:#070812;--paper:#101326;--ink:#f1efff;--muted:#a6a5c7;--line:#29284b;--green:#56e7ff;--soft:#1a1b3a;--gold:#ffd66b;--shadow:0 14px 42px rgba(0,0,0,.42)}
+[data-theme=neon] .top,[data-theme=neon] .side{background:#0b0d1b;border-color:#29284b}
+[data-theme=neon] .paper,[data-theme=neon] .visual-aid,[data-theme=neon] .memory-card,[data-theme=neon] .viz-step,[data-theme=neon] .compare-panel{background:linear-gradient(145deg,#12162b,#17142b);border-color:#38345f;box-shadow:0 0 18px rgba(86,231,255,.07)}
+[data-theme=neon] .btn:hover,[data-theme=neon] .tool-btn:hover,[data-theme=neon] .item.active{box-shadow:0 0 0 1px rgba(86,231,255,.45),0 0 18px rgba(86,231,255,.12)}
+[data-theme=neon] .visual-aid>figcaption strong,[data-theme=neon] .viz-no,[data-theme=neon] .memory-kicker{color:#c78bff}
+[data-theme=neon] .home-btn{color:#56e7ff}
+[data-theme=neon] .bar,[data-theme=neon] .side-progress span{background:linear-gradient(90deg,#56e7ff,#b56cff,#ffd66b)}
 *{box-sizing:border-box}button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
 .app{min-height:100vh;display:block}
 .side{position:fixed;z-index:30;inset:0 auto 0 0;width:min(360px,92vw);height:100vh;min-height:100vh;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-right:1px solid var(--line);padding:24px 17px;transform:translateX(-105%);transition:transform .24s ease;box-shadow:var(--shadow)}
@@ -909,7 +916,9 @@ function render(){
  $("lesson").classList.toggle("mcq-review",mcqReview);
  const savedMarkup=savedHighlights[d.id];
  $("lesson").innerHTML=formatLessonMarkup(savedMarkup?mergeSavedLessonVisuals(savedMarkup,d.body):d.body);
- $("count").textContent=(current+1)+" / "+lessons.length;
+ const blockLessons=lessons.map((lesson,index)=>({lesson,index})).filter(item=>item.lesson.block===d.block);
+ const blockPosition=blockLessons.findIndex(item=>item.index===current)+1;
+ $("count").textContent=blockPosition+" of "+blockLessons.length+" headings · Block "+d.block;
  $("penCanvas").classList.toggle("drawing",penMode);$("penCanvas").classList.toggle("erasing",eraserMode);
  $("penCanvas").style.pointerEvents=(penMode||eraserMode)?"auto":"none";
  $("penToggle").classList.toggle("active",penMode);$("penToggle").setAttribute("aria-pressed",String(penMode));
@@ -918,9 +927,9 @@ function render(){
  $("completeRow").hidden=!trackable;
  $("prev").disabled=current===0;$("next").disabled=current===lessons.length-1;
  $("mark").textContent=completed.has(d.id)?"✓ Heading completed — undo":"Mark heading complete ✓";
- $("bar").style.width=(trackableLessons.length?doneCount/trackableLessons.length*100:0)+"%";
- $("progressLabel").textContent=doneCount+" of "+trackableLessons.length+" content headings completed";
- $("progressPct").textContent=Math.round(trackableLessons.length?doneCount/trackableLessons.length*100:0)+"%";
+ $("bar").style.width=(blockLessons.length?blockPosition/blockLessons.length*100:0)+"%";
+ $("progressLabel").textContent="Block "+d.block+" · heading progress";
+ $("progressPct").textContent=blockPosition+" / "+blockLessons.length;
  writeText("cm-current",current);
  renderNav();
  requestAnimationFrame(resizePenCanvas);
@@ -1287,16 +1296,16 @@ $("sideClose").onclick=()=>setDrawer(false);
 $("drawerBackdrop").onclick=()=>setDrawer(false);
 $("treeSearch").addEventListener("input",renderNav);
 function setTheme(theme){
- const mode=["light","dark","luxe"].includes(theme)?theme:"light";
- const labels={light:"Light",dark:"Dark",luxe:"Luxe"};
- const icons={light:"☀",dark:"☾",luxe:"✦"};
+ const mode=["light","dark","luxe","neon"].includes(theme)?theme:"light";
+ const labels={light:"Light",dark:"Dark",luxe:"Luxe",neon:"Neon"};
+ const icons={light:"☀",dark:"☾",luxe:"✦",neon:"✧"};
  document.documentElement.dataset.theme=mode;
  const button=$("theme");
  if(button){
   button.textContent=icons[mode]+" "+labels[mode];
   button.setAttribute("aria-pressed",String(mode==="luxe"));
   button.setAttribute("aria-label","Current theme: "+labels[mode]+". Click to switch appearance.");
-  button.title="Current appearance: "+labels[mode]+". Click to cycle Light, Dark and Luxe.";
+  button.title="Current appearance: "+labels[mode]+". Click to cycle Light, Dark, Luxe and Neon.";
  }
 }
 function getFullscreenElement(){
@@ -1339,7 +1348,7 @@ document.addEventListener("webkitfullscreenchange",updateFullscreenButton);
 updateFullscreenButton();
 
 $("theme").onclick=()=>{
- const modes=["light","dark","luxe"];
+ const modes=["light","dark","luxe","neon"];
  const currentMode=document.documentElement.dataset.theme||"light";
  const nextMode=modes[(modes.indexOf(currentMode)+1)%modes.length];
  setTheme(nextMode);
@@ -1351,11 +1360,11 @@ function goHome(){
  setDrawer(false);
  highlightMode=false;penMode=false;eraserMode=false;
  hideSelectionMenu();
- window.location.assign("./");
+ window.location.assign("https://huzaifa1042-ai.github.io/");
 }
 $("homeToggle").onclick=goHome;
 const savedTheme=readText("cm-theme","light");
-setTheme(["light","dark","luxe"].includes(savedTheme)?savedTheme:"light");
+setTheme(["light","dark","luxe","neon"].includes(savedTheme)?savedTheme:"light");
 
 if("ResizeObserver" in window){
  const observer=new ResizeObserver(()=>requestAnimationFrame(resizePenCanvas));
@@ -1369,7 +1378,7 @@ render();
 /* Compact, always-visible annotation icons at the far right of the header. */
 .study-tools{display:flex;align-items:center;gap:3px;padding:3px;border:0;background:transparent;box-shadow:none}
 .study-tools .tool-btn{width:31px;height:31px;min-width:31px;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);font-size:0;line-height:1}
-.study-tools .tool-btn svg{width:16px;height:16px}
+.study-tools .tool-btn svg{width:19px;height:19px}
 .study-tools .tool-btn:hover{background:var(--soft);border-color:var(--line);color:var(--green)}
 .study-tools .tool-btn.active{background:var(--soft);border-color:color-mix(in srgb,var(--green) 35%,var(--line));color:var(--green);box-shadow:none}
 @media(max-width:520px){.study-tools{gap:1px;padding:1px}.study-tools .tool-btn{width:28px;height:28px;min-width:28px}}
