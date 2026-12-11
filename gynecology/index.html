@@ -171,6 +171,29 @@ details[open]>summary .tree-chevron{transform:rotate(45deg);margin-top:3px}
 #article .study-figure+*{margin-top:8px}
 @media(max-width:600px){.study-figure{padding:10px 7px}.study-figure figcaption{font-size:10px}}
 
+
+.study-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 8px}
+.tool-hint{font-size:10px;color:var(--muted);margin-right:auto}
+.tool-btn,.pen-action{border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:7px 10px;font-size:11px;cursor:pointer}
+.tool-btn.active{background:var(--soft);border-color:var(--green);color:var(--green)}
+.tool-panel{margin:7px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tool-panel[hidden],.tool-caption[hidden]{display:none}
+.tool-caption{font-size:10px;color:var(--muted);margin:4px 0 8px}
+.swatch{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);cursor:pointer}
+.swatch[aria-pressed=true]{outline:2px solid var(--green);outline-offset:2px}
+.swatch[data-highlight=sun]{background:#f0d98a}.swatch[data-highlight=sage]{background:#a9cbb7}.swatch[data-highlight=rose]{background:#e9b7bd}.swatch[data-highlight=lilac]{background:#c9bce8}
+.swatch[data-pen=ink]{background:#315d49}.swatch[data-pen=blue]{background:#477cb8}.swatch[data-pen=berry]{background:#a85d73}.swatch[data-pen=charcoal]{background:#4a514d}
+.pen-size{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}.pen-size input{width:90px;accent-color:var(--green)}
+.pen-action.danger{color:#a34444}
+.paper-stage{position:relative}
+.pen-canvas{position:absolute;z-index:5;top:0;left:0;display:block;pointer-events:none;touch-action:none}
+.pen-canvas.drawing{pointer-events:auto;cursor:crosshair}
+.pen-canvas.erasing{pointer-events:auto;cursor:cell}
+.reader-highlight{border-radius:2px;padding:0 .025em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hl-sun{background:linear-gradient(transparent 53%,rgba(240,217,138,.50) 53%);border-bottom:1px solid rgba(184,143,54,.64)}
+.hl-sage{background:linear-gradient(transparent 53%,rgba(169,203,183,.52) 53%);border-bottom:1px solid rgba(74,133,97,.56)}
+.hl-rose{background:linear-gradient(transparent 53%,rgba(233,183,189,.50) 53%);border-bottom:1px solid rgba(177,99,111,.5)}
+.hl-lilac{background:linear-gradient(transparent 53%,rgba(201,188,232,.55) 53%);border-bottom:1px solid rgba(126,104,174,.5)}
 </style>
 </head>
 <body>
@@ -179,6 +202,23 @@ details[open]>summary .tree-chevron{transform:rotate(45deg);margin-top:3px}
 <aside class="side" id="sidebar" aria-label="Study navigation"><div class="side-head"><div><h2>The Study Room</h2><div class="muted">KMU · Obstetrics &amp; Gynaecology</div></div><button class="side-close" id="sideClose" type="button" aria-label="Close navigation">×</button></div><div class="overview"><div class="overview-line"><span id="doneText">0 of 17 chapters completed</span><strong id="donePct">0%</strong></div><div class="meter"><span id="doneBar"></span></div></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Find a chapter…" aria-label="Find a chapter"></label><div class="search-status" id="searchStatus" aria-live="polite"></div><div class="section-label">Part I · Gynaecology</div><nav class="chapter-list" id="chapters" aria-label="Gynaecology chapters"></nav></aside><div class="drawer-backdrop" id="drawerBackdrop"></div>
 <main class="main"><div class="eyebrow" id="sectionLabel">1 · History taking</div><h1 id="chapterTitle">Before starting the consultation</h1><p class="intro" id="chapterIntro">Chapter 1 · The Gynecologic History &amp; Examination</p><div class="chapter-meta"><span class="chip ready" id="chapterStatus">Phase 1 · Notes available</span><span class="chip" id="pageRange">Printed pages 3–12</span><span class="chip">Source-based rewrite</span></div>
 <div class="toolbar"><span class="hint" id="toolbarHint">Text size: Ctrl + + / Ctrl + − (Mac: ⌘ + + / ⌘ + −) · Ctrl + 0 resets</span><button id="print" type="button"><span aria-hidden="true">▤</span> Print notes</button></div>
+<div class="study-tools" aria-label="Study tools">
+ <span class="tool-hint">Select text to highlight · Draw directly on the page · Marks are saved per heading.</span>
+ <button class="tool-btn" id="highlightToggle" type="button" aria-pressed="false">▰ Highlighter</button>
+ <button class="tool-btn" id="penToggle" type="button" aria-pressed="false">✎ Pen</button>
+ <button class="tool-btn" id="eraserToggle" type="button" aria-pressed="false">⌫ Eraser</button>
+</div>
+<div class="tool-panel" id="highlightPanel" hidden><span class="tool-caption">Choose a colour, then select text in the notes.</span>
+ <button class="swatch" data-highlight="sun" aria-label="Yellow" aria-pressed="true"></button><button class="swatch" data-highlight="sage" aria-label="Green" aria-pressed="false"></button><button class="swatch" data-highlight="rose" aria-label="Rose" aria-pressed="false"></button><button class="swatch" data-highlight="lilac" aria-label="Lilac" aria-pressed="false"></button>
+</div>
+<div class="tool-panel" id="penPanel" hidden><span class="tool-caption">Draw on the notes. Marks are saved for this heading.</span>
+ <button class="swatch" data-pen="ink" aria-label="Green pen" aria-pressed="true"></button><button class="swatch" data-pen="blue" aria-label="Blue pen" aria-pressed="false"></button><button class="swatch" data-pen="berry" aria-label="Berry pen" aria-pressed="false"></button><button class="swatch" data-pen="charcoal" aria-label="Charcoal pen" aria-pressed="false"></button>
+ <label class="pen-size">Size <input id="penSize" type="range" min="1" max="7" value="2.5" step=".5"><span id="penSizeValue">2.5</span></label>
+ <button class="pen-action" id="undoPen" type="button">Undo</button><button class="pen-action" id="clearPen" type="button">Clear marks</button>
+</div>
+<div class="tool-panel" id="eraserPanel" hidden><span class="tool-caption">Erase a mark by drawing over it.</span><button class="pen-action danger" id="clearPageAnnotations" type="button">Clear all annotations on this heading</button></div>
+<p class="tool-caption" id="storageStatus" role="status" aria-live="polite" hidden></p>
+<div class="paper-stage" id="paperStage">
 <article class="article" id="article">
 <h2>1. History taking</h2>
 <h3>Before starting the consultation</h3>
@@ -316,7 +356,7 @@ details[open]>summary .tree-chevron{transform:rotate(45deg);margin-top:3px}
 <h2>Chapter 1 · Quick revision checklist</h2>
 <ul><li>Take the history in a private, respectful and patient-centred manner.</li><li>Record chief complaints chronologically and describe each symptom in the patient's own words.</li><li>Cover menstrual, obstetric, sexual (when indicated), medical, surgical, drug, allergy, family and social history.</li><li>Know the GPA definitions and the examples provided in the chapter.</li><li>Use a systematic ROS rather than focusing only on the presenting complaint.</li><li>For abdominal examination, remember preparation, inspection, palpation, percussion and auscultation.</li><li>For pelvic examination, know the positions, speculum steps and BVE checklist.</li><li>Remember the distinction in the source: uterine masses move with the cervix; ovarian masses do not.</li></ul>
 <div class="source-note">Source: Irfan Masood &amp; Wida Elyassi, <em>Obstetrics &amp; Gynaecology</em>, Third Edition, Part I (Gynaecology), Chapter 1, printed pages 3–12. This is a simplified, reorganised study aid based on the supplied pages; it is not a substitute for the original textbook or clinical supervision. Numerical cut-offs and examination conventions are retained as presented in this edition.</div>
-</article>
+</article><canvas class="pen-canvas" id="penCanvas" aria-label="Freehand annotation layer"></canvas></div>
 <template id="chapter2-source">
 <h2>1. Sexual differentiation</h2>
 <h3>The genital ridge and gonadal differentiation</h3>
@@ -2476,12 +2516,12 @@ function select(i){
  $('chapterIntro').textContent=chapter[0]+' · Printed pages '+chapter[1]+'–'+chapter[2];
  $('pageRange').textContent='Printed pages '+chapter[1]+'–'+chapter[2];
  $('chapterStatus').textContent='Source-based notes';$('chapterStatus').classList.add('ready');
- article.innerHTML=x.body;
+ article.innerHTML=savedHighlights[x.id]||x.body;
  $('completeText').textContent='Mark this heading complete when you have finished revising it. Progress is saved in this browser.';
  $('markDone').disabled=false;
  $('count').textContent='Heading '+(active+1)+' of '+lessons.length;
  $('prev').disabled=active===0;$('next').disabled=active===lessons.length-1;
- renderNav();progress();article.style.fontSize=fontSize+'px';window.scrollTo({top:0,behavior:'smooth'});
+ renderNav();progress();article.style.fontSize=fontSize+'px';refreshAnnotationModes();requestAnimationFrame(resizePenCanvas);window.scrollTo({top:0,behavior:'smooth'});
 }
 $('search').addEventListener('input',renderNav);
 $('markDone').addEventListener('click',()=>{const id=current().id;if(completed.has(id))completed.delete(id);else completed.add(id);write('gynae:heading-completed-v2',[...completed]);renderNav();progress()});
@@ -2491,7 +2531,7 @@ function paintTheme(){const mode=root.dataset.theme||'light',labels={light:'☀ 
 const savedTheme=read('gynae:theme','light');if(['light','dark','luxe'].includes(savedTheme))root.dataset.theme=savedTheme;paintTheme();
 $('full').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{$('toolbarHint').textContent='Fullscreen is not available in this browser window.'}});
 document.addEventListener('fullscreenchange',()=>$('full').textContent=document.fullscreenElement?'✕ Exit':'⛶ Fullscreen');
-function setReadingSize(next){fontSize=Math.max(12,Math.min(22,next));article.style.zoom=String(fontSize/15);$('toolbarHint').textContent='Text size: '+fontSize+'px · Ctrl / ⌘ + Plus or Minus · Ctrl / ⌘ + 0 resets';}
+function setReadingSize(next){fontSize=Math.max(12,Math.min(22,next));$('paperStage').style.zoom=String(fontSize/15);$('toolbarHint').textContent='Text size: '+fontSize+'px · Ctrl / ⌘ + Plus or Minus · Ctrl / ⌘ + 0 resets';}
 document.addEventListener('keydown',e=>{
  const target=e.target,isEditing=target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
  if(isEditing||!(e.ctrlKey||e.metaKey)||e.altKey)return;
@@ -2501,8 +2541,59 @@ document.addEventListener('keydown',e=>{
  else if(decrease){e.preventDefault();e.stopPropagation();setReadingSize(fontSize-1);}
  else if(e.key==='0'||e.code==='Digit0'||e.code==='Numpad0'){e.preventDefault();e.stopPropagation();setReadingSize(15);}
 },true);
+const savedHighlights=read('gynae:reader-highlights',{});
+const penStrokes=read('gynae:pen-strokes',{});
+let highlightMode=false,penMode=false,eraserMode=false,highlightColor='sun',penColor='#315d49',penWidth=2.5,activeStroke=null,activeEraser=false,penDrawQueued=false;
+const penColors={ink:'#315d49',blue:'#477cb8',berry:'#a85d73',charcoal:'#4a514d'};
+const MAX_STROKES_PER_HEADING=24,MAX_POINTS_PER_STROKE=450,MIN_POINT_DISTANCE=2.5;
+function persistHighlights(){write('gynae:reader-highlights',savedHighlights)}
+function persistPen(){write('gynae:pen-strokes',penStrokes)}
+function saveHighlights(){savedHighlights[current().id]=article.innerHTML;persistHighlights()}
+function refreshAnnotationModes(){
+ $('highlightPanel').hidden=!highlightMode;$('penPanel').hidden=!penMode;$('eraserPanel').hidden=!eraserMode;
+ [['highlightToggle',highlightMode],['penToggle',penMode],['eraserToggle',eraserMode]].forEach(([id,on])=>{$(id).classList.toggle('active',on);$(id).setAttribute('aria-pressed',String(on))});
+ const canvas=$('penCanvas');canvas.classList.toggle('drawing',penMode);canvas.classList.toggle('erasing',eraserMode);canvas.style.pointerEvents=(penMode||eraserMode)?'auto':'none';
+}
+function setHighlightMode(on){highlightMode=on;penMode=false;eraserMode=false;activeEraser=false;refreshAnnotationModes()}
+function setPenMode(on){penMode=on;highlightMode=false;eraserMode=false;activeEraser=false;refreshAnnotationModes();if(on)requestAnimationFrame(resizePenCanvas)}
+function setEraserMode(on){eraserMode=on;highlightMode=false;penMode=false;activeEraser=false;refreshAnnotationModes();if(on)requestAnimationFrame(resizePenCanvas)}
+function currentStrokes(){const id=current().id;if(!Array.isArray(penStrokes[id]))penStrokes[id]=[];return penStrokes[id]}
+function drawPen(){
+ const canvas=$('penCanvas'),stage=$('paperStage');if(!canvas||!stage)return;
+ const rect=stage.getBoundingClientRect(),ratio=Math.min(2,Math.max(1,window.devicePixelRatio||1)),ctx=canvas.getContext('2d');
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,canvas.width/ratio,canvas.height/ratio);
+ (penStrokes[current().id]||[]).forEach(stroke=>{const points=stroke.points||[];if(!points.length)return;ctx.strokeStyle=stroke.color;ctx.fillStyle=stroke.color;ctx.lineWidth=stroke.width;ctx.lineCap='round';ctx.lineJoin='round';if(points.length===1){ctx.beginPath();ctx.arc(points[0].x*rect.width,points[0].y*rect.height,stroke.width/2,0,Math.PI*2);ctx.fill();return}ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x*rect.width,p.y*rect.height):ctx.moveTo(p.x*rect.width,p.y*rect.height));ctx.stroke()});
+}
+function schedulePenDraw(){if(penDrawQueued)return;penDrawQueued=true;requestAnimationFrame(()=>{penDrawQueued=false;drawPen()})}
+function resizePenCanvas(){const canvas=$('penCanvas'),stage=$('paperStage');if(!canvas||!stage)return;const rect=stage.getBoundingClientRect(),ratio=Math.min(2,Math.max(1,window.devicePixelRatio||1));if(rect.width<=0||rect.height<=0)return;canvas.width=Math.max(1,Math.round(rect.width*ratio));canvas.height=Math.max(1,Math.round(rect.height*ratio));canvas.style.width=rect.width+'px';canvas.style.height=rect.height+'px';drawPen()}
+function applySelectionHighlight(){
+ if(!highlightMode)return;const selection=window.getSelection();if(!selection||selection.isCollapsed||!selection.toString().trim())return;
+ const range=selection.getRangeAt(0);if(!article.contains(range.commonAncestorContainer))return;
+ const walker=document.createTreeWalker(article,NodeFilter.SHOW_TEXT),nodes=[];let node;
+ while((node=walker.nextNode())){if(!range.intersectsNode(node))continue;if(node.parentElement&&node.parentElement.closest('.reader-highlight,button'))continue;const start=node===range.startContainer?range.startOffset:0,end=node===range.endContainer?range.endOffset:node.nodeValue.length;if(end>start)nodes.push({node,start,end})}
+ let applied=false;for(let i=nodes.length-1;i>=0;i--){const item=nodes[i],value=item.node.nodeValue,fragment=document.createDocumentFragment();if(item.start)fragment.append(document.createTextNode(value.slice(0,item.start)));const mark=document.createElement('span');mark.className='reader-highlight hl-'+highlightColor;mark.textContent=value.slice(item.start,item.end);fragment.append(mark);if(item.end<value.length)fragment.append(document.createTextNode(value.slice(item.end)));if(item.node.parentNode){item.node.parentNode.replaceChild(fragment,item.node);applied=true}}
+ selection.removeAllRanges();if(applied)saveHighlights();
+}
+function removeHighlightAtPoint(x,y){const canvas=$('penCanvas'),prev=canvas.style.pointerEvents;canvas.style.pointerEvents='none';const target=document.elementFromPoint(x,y);canvas.style.pointerEvents=prev;const mark=target&&target.closest?target.closest('.reader-highlight'):null;if(!mark||!article.contains(mark))return false;const parent=mark.parentNode;while(mark.firstChild)parent.insertBefore(mark.firstChild,mark);parent.removeChild(mark);parent.normalize();saveHighlights();return true}
+function erasePenAtPoint(x,y){const stage=$('paperStage'),rect=stage.getBoundingClientRect();if(rect.width<=0||rect.height<=0)return false;const px=x-rect.left,py=y-rect.top,strokes=currentStrokes();let best=-1,bestD=Infinity;const dist=(x,y,a,b,c,d)=>{const dx=c-a,dy=d-b,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/l)):0;return Math.hypot(x-(a+t*dx),y-(b+t*dy))};strokes.forEach((s,i)=>{const pts=s.points||[];let d=Infinity;if(pts.length===1)d=Math.hypot(px-pts[0].x*rect.width,py-pts[0].y*rect.height);else for(let j=1;j<pts.length;j++)d=Math.min(d,dist(px,py,pts[j-1].x*rect.width,pts[j-1].y*rect.height,pts[j].x*rect.width,pts[j].y*rect.height));if(d<=Math.max(11,(Number(s.width)||2)/2+7)&&d<bestD){best=i;bestD=d}});if(best<0)return false;strokes.splice(best,1);persistPen();schedulePenDraw();return true}
+function eraseAnnotationAtPoint(x,y){return removeHighlightAtPoint(x,y)||erasePenAtPoint(x,y)}
+function clearCurrentAnnotations(){const id=current().id;if(!article.querySelector('.reader-highlight')&&!(penStrokes[id]||[]).length)return;if(!confirm('Clear all highlights and pen marks on this heading?'))return;delete savedHighlights[id];delete penStrokes[id];persistHighlights();persistPen();article.innerHTML=current().body;schedulePenDraw();setEraserMode(false)}
+article.addEventListener('mouseup',applySelectionHighlight);article.addEventListener('touchend',()=>{if(highlightMode)setTimeout(applySelectionHighlight,0)});
+$('highlightToggle').onclick=()=>setHighlightMode(!highlightMode);$('penToggle').onclick=()=>setPenMode(!penMode);$('eraserToggle').onclick=()=>setEraserMode(!eraserMode);
+$('clearPageAnnotations').onclick=clearCurrentAnnotations;
+document.querySelectorAll('[data-highlight]').forEach(btn=>btn.onclick=()=>{highlightColor=btn.dataset.highlight;document.querySelectorAll('[data-highlight]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)))});
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{penColor=penColors[btn.dataset.pen];document.querySelectorAll('[data-pen]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)))});
+$('penSize').addEventListener('input',e=>{penWidth=Number(e.target.value);$('penSizeValue').textContent=penWidth});
+$('undoPen').onclick=()=>{currentStrokes().pop();persistPen();schedulePenDraw()};
+$('clearPen').onclick=()=>{if(!currentStrokes().length)return;if(!confirm('Clear all pen marks on this heading?'))return;penStrokes[current().id]=[];persistPen();schedulePenDraw()};
+$('penCanvas').addEventListener('pointerdown',e=>{if(eraserMode){e.preventDefault();activeEraser=true;e.currentTarget.setPointerCapture(e.pointerId);eraseAnnotationAtPoint(e.clientX,e.clientY);return}if(!penMode)return;const rect=$('paperStage').getBoundingClientRect(),strokes=currentStrokes();if(!rect.width||!rect.height||strokes.length>=MAX_STROKES_PER_HEADING)return;e.preventDefault();activeStroke={color:penColor,width:penWidth,points:[{x:(e.clientX-rect.left)/rect.width,y:(e.clientY-rect.top)/rect.height}]};strokes.push(activeStroke);e.currentTarget.setPointerCapture(e.pointerId);schedulePenDraw()});
+$('penCanvas').addEventListener('pointermove',e=>{if(eraserMode&&activeEraser){eraseAnnotationAtPoint(e.clientX,e.clientY);return}if(!activeStroke||!penMode)return;const rect=$('paperStage').getBoundingClientRect();if(!rect.width||!rect.height)return;const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height,last=activeStroke.points[activeStroke.points.length-1],dx=(x-last.x)*rect.width,dy=(y-last.y)*rect.height;if(dx*dx+dy*dy<MIN_POINT_DISTANCE*MIN_POINT_DISTANCE||activeStroke.points.length>=MAX_POINTS_PER_STROKE)return;activeStroke.points.push({x:Number(x.toFixed(4)),y:Number(y.toFixed(4))});schedulePenDraw()});
+function finishPenStroke(){if(activeEraser){activeEraser=false;return}if(!activeStroke)return;activeStroke=null;persistPen();schedulePenDraw()}
+$('penCanvas').addEventListener('pointerup',finishPenStroke);$('penCanvas').addEventListener('pointercancel',finishPenStroke);$('penCanvas').addEventListener('lostpointercapture',finishPenStroke);
+window.addEventListener('resize',()=>requestAnimationFrame(resizePenCanvas));
+
 $('print').addEventListener('click',()=>window.print());
-renderNav();select(0);setReadingSize(fontSize);
+renderNav();select(0);setReadingSize(fontSize);refreshAnnotationModes();requestAnimationFrame(resizePenCanvas);
 })();
 </script>
 </body></html>
