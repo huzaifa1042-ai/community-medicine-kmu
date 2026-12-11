@@ -55,3 +55,4 @@ Open [the study website](https://huzaifa1042-ai.github.io/community-medicine-kmu
 - Section 1: Water – Sources, Pollution, Purification and Quality.
 - Section 2: Air Pollution and Thermal Comfort (8 individual pages, including all 23 source MCQ pointers).
 - Section 3: Noise, Radiation and Lighting (6 individual pages, including all 18 source MCQ pointers).
+- Section 4: Excreta, Sewage and Refuse Disposal (6 individual pages, including all 13 source MCQ pointers).
