@@ -48,6 +48,8 @@ Each topic is divided into individual headings, with a separate high-yield MCQ r
 - Light and dark themes
 - Keyboard navigation with arrow keys (disabled while typing)
 - Responsive desktop and mobile layout
+- Selected inline vector diagrams for water purification and sanitary wells, hospital waste segregation, disaster management, population pyramids, ANC timing, IMNCI, diabetes thresholds, occupational control and snakebite first aid
+- Corrected text-only fallback preserved as `index.text-only.backup.html`
 
 ## Use
 Open [the study website](https://huzaifa1042-ai.github.io/community-medicine-kmu/) or open `index.html` directly. No build step, framework, external library, or internet connection is required for the study content. Web searching requires an internet connection. Browser local storage is used for progress and annotations.
@@ -73,4 +75,4 @@ Open [the study website](https://huzaifa1042-ai.github.io/community-medicine-kmu
 - Section 19: Diabetes Mellitus — Epidemiology, Screening and Prevention (9 individual pages, including all 29 source MCQ pointers).
 - Section 20: Occupational Health — Hazards and Control (9 individual pages, including all 25 source MCQ pointers).
 - Section 21: Snake Bite (5 individual topic pages; the PDF contains no separate MCQ pointer page).
-- Section 22: Social Security and Health Insurance (3 individual topic pages; the PDF contains no separate MCQ pointer page).
+- Section 22: Social Security and Health Insurance (5 individual pages, including PESSI family coverage/facilities and a dedicated review of all 9 source MCQ pointers).
