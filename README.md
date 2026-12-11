@@ -71,3 +71,4 @@ Open [the study website](https://huzaifa1042-ai.github.io/community-medicine-kmu
 - Section 17: Family Planning and Post-Abortion Care (7 individual pages, including all 30 source MCQ pointers).
 - Section 18: Screening and Prevention of Breast Cancer (5 individual pages, including all 8 source MCQ pointers).
 - Section 19: Diabetes Mellitus — Epidemiology, Screening and Prevention (9 individual pages, including all 29 source MCQ pointers).
+- Section 20: Occupational Health — Hazards and Control (9 individual pages, including all 25 source MCQ pointers).
