@@ -118,16 +118,23 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
 @media(max-width:760px){.paper.mcq-review ol{columns:1;column-gap:0}.paper.mcq-review ol>li{font-size:13.5px;padding:8px 4px 9px 2px}.paper{padding:21px 18px;font-size:14.5px}.paper h2{font-size:21px;margin-top:25px}.paper h3{font-size:16px;margin-top:20px}.paper p{font-size:14.5px}.paper li{font-size:14px}.paper td,.paper th{padding:9px 10px}.intro{font-size:14px}}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}.progress{height:4px;background:var(--line);margin-top:12px;border-radius:9px;overflow:hidden}.bar{height:100%;background:var(--green);width:0;transition:width .2s}
 .progress-text{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:7px}.complete-row{display:flex;justify-content:flex-end;margin-top:14px}
-@media(max-width:520px){.top-actions{gap:6px}.fullscreen-btn{padding:8px 9px;font-size:11px}.fullscreen-status{display:none}}
+@media(max-width:520px){.top-actions{gap:5px}.fullscreen-status{display:none}.study-tools{gap:3px;padding:3px}.tool-btn{width:28px;height:28px}.edit-tools-toggle,.fullscreen-btn{width:30px;height:30px}.theme-btn{padding:5px 7px;font-size:10px}}
 @media(max-width:760px){.top{padding:0 16px}.wrap{margin:29px auto 45px}.nav .btn{padding:8px 10px}.side{padding:19px 15px}.tree{margin-top:17px}.lesson-list{max-height:55vh;overflow:auto}} 
 
 /* Study tools */
-.study-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
-.tool-hint{font-size:11px;color:var(--muted);margin-right:auto}
+.annotation-tools{position:relative;display:flex;align-items:center}
+.study-tools{display:flex;align-items:center;gap:5px;padding:4px;border:1px solid var(--line);border-radius:11px;background:var(--paper);box-shadow:var(--shadow)}
+.study-tools[hidden]{display:none!important}
+.edit-tools-toggle{width:32px;height:32px;display:grid;place-items:center;padding:0;font-size:16px;border-radius:9px}
+.tool-btn{width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.tool-btn svg{width:16px;height:16px;display:block}
+.tool-btn:hover{background:var(--soft);border-color:var(--line);color:var(--green)}
+.tool-btn.active{background:var(--soft);border-color:color-mix(in srgb,var(--green) 35%,var(--line));color:var(--green);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--green) 8%,transparent)}
+.fullscreen-btn{width:32px;height:32px;display:grid;place-items:center;padding:0;border-radius:9px;font-size:16px;line-height:1}
+.theme-btn{padding:6px 9px;border-radius:9px;font-size:11px}
 .tool-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;border-radius:10px;font:600 12px system-ui,sans-serif;cursor:pointer;transition:background .16s,border-color .16s}
 .tool-btn:hover{background:var(--soft);border-color:color-mix(in srgb,var(--green) 30%,var(--line))}
 .tool-btn.active{background:var(--soft);border-color:var(--green);color:var(--green);box-shadow:0 0 0 2px color-mix(in srgb,var(--green) 10%,transparent)}
-.tool-icon{font-size:16px;line-height:1}
 .tool-panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin:0 0 14px;box-shadow:var(--shadow)}
 .tool-panel[hidden],[hidden]{display:none!important}
 .tool-caption{color:var(--muted);font-size:11px;margin:0 0 8px}
@@ -158,7 +165,7 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
 .selection-menu button span:last-child{margin-left:auto;color:var(--muted)}
 .selection-menu button:hover,.selection-menu button:focus-visible{outline:none;background:var(--soft);color:var(--green)}
 #storageStatus{margin:4px 0 10px}
-@media(max-width:600px){.study-tools{gap:7px}.tool-hint{width:100%;margin:0 0 2px}.tool-btn{padding:8px 10px;font-size:11px}.tool-panel{padding:10px}.pen-options{gap:9px}.paper-stage .paper{min-height:280px}}
+@media(max-width:600px){.tool-panel{padding:10px}.pen-options{gap:9px}.paper-stage .paper{min-height:280px}}
 
 @media(prefers-reduced-motion:reduce){.side,.drawer-backdrop,.side-progress span,.tree-chevron{transition:none}}
 
@@ -247,7 +254,7 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
  --shadow:0 16px 42px rgba(35,46,61,.075)
 }
 :root[data-theme=luxe] body{font-family:ui-sans-serif,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.82;letter-spacing:.006em}
-:root[data-theme=luxe] .top{height:74px;background:rgba(255,255,255,.96);border-bottom:1px solid #e8e0d2;box-shadow:0 3px 18px rgba(35,46,61,.035)}
+:root[data-theme=luxe] .top{height:68px;background:rgba(255,255,255,.96);border-bottom:1px solid #e8e0d2;box-shadow:0 3px 18px rgba(35,46,61,.035)}
 :root[data-theme=luxe] .wrap{width:min(930px,calc(100% - 42px));margin:50px auto 82px}
 :root[data-theme=luxe] h1{font:500 clamp(36px,5vw,56px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.025em;color:#1f2e42;margin:17px 0}
 :root[data-theme=luxe] .eyebrow{color:#9b7b49;font-size:11px;letter-spacing:.19em}
@@ -265,7 +272,7 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
 :root[data-theme=luxe] .btn:hover{border-color:#cdb78f;background:#fbfaf7}
 :root[data-theme=luxe] .btn.primary{background:#1e6258;border-color:#1e6258;color:#fff}
 :root[data-theme=luxe] .btn.subtle{background:#edf3ef;color:#1e6258}
-:root[data-theme=luxe] .tool-btn{background:#fff;border-color:#e7e1d6}
+:root[data-theme=luxe] .study-tools{background:#fff;border-color:#e7e1d6}:root[data-theme=luxe] .tool-btn{background:transparent;border-color:transparent}
 :root[data-theme=luxe] .tool-btn.active{background:#edf3ef;border-color:#a9c6bc;color:#1d6258}
 :root[data-theme=luxe] .side{background:#fff;border-right-color:#e9e3d8}
 :root[data-theme=luxe] .block-group>summary{background:#f2f5f2;color:#315e55}
@@ -324,7 +331,15 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
     </div>
     <div class="top-actions">
       <span class="muted small fullscreen-status" id="fullscreenStatus" role="status" aria-live="polite" hidden></span>
-      <button class="btn fullscreen-btn" id="fullscreenToggle" type="button" aria-pressed="false" aria-label="Enter fullscreen">⛶ Fullscreen</button>
+      <div class="annotation-tools">
+        <button class="btn edit-tools-toggle" id="editToolsToggle" type="button" aria-expanded="false" aria-controls="studyTools" aria-label="Show annotation tools" title="Edit tools">✎</button>
+        <div class="study-tools" id="studyTools" aria-label="Annotation tools" hidden>
+          <button class="tool-btn" id="highlightToggle" type="button" aria-pressed="false" aria-label="Highlighter" title="Highlighter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 9.8-9.8 4 4L8 20H4v-4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m12.5 7.5 4 4M4 20h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <button class="tool-btn" id="penToggle" type="button" aria-pressed="false" aria-label="Pen" title="Pen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4.2-.9L19 8.3 15.7 5 4.9 15.8 4 20Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m13.8 6.9 3.3 3.3M4 20h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <button class="tool-btn" id="eraserToggle" type="button" aria-pressed="false" aria-label="Eraser" title="Eraser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7.2 5.5 11.3 11.3-3.8 3.8H9.2l-5-5a2 2 0 0 1 0-2.8l5.8-5.8a2 2 0 0 1 2.8 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.5 18.5 7.1-7.1M14.7 20.6h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+      <button class="btn fullscreen-btn" id="fullscreenToggle" type="button" aria-pressed="false" aria-label="Enter fullscreen" title="Fullscreen">⛶</button>
       <button class="btn theme-btn" id="theme" type="button" aria-label="Cycle appearance theme" title="Current appearance: light. Click to change.">✦ Light</button>
     </div>
   </header>
@@ -333,12 +348,6 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
     <h1 id="title">Health Care System of Pakistan</h1>
     <p class="intro" id="intro"></p>
     <div class="meta"><span id="pagecount"></span></div>
-    <div class="study-tools" aria-label="Study tools">
-      <span class="tool-hint">Select text and right-click to search the web.</span>
-      <button class="tool-btn" id="highlightToggle" type="button" aria-pressed="false"><span class="tool-icon">▰</span> Highlighter</button>
-      <button class="tool-btn" id="penToggle" type="button" aria-pressed="false"><span class="tool-icon">✎</span> Pen</button>
-      <button class="tool-btn" id="eraserToggle" type="button" aria-pressed="false"><span class="tool-icon">⌫</span> Eraser</button>
-    </div>
     <p class="tool-caption" id="storageStatus" role="status" aria-live="polite" hidden></p>
     <div class="selection-menu" id="selectionMenu" role="menu" aria-label="Selected text actions" hidden>
       <div class="selection-menu-preview" id="selectionPreview"></div>
@@ -1182,7 +1191,15 @@ document.addEventListener("keydown",event=>{
 window.addEventListener("scroll",hideSelectionMenu,true);
 window.addEventListener("resize",()=>{hideSelectionMenu();requestAnimationFrame(resizePenCanvas);});
 
-$("highlightToggle").onclick=()=>setHighlightMode(!highlightMode);
+$("editToolsToggle").onclick=()=>{
+  const tools=$("studyTools"),opening=tools.hidden;
+  tools.hidden=!opening;
+  $("editToolsToggle").setAttribute("aria-expanded",String(opening));
+  $("editToolsToggle").setAttribute("aria-label",opening?"Hide annotation tools":"Show annotation tools");
+  $("editToolsToggle").title=opening?"Hide edit tools":"Edit tools";
+  $("editToolsToggle").classList.toggle("active",opening);
+ };
+ $("highlightToggle").onclick=()=>setHighlightMode(!highlightMode);
 $("penToggle").onclick=()=>setPenMode(!penMode);
 $("eraserToggle").onclick=()=>setEraserMode(!eraserMode);
 $("clearPageAnnotations").onclick=clearCurrentPageAnnotations;
