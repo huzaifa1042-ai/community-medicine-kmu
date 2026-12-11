@@ -332,8 +332,7 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
     <div class="top-actions">
       <span class="muted small fullscreen-status" id="fullscreenStatus" role="status" aria-live="polite" hidden></span>
       <div class="annotation-tools">
-        <button class="btn edit-tools-toggle" id="editToolsToggle" type="button" aria-expanded="false" aria-controls="studyTools" aria-label="Show annotation tools" title="Edit tools">✎</button>
-        <div class="study-tools" id="studyTools" aria-label="Annotation tools" hidden>
+        <div class="study-tools" id="studyTools" aria-label="Annotation tools">
           <button class="tool-btn" id="highlightToggle" type="button" aria-pressed="false" aria-label="Highlighter" title="Highlighter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 9.8-9.8 4 4L8 20H4v-4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m12.5 7.5 4 4M4 20h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
           <button class="tool-btn" id="penToggle" type="button" aria-pressed="false" aria-label="Pen" title="Pen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4.2-.9L19 8.3 15.7 5 4.9 15.8 4 20Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m13.8 6.9 3.3 3.3M4 20h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
           <button class="tool-btn" id="eraserToggle" type="button" aria-pressed="false" aria-label="Eraser" title="Eraser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7.2 5.5 11.3 11.3-3.8 3.8H9.2l-5-5a2 2 0 0 1 0-2.8l5.8-5.8a2 2 0 0 1 2.8 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.5 18.5 7.1-7.1M14.7 20.6h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
@@ -347,7 +346,6 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
     <div class="eyebrow" id="eyebrow">BLOCK K</div>
     <h1 id="title">Health Care System of Pakistan</h1>
     <p class="intro" id="intro"></p>
-    <div class="meta"><span id="pagecount"></span></div>
     <p class="tool-caption" id="storageStatus" role="status" aria-live="polite" hidden></p>
     <div class="selection-menu" id="selectionMenu" role="menu" aria-label="Selected text actions" hidden>
       <div class="selection-menu-preview" id="selectionPreview"></div>
@@ -906,7 +904,7 @@ function render(){
  document.title=d.title+" · Community Medicine Study Room";
  $("crumb").textContent="COMMUNITY MEDICINE / BLOCK "+d.block;
  $("eyebrow").textContent="BLOCK "+d.block+" · "+d.chapter;
- $("title").textContent=d.title;$("intro").textContent=d.intro;$("lo").textContent=d.lo;$("pagecount").textContent="Heading "+(current+1)+" of "+lessons.length;
+ $("title").textContent=d.title;$("intro").textContent=d.intro;$("lo").textContent=d.lo;
  const mcqReview=/High-Yield MCQ Review/i.test(d.title);
  $("lesson").classList.toggle("mcq-review",mcqReview);
  const savedMarkup=savedHighlights[d.id];
@@ -1191,14 +1189,6 @@ document.addEventListener("keydown",event=>{
 window.addEventListener("scroll",hideSelectionMenu,true);
 window.addEventListener("resize",()=>{hideSelectionMenu();requestAnimationFrame(resizePenCanvas);});
 
-$("editToolsToggle").onclick=()=>{
-  const tools=$("studyTools"),opening=tools.hidden;
-  tools.hidden=!opening;
-  $("editToolsToggle").setAttribute("aria-expanded",String(opening));
-  $("editToolsToggle").setAttribute("aria-label",opening?"Hide annotation tools":"Show annotation tools");
-  $("editToolsToggle").title=opening?"Hide edit tools":"Edit tools";
-  $("editToolsToggle").classList.toggle("active",opening);
- };
  $("highlightToggle").onclick=()=>setHighlightMode(!highlightMode);
 $("penToggle").onclick=()=>setPenMode(!penMode);
 $("eraserToggle").onclick=()=>setEraserMode(!eraserMode);
@@ -1316,7 +1306,7 @@ function updateFullscreenButton(){
  const active=!!getFullscreenElement();
  const button=$("fullscreenToggle");
  if(!button)return;
- button.textContent=active?"⛶ Exit fullscreen":"⛶ Fullscreen";
+ button.textContent="⛶";
  button.setAttribute("aria-pressed",String(active));
  button.setAttribute("aria-label",active?"Exit fullscreen":"Enter fullscreen");
  button.title=active?"Exit fullscreen (Esc)":"Enter fullscreen";
@@ -1376,3 +1366,10 @@ render();
 </script>
 </body>
 </html>
+/* Compact, always-visible annotation icons at the far right of the header. */
+.study-tools{display:flex;align-items:center;gap:3px;padding:3px;border:0;background:transparent;box-shadow:none}
+.study-tools .tool-btn{width:31px;height:31px;min-width:31px;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);font-size:0;line-height:1}
+.study-tools .tool-btn svg{width:16px;height:16px}
+.study-tools .tool-btn:hover{background:var(--soft);border-color:var(--line);color:var(--green)}
+.study-tools .tool-btn.active{background:var(--soft);border-color:color-mix(in srgb,var(--green) 35%,var(--line));color:var(--green);box-shadow:none}
+@media(max-width:520px){.study-tools{gap:1px;padding:1px}.study-tools .tool-btn{width:28px;height:28px;min-width:28px}}
