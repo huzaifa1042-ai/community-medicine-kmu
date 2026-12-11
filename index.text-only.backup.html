@@ -285,6 +285,7 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
  :root[data-theme=luxe] .paper li{font-size:14.5px}
 }
 
+.lo-reference{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin:18px 2px 4px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--soft) 22%,var(--paper));color:var(--muted);font-size:11px;line-height:1.55}.lo-reference-label{flex:0 0 auto;color:var(--green);font-size:10px;font-weight:750;letter-spacing:.07em;text-transform:uppercase}.lo-reference #lo{min-width:0}
 </style>
 </head>
 <body>
@@ -331,7 +332,7 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
     <div class="eyebrow" id="eyebrow">BLOCK K</div>
     <h1 id="title">Health Care System of Pakistan</h1>
     <p class="intro" id="intro"></p>
-    <div class="meta"><span id="lo"></span><span id="pagecount"></span></div>
+    <div class="meta"><span id="pagecount"></span></div>
     <div class="study-tools" aria-label="Study tools">
       <span class="tool-hint">Select text and right-click to search the web.</span>
       <button class="tool-btn" id="highlightToggle" type="button" aria-pressed="false"><span class="tool-icon">▰</span> Highlighter</button>
@@ -376,6 +377,7 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
       <article class="paper" id="lesson"></article>
       <canvas class="pen-canvas" id="penCanvas" aria-label="Freehand pen layer"></canvas>
     </div>
+    <div class="lo-reference" aria-label="Mapped learning outcomes"><span class="lo-reference-label">Mapped learning outcomes</span><span id="lo"></span></div>
     <div class="complete-row" id="completeRow"><button class="btn subtle" id="mark" type="button">Mark heading complete ✓</button></div>
     <div class="nav">
       <button class="btn" id="prev" type="button">← Previous</button>
