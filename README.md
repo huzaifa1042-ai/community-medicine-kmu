@@ -61,3 +61,4 @@ Open [the study website](https://huzaifa1042-ai.github.io/community-medicine-kmu
 - Section 7: Disaster Management (5 individual pages, including all 12 source MCQ pointers).
 - Section 8: HIV/AIDS and Syphilis (6 individual pages, including all 15 source MCQ pointers).
 - Section 9: Gonorrhoea, Chlamydia, HPV and Cervical Cancer Prevention (8 individual pages, including all 27 source MCQ pointers).
+- Section 10: Demography and Vital Indicators (9 individual pages, including all 30 source MCQ pointers).
