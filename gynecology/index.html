@@ -155,6 +155,22 @@ details[open]>summary .tree-chevron{transform:rotate(45deg);margin-top:3px}
 .tree-item-title{flex:1;min-width:0;overflow-wrap:anywhere}
 @media(max-width:760px){.item{font-size:11.5px;padding:8px}.tree-section-name{font-size:11.5px}}
 
+
+.study-figure{margin:22px 0 25px;padding:16px 14px 12px;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:0 5px 18px rgba(35,50,35,.045)}
+.study-figure svg{display:block;width:100%;height:auto;max-height:310px;overflow:visible}
+.study-figure figcaption{margin-top:10px;text-align:center;color:var(--muted);font-size:11px;line-height:1.5}
+.diagram-node{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.diagram-highlight{fill:color-mix(in srgb,var(--green) 13%,var(--paper));stroke:var(--green);stroke-width:1.8}
+.diagram-organ{fill:none;stroke:var(--green);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.diagram-inner{fill:color-mix(in srgb,var(--green) 16%,var(--paper));stroke:var(--green);stroke-width:2}
+.diagram-line{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.diagram-highlight-line{fill:none;stroke:var(--green);stroke-width:5;stroke-linecap:round}
+.diagram-dot{fill:var(--green);stroke:var(--paper);stroke-width:3}
+.diagram-strong{fill:var(--ink);font:700 15px system-ui,sans-serif}
+.diagram-small{fill:var(--muted);font:500 11px system-ui,sans-serif}
+#article .study-figure+*{margin-top:8px}
+@media(max-width:600px){.study-figure{padding:10px 7px}.study-figure figcaption{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -301,6 +317,363 @@ details[open]>summary .tree-chevron{transform:rotate(45deg);margin-top:3px}
 <ul><li>Take the history in a private, respectful and patient-centred manner.</li><li>Record chief complaints chronologically and describe each symptom in the patient's own words.</li><li>Cover menstrual, obstetric, sexual (when indicated), medical, surgical, drug, allergy, family and social history.</li><li>Know the GPA definitions and the examples provided in the chapter.</li><li>Use a systematic ROS rather than focusing only on the presenting complaint.</li><li>For abdominal examination, remember preparation, inspection, palpation, percussion and auscultation.</li><li>For pelvic examination, know the positions, speculum steps and BVE checklist.</li><li>Remember the distinction in the source: uterine masses move with the cervix; ovarian masses do not.</li></ul>
 <div class="source-note">Source: Irfan Masood &amp; Wida Elyassi, <em>Obstetrics &amp; Gynaecology</em>, Third Edition, Part I (Gynaecology), Chapter 1, printed pages 3–12. This is a simplified, reorganised study aid based on the supplied pages; it is not a substitute for the original textbook or clinical supervision. Numerical cut-offs and examination conventions are retained as presented in this edition.</div>
 </article>
+<template id="chapter2-source">
+<h2>1. Sexual differentiation</h2>
+<h3>The genital ridge and gonadal differentiation</h3>
+<p>The <strong>genital ridge</strong> is the rudiment of the gonad. It develops in the <strong>intermediate mesoderm</strong> of the embryonic kidney.</p>
+<ul>
+<li>It appears during the <strong>4th week</strong> of embryonic life.</li>
+<li>It remains sexually indifferent until the <strong>7th week</strong>.</li>
+<li>During this indifferent stage, it is <strong>bipotential</strong>: it can develop into either a testis or an ovary.</li>
+<li>Gonadal differentiation is an <strong>active, gene-directed process</strong>.</li>
+<li><strong>Testis:</strong> differentiation is directed by the <strong>SRY gene</strong> on the Y chromosome.</li>
+<li><strong>Ovary:</strong> differentiation occurs with ovarian-determining genes and in the absence of the SRY gene.</li>
+</ul>
+<figure class="study-figure">
+<svg viewBox="0 0 720 230" role="img" aria-labelledby="diff-title diff-desc">
+<title id="diff-title">Early sexual differentiation</title><desc id="diff-desc">The indifferent genital ridge can differentiate into a testis under the influence of SRY or into an ovary with ovarian determining genes in the absence of SRY.</desc>
+<rect x="245" y="12" width="230" height="55" rx="12" class="diagram-node"/>
+<text x="360" y="35" text-anchor="middle" class="diagram-strong">Genital ridge</text><text x="360" y="52" text-anchor="middle" class="diagram-small">Indifferent / bipotential</text>
+<path d="M360 67 V93 M360 93 H175 V122 M360 93 H545 V122" class="diagram-line"/>
+<path d="M169 115 L175 123 L181 115 M539 115 L545 123 L551 115" class="diagram-line"/>
+<rect x="48" y="126" width="255" height="83" rx="12" class="diagram-node"/>
+<text x="175" y="151" text-anchor="middle" class="diagram-strong">Testis pathway</text><text x="175" y="173" text-anchor="middle" class="diagram-small">SRY gene present</text><text x="175" y="191" text-anchor="middle" class="diagram-small">Y chromosome</text>
+<rect x="417" y="126" width="255" height="83" rx="12" class="diagram-node"/>
+<text x="545" y="151" text-anchor="middle" class="diagram-strong">Ovary pathway</text><text x="545" y="173" text-anchor="middle" class="diagram-small">Ovarian-determining genes</text><text x="545" y="191" text-anchor="middle" class="diagram-small">SRY absent</text>
+</svg>
+<figcaption>Study diagram: the two possible gonadal pathways described in the chapter.</figcaption>
+</figure>
+<p>The fetus has two sets of duct systems:</p>
+<ul><li><strong>Müllerian (paramesonephric) ducts:</strong> precursors of the female internal genital tract.</li><li><strong>Wolffian (mesonephric) ducts:</strong> precursors of the male internal and external genital structures described in this chapter.</li></ul>
+
+<h3>Male sexual development</h3>
+<p>The indifferent gonad differentiates into a <strong>testis</strong> under the influence of the SRY gene. The testis contains two important cell types:</p>
+<table><thead><tr><th>Cell</th><th>Hormone / product</th><th>Main effect in the source</th></tr></thead><tbody>
+<tr><td><strong>Sertoli cells</strong></td><td>Anti-Müllerian hormone (AMH)</td><td>Suppresses the Müllerian ducts and therefore prevents development of female internal genitalia.</td></tr>
+<tr><td><strong>Leydig cells</strong></td><td>Testosterone</td><td>Stimulates the Wolffian ducts to differentiate.</td></tr>
+</tbody></table>
+<p><strong>Testosterone stimulates the Wolffian ducts</strong> to form the structures remembered by the source mnemonic <strong>SEED</strong>:</p>
+<ul><li><strong>S</strong>eminal vesicles</li><li><strong>E</strong>pididymis</li><li><strong>E</strong>fferent (ejaculatory) ducts</li><li><strong>D</strong>uctus (vas) deferens</li></ul>
+<p>Testosterone is converted by the enzyme <strong>5-alpha-reductase</strong> into <strong>dihydrotestosterone (DHT)</strong>. DHT virilises the external genitalia:</p>
+<ul><li><strong>Penis:</strong> develops from the genital tubercle.</li><li><strong>Scrotum:</strong> develops from the labioscrotal swellings.</li></ul>
+
+<h3>Female sexual development and primordial follicles</h3>
+<ul>
+<li>The indifferent gonad differentiates into an <strong>ovary</strong> through ovarian-determining genes and absence of the SRY gene.</li>
+<li>In the absence of testes, there is no AMH or testosterone.</li>
+<li><strong>No AMH:</strong> the Müllerian ducts are not suppressed and can develop into the female internal genital tract.</li>
+<li><strong>No testosterone:</strong> virilisation of the external genitalia does not occur.</li>
+</ul>
+<p>The <strong>paramesonephric (Müllerian) ducts</strong> are therefore the precursors of female genital development:</p>
+<table><thead><tr><th>Müllerian duct part</th><th>Female structures formed</th></tr></thead><tbody>
+<tr><td>Upper, unfused parts</td><td>Fallopian tubes</td></tr>
+<tr><td>Lower, fused parts</td><td>Uterus and upper two-thirds of the vagina</td></tr>
+</tbody></table>
+<p>According to the chapter, no hormonal stimulation is needed for differentiation of the following external genital structures:</p>
+<table><thead><tr><th>Female structure</th><th>Embryological origin</th></tr></thead><tbody>
+<tr><td>Labia majora</td><td>Labioscrotal swellings</td></tr>
+<tr><td>Labia minora</td><td>Urethral (genital) folds</td></tr>
+<tr><td>Clitoris</td><td>Genital tubercle</td></tr>
+<tr><td>Lower one-third of vagina</td><td>Sinovaginal bulb</td></tr>
+</tbody></table>
+<p>The primitive ovary contains <strong>primordial follicles</strong>. Each follicle contains:</p>
+<ul><li>An oocyte arrested in the <strong>prophase of the first meiotic division</strong>.</li><li>A single layer of granulosa cells surrounding the oocyte.</li><li>An intervening basement membrane.</li><li>Theca cells as the outermost cells.</li></ul>
+<p>The oocyte remains arrested in prophase until the follicle undergoes <strong>atresia</strong> or the oocyte enters the meiotic process before ovulation. Primordial follicles continuously undergo atresia throughout life.</p>
+<table><thead><tr><th>Stage</th><th>Primordial follicle number stated in the source</th></tr></thead><tbody>
+<tr><td>20 weeks' gestation</td><td>6–7 million (maximum number)</td></tr>
+<tr><td>At birth</td><td>1–2 million</td></tr>
+<tr><td>At menarche</td><td>300,000–400,000</td></tr>
+<tr><td>At menopause</td><td>None</td></tr>
+</tbody></table>
+
+<h2>2. Female reproductive organs</h2>
+<h3>The vagina</h3>
+<h4>Anatomy</h4>
+<ul>
+<li>The vagina is a <strong>fibromuscular canal</strong> lined by <strong>stratified squamous epithelium</strong>.</li>
+<li>It is longer in the posterior wall (<strong>9 cm</strong>) than in the anterior wall (<strong>7 cm</strong>).</li>
+<li>The vaginal walls are normally in <strong>apposition</strong> (lying against each other), except at the vault, where they are separated by the cervix.</li>
+<li>The vaginal vault is divided into <strong>four fornices</strong>: posterior, anterior and two lateral.</li>
+<li>The vagina is kept moist by secretions from the uterine and cervical glands and by some transudation from its epithelial lining. <strong>It has no glands.</strong></li>
+</ul>
+<p><strong>Döderlein's bacillus</strong> is described as an anaerobic, gram-positive, rod-shaped bacterium and a normal commensal of the vagina. It converts glycogen to lactic acid, producing a vaginal pH of approximately <strong>4.5</strong>. This acidic pH reduces the growth of pathogenic organisms.</p>
+<h4>Support of the vagina</h4>
+<table><thead><tr><th>Vaginal third</th><th>Supports listed in the textbook</th></tr></thead><tbody>
+<tr><td><strong>Upper third</strong></td><td>Cardinal (transverse cervical) ligaments and uterosacral ligaments.</td></tr>
+<tr><td><strong>Middle third</strong></td><td>Endopelvic fascia and cardinal ligaments.</td></tr>
+<tr><td><strong>Lower third</strong></td><td>Levator ani with its fascia (pelvic diaphragm) and the perineal body.</td></tr>
+</tbody></table>
+<h4>Age-related changes</h4>
+<ul><li><strong>At birth:</strong> epithelium is well developed under the influence of maternal oestrogen.</li><li><strong>After a couple of weeks:</strong> epithelium atrophies and pH rises to 7.</li><li><strong>At puberty:</strong> epithelium becomes well developed and pH decreases.</li><li><strong>At menopause:</strong> the vagina tends to shrink and the epithelium atrophies.</li></ul>
+<h4>Embryology, vascular supply and lymphatic drainage</h4>
+<ul>
+<li><strong>Upper two-thirds:</strong> develops from the fused midline portion of the Müllerian ducts.</li>
+<li><strong>Lower one-third:</strong> develops from the sinovaginal bulbs, formed by proliferation of the upper part of the urogenital sinus.</li>
+<li>The <strong>urogenital sinus</strong> forms the vestibule of the vagina.</li>
+<li>Vaginal canalisation is a late event, occurring during the <strong>6th and 7th embryonic months</strong>.</li>
+<li><strong>Arterial supply:</strong> vaginal artery (branch of the internal iliac artery), inferior vesical artery and clitoral branch of the pudendal artery.</li>
+<li><strong>Lymphatic drainage:</strong> upper two-thirds to internal iliac, common iliac and para-aortic nodes (similar to the cervix); lower one-third to superficial inguinal and external iliac nodes (similar to the vulva).</li>
+</ul>
+<figure class="study-figure">
+<svg viewBox="0 0 720 250" role="img" aria-labelledby="vag-title vag-desc">
+<title id="vag-title">Vaginal development and lymphatic drainage</title><desc id="vag-desc">Upper two thirds arise from Müllerian ducts and drain to internal, common iliac and para-aortic nodes. Lower third arises from sinovaginal bulbs and drains to superficial inguinal and external iliac nodes.</desc>
+<rect x="20" y="18" width="320" height="90" rx="12" class="diagram-node"/>
+<text x="180" y="43" text-anchor="middle" class="diagram-strong">Upper 2/3 of vagina</text><text x="180" y="65" text-anchor="middle" class="diagram-small">Müllerian ducts</text><text x="180" y="86" text-anchor="middle" class="diagram-small">Internal / common iliac + para-aortic nodes</text>
+<rect x="380" y="18" width="320" height="90" rx="12" class="diagram-node"/>
+<text x="540" y="43" text-anchor="middle" class="diagram-strong">Lower 1/3 of vagina</text><text x="540" y="65" text-anchor="middle" class="diagram-small">Sinovaginal bulbs</text><text x="540" y="86" text-anchor="middle" class="diagram-small">Superficial inguinal + external iliac nodes</text>
+<path d="M180 108 V146 M540 108 V146" class="diagram-line"/>
+<rect x="115" y="148" width="490" height="80" rx="12" class="diagram-node"/>
+<text x="360" y="176" text-anchor="middle" class="diagram-strong">Urogenital sinus</text><text x="360" y="199" text-anchor="middle" class="diagram-small">Forms the vestibule; canalisation occurs in months 6–7</text>
+</svg>
+<figcaption>Study diagram: embryological origins and lymphatic drainage levels from the chapter.</figcaption>
+</figure>
+
+<h3>The uterus and cervix</h3>
+<h4>Uterus — anatomy</h4>
+<ul>
+<li>The uterus is shaped like an <strong>inverted pear</strong> and, in the non-pregnant state, lies entirely within the pelvis.</li>
+<li>Approximate maximum external dimensions: <strong>7.5 cm long × 5 cm wide × 3 cm thick</strong>.</li>
+<li>Adult weight is approximately <strong>70 g</strong>.</li>
+<li>It is <strong>anteverted and anteflexed</strong> in about 80% of cases, and <strong>retroverted and retroflexed</strong> in about 20%.</li>
+<li>Its wall has three layers: outer <strong>serosa (peritoneum)</strong>, middle muscular <strong>myometrium</strong> and inner mucous <strong>endometrium</strong>.</li>
+</ul>
+<figure class="study-figure">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="uterus-title uterus-desc">
+<title id="uterus-title">Schematic uterus and its main parts</title><desc id="uterus-desc">A simplified frontal schematic labels the uterine fundus, body, cornua, isthmus, cervix and vagina, with the fallopian tubes extending laterally.</desc>
+<path d="M265 80 C220 36 145 43 100 72 M455 80 C500 36 575 43 620 72" class="diagram-organ"/>
+<path d="M265 80 C275 120 290 145 305 162 L310 225 Q360 245 410 225 L415 162 C430 145 445 120 455 80" class="diagram-organ"/>
+<path d="M305 162 Q360 178 415 162 L410 225 Q360 245 310 225 Z" class="diagram-inner"/>
+<path d="M330 225 L330 264 Q360 276 390 264 L390 225" class="diagram-organ"/>
+<path d="M345 264 V286 H375 V264" class="diagram-organ"/>
+<path d="M360 33 V62" class="diagram-line"/>
+<text x="360" y="22" text-anchor="middle" class="diagram-strong">Fundus</text>
+<path d="M360 115 H520" class="diagram-line"/><text x="530" y="119" class="diagram-small">Body</text>
+<path d="M360 185 H520" class="diagram-line"/><text x="530" y="189" class="diagram-small">Isthmus</text>
+<path d="M360 242 H520" class="diagram-line"/><text x="530" y="246" class="diagram-small">Cervix</text>
+<path d="M360 280 H520" class="diagram-line"/><text x="530" y="284" class="diagram-small">Vagina</text>
+<path d="M145 70 L210 90" class="diagram-line"/><text x="35" y="57" class="diagram-small">Fallopian tube</text>
+<text x="360" y="151" text-anchor="middle" class="diagram-small">Uterine cavity</text>
+</svg>
+<figcaption>Schematic orientation only; not drawn to scale.</figcaption>
+</figure>
+<h4>Major uterine structures</h4>
+<ul>
+<li><strong>Corpus:</strong> the upper part (body) of the uterus above the isthmus.</li>
+<li><strong>Isthmus:</strong> the transverse constriction between the corpus and cervix.</li>
+<li><strong>Cor nu:</strong> the upper lateral part of the uterus at the point where the fallopian tube enters.</li>
+<li><strong>Anatomical internal os:</strong> the constriction at the isthmus where the corpus joins the cervix.</li>
+<li><strong>Histological internal os:</strong> the point where the mucous membrane of the isthmus becomes that of the cervix.</li>
+</ul>
+<h4>Cervix</h4>
+<ul>
+<li>The cervix is narrower than the body of the uterus and is approximately <strong>2.5 cm long</strong>.</li>
+<li>The upper part consists mostly of <strong>involuntary muscle</strong>; the lower part is mainly <strong>fibrous connective tissue</strong>.</li>
+<li><strong>Endocervix:</strong> the area between the uterine cavity and external os; lined by <strong>simple columnar epithelium</strong>.</li>
+<li><strong>Ectocervix:</strong> the portion projecting into the vagina; lined by <strong>non-keratinised stratified squamous epithelium</strong>.</li>
+<li><strong>Transformation zone:</strong> the area where the epithelial surfaces of the endocervix and ectocervix meet. It is also called the <strong>squamocolumnar junction</strong> and is described in the source as the most common site for cervical carcinoma (90%).</li>
+</ul>
+<figure class="study-figure">
+<svg viewBox="0 0 720 210" role="img" aria-labelledby="tz-title tz-desc">
+<title id="tz-title">Cervical epithelial junction</title><desc id="tz-desc">A schematic showing columnar epithelium of the endocervix meeting squamous epithelium of the ectocervix at the transformation zone.</desc>
+<rect x="24" y="28" width="210" height="120" rx="10" class="diagram-node"/>
+<rect x="255" y="28" width="210" height="120" rx="10" class="diagram-highlight"/>
+<rect x="486" y="28" width="210" height="120" rx="10" class="diagram-node"/>
+<text x="129" y="58" text-anchor="middle" class="diagram-strong">Endocervix</text><text x="129" y="88" text-anchor="middle" class="diagram-small">Simple columnar</text><text x="129" y="107" text-anchor="middle" class="diagram-small">epithelium</text>
+<text x="360" y="58" text-anchor="middle" class="diagram-strong">Transformation zone</text><text x="360" y="88" text-anchor="middle" class="diagram-small">Squamocolumnar</text><text x="360" y="107" text-anchor="middle" class="diagram-small">junction</text>
+<text x="591" y="58" text-anchor="middle" class="diagram-strong">Ectocervix</text><text x="591" y="88" text-anchor="middle" class="diagram-small">Non-keratinised</text><text x="591" y="107" text-anchor="middle" class="diagram-small">stratified squamous</text>
+<path d="M234 88 H255 M465 88 H486" class="diagram-line"/>
+<text x="360" y="182" text-anchor="middle" class="diagram-small">Common site of cervical carcinoma in the source (90%)</text>
+</svg>
+<figcaption>Study diagram: epithelial transition at the cervical transformation zone.</figcaption>
+</figure>
+<h4>Embryology and blood supply</h4>
+<ul>
+<li>The uterus and cervix develop from the <strong>lower end of the paramesonephric (Müllerian) ducts</strong>.</li>
+<li><strong>Uterine artery:</strong> a branch of the internal iliac (hypogastric) artery.</li>
+<li><strong>Ovarian artery:</strong> arises from the aorta and anastomoses with the uterine artery.</li>
+<li><strong>Venous drainage:</strong> internal iliac vein.</li>
+<li><strong>Lymphatic drainage:</strong> internal iliac and para-aortic nodes; external iliac nodes are also listed in the source.</li>
+</ul>
+
+<h3>Fallopian tubes and uterine ligaments</h3>
+<h4>Fallopian tubes — anatomy</h4>
+<ul>
+<li>Each fallopian tube extends laterally from the <strong>uterine cornu</strong> and ends near the ovary.</li>
+<li>It runs in the <strong>upper margin of the broad ligament</strong>.</li>
+<li>It is lined by <strong>columnar ciliated epithelium</strong>; the cilia beat in the direction of the uterus.</li>
+<li>It is approximately <strong>10 cm long</strong> and has four parts:</li>
+</ul>
+<table><thead><tr><th>Part</th><th>Position / description</th></tr></thead><tbody>
+<tr><td><strong>Interstitial</strong></td><td>Lies within the wall of the uterus.</td></tr>
+<tr><td><strong>Isthmus</strong></td><td>Narrow proximal end adjoining the uterus.</td></tr>
+<tr><td><strong>Ampulla</strong></td><td>Widest and longest portion.</td></tr>
+<tr><td><strong>Infundibulum</strong></td><td>Distal segment opening into the peritoneal cavity; surrounded by finger-like processes called <strong>fimbriae</strong>.</td></tr>
+</tbody></table>
+<figure class="study-figure">
+<svg viewBox="0 0 720 190" role="img" aria-labelledby="tube-title tube-desc">
+<title id="tube-title">Four parts of the fallopian tube</title><desc id="tube-desc">The tube proceeds from the uterine wall through the interstitial part, isthmus, ampulla and infundibulum with fimbriae.</desc>
+<rect x="18" y="45" width="115" height="74" rx="10" class="diagram-node"/>
+<text x="75" y="76" text-anchor="middle" class="diagram-strong">Uterus</text><text x="75" y="96" text-anchor="middle" class="diagram-small">Cornu</text>
+<path d="M133 82 H180" class="diagram-line"/>
+<rect x="180" y="45" width="115" height="74" rx="10" class="diagram-node"/>
+<text x="237" y="76" text-anchor="middle" class="diagram-strong">Interstitial</text><text x="237" y="96" text-anchor="middle" class="diagram-small">Within wall</text>
+<path d="M295 82 H310" class="diagram-line"/>
+<rect x="310" y="45" width="105" height="74" rx="10" class="diagram-node"/>
+<text x="362" y="76" text-anchor="middle" class="diagram-strong">Isthmus</text><text x="362" y="96" text-anchor="middle" class="diagram-small">Narrow</text>
+<path d="M415 82 H430" class="diagram-line"/>
+<rect x="430" y="45" width="130" height="74" rx="10" class="diagram-highlight"/>
+<text x="495" y="76" text-anchor="middle" class="diagram-strong">Ampulla</text><text x="495" y="96" text-anchor="middle" class="diagram-small">Widest / longest</text>
+<path d="M560 82 H575" class="diagram-line"/>
+<rect x="575" y="45" width="125" height="74" rx="10" class="diagram-node"/>
+<text x="637" y="76" text-anchor="middle" class="diagram-strong">Infundibulum</text><text x="637" y="96" text-anchor="middle" class="diagram-small">Fimbriae</text>
+<text x="360" y="157" text-anchor="middle" class="diagram-small">Ciliary movement is directed towards the uterus.</text>
+</svg>
+<figcaption>Study diagram: sequence of the four tubal parts from the uterus towards the peritoneal cavity.</figcaption>
+</figure>
+<h4>Ligaments of the uterus</h4>
+<table><thead><tr><th>Ligament</th><th>Key points from the source</th></tr></thead><tbody>
+<tr><td><strong>Suspensory ligament of ovary</strong></td><td>Contains the ovarian vessels.</td></tr>
+<tr><td><strong>Transverse cervical (cardinal) ligament</strong></td><td>Contains uterine vessels.</td></tr>
+<tr><td><strong>Round ligament</strong></td><td>Lies anterior to the uterus; does <strong>not</strong> support the uterus. Contains no major structures and runs into the inguinal canal.</td></tr>
+<tr><td><strong>Broad ligament</strong></td><td>A double fold of peritoneum on the lateral borders of the uterus. It is not a true ligament and does <strong>not</strong> support the uterus. It contains the round ligaments of the uterus and ovaries, and ovarian vessels and nerves.</td></tr>
+</tbody></table>
+<p><strong>Broad ligament — named parts and relations:</strong></p>
+<ul>
+<li><strong>Mesovarium:</strong> short mesentery attaching the ovary to the posterior layer of the broad ligament; ovarian vessels run through it.</li>
+<li><strong>Mesosalpinx:</strong> portion of the broad ligament lying above the ovary.</li>
+<li><strong>Ureter:</strong> attached to the posterior leaf of the broad ligament.</li>
+</ul>
+<p><strong>Embryology and vascular supply of the fallopian tubes:</strong> the tubes develop from the <strong>upper end of the paramesonephric ducts</strong>. Their blood supply is from the <strong>ascending uterine artery</strong> and the <strong>ovarian artery</strong> (branches of the internal iliac artery, as stated in the source). Lymphatic drainage is to the <strong>para-aortic nodes</strong>.</p>
+
+<h3>The ovaries</h3>
+<h4>Anatomy and attachments</h4>
+<ul>
+<li>The size and appearance of the ovaries depend on age and the stage of the menstrual cycle.</li>
+<li>In a young adult, each ovary is <strong>almond-shaped, solid and greyish-pink</strong>, approximately <strong>3 cm long × 1.5 cm wide × 1 cm thick</strong>.</li>
+<li>The ovary is the only intra-abdominal structure <strong>not covered by peritoneum</strong>.</li>
+<li><strong>Medially:</strong> attached to the uterine fundus by the ovarian ligament.</li>
+<li><strong>Laterally:</strong> attached to the pelvic side wall by the suspensory ligament.</li>
+<li>The <strong>mesovarium</strong> attaches the ovary to the broad ligament and contains its supply of vessels and nerves.</li>
+</ul>
+<h4>Structure</h4>
+<table><thead><tr><th>Part</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Germinal epithelium</strong></td><td>Outermost layer, composed of a single layer of cuboidal cells.</td></tr>
+<tr><td><strong>Ovarian cortex</strong></td><td>Contains ovarian follicles and the stroma between them.</td></tr>
+<tr><td><strong>Ovarian medulla</strong></td><td>Innermost layer.</td></tr>
+<tr><td><strong>Tunica albuginea</strong></td><td>Condensed connective-tissue layer covering the cortex.</td></tr>
+</tbody></table>
+<p>There is no clear demarcation between the cortex and medulla, but ovarian follicles are usually not found within the medulla.</p>
+<h4>Vascular supply and lymphatic drainage</h4>
+<ul>
+<li><strong>Arterial supply:</strong> ovarian arteries, branches of the abdominal aorta.</li>
+<li><strong>Lymphatic drainage:</strong> para-aortic nodes.</li>
+<li><strong>Right ovarian vein:</strong> drains directly into the inferior vena cava.</li>
+<li><strong>Left ovarian vein:</strong> drains into the left renal vein.</li>
+</ul>
+<figure class="study-figure">
+<svg viewBox="0 0 720 190" role="img" aria-labelledby="ov-title ov-desc">
+<title id="ov-title">Ovarian venous drainage</title><desc id="ov-desc">The right ovarian vein drains directly to the inferior vena cava while the left ovarian vein drains to the left renal vein.</desc>
+<rect x="30" y="24" width="300" height="62" rx="10" class="diagram-node"/>
+<text x="180" y="49" text-anchor="middle" class="diagram-strong">Right ovarian vein</text><text x="180" y="69" text-anchor="middle" class="diagram-small">→ Inferior vena cava</text>
+<rect x="390" y="24" width="300" height="62" rx="10" class="diagram-highlight"/>
+<text x="540" y="49" text-anchor="middle" class="diagram-strong">Left ovarian vein</text><text x="540" y="69" text-anchor="middle" class="diagram-small">→ Left renal vein</text>
+<path d="M180 86 V120 H360 M540 86 V120 H360 V145" class="diagram-line"/>
+<rect x="250" y="145" width="220" height="34" rx="8" class="diagram-node"/>
+<text x="360" y="167" text-anchor="middle" class="diagram-strong">Different venous routes</text>
+</svg>
+<figcaption>High-yield laterality from the chapter: right → IVC; left → left renal vein.</figcaption>
+</figure>
+
+<h3>The vulva</h3>
+<h4>Anatomy</h4>
+<p>The <strong>vulva</strong> refers to the female external genitalia. It consists of the mons pubis, labia majora and minora, vestibule, clitoris and greater vestibular glands.</p>
+<h4>Important structures</h4>
+<table><thead><tr><th>Structure</th><th>Features described in the textbook</th></tr></thead><tbody>
+<tr><td><strong>Labia majora</strong></td><td>Homologous to the male scrotum. Two folds of skin with underlying adipose tissue on either side of the vaginal opening. Contain sebaceous, sweat and apocrine glands. Less prominent in multiparous women and involute after menopause. Have a rich venous plexus that may rupture after trauma and form a haematoma.</td></tr>
+<tr><td><strong>Labia minora</strong></td><td>Homologous to the penile urethra and skin of the penis. Thin folds of stratified squamous epithelium. Contain sebaceous glands but no adipose tissue. Their vascularity allows them to become turgid during sexual excitement. Anteriorly form the prepuce and frenulum of the clitoris; posteriorly form the fourchette.</td></tr>
+<tr><td><strong>Clitoris</strong></td><td>Homologous to the male penis. A small erectile structure covered by the prepuce; approximately 1 cm long. Has a highly developed nerve supply and is very sensitive during sexual arousal. Supplied by the dorsal nerve of the clitoris, a branch of the pudendal nerve.</td></tr>
+<tr><td><strong>Vestibule</strong></td><td>The cleft between the labia minora. The urethra, ducts of Bartholin's glands and vagina open into it.</td></tr>
+<tr><td><strong>Bartholin's glands</strong></td><td>Lie at the base of the vestibular bulbs. They are mucus-secreting glands and produce copious secretions during intercourse.</td></tr>
+<tr><td><strong>Hymen</strong></td><td>A thin fold of mucous membrane across the entrance to the vagina. Tags remaining after rupture are called <strong>carunculae myrtiformes</strong>.</td></tr>
+</tbody></table>
+<h4>Embryology</h4>
+<table><thead><tr><th>Vulval structure</th><th>Embryological origin</th></tr></thead><tbody>
+<tr><td>Clitoris</td><td>Genital tubercle</td></tr>
+<tr><td>Labia minora</td><td>Genital folds</td></tr>
+<tr><td>Labia majora</td><td>Genital swellings</td></tr>
+<tr><td>Mons pubis</td><td>Genital swellings</td></tr>
+</tbody></table>
+
+<h2>3. Urinary tract and rectum</h2>
+<h3>The ureter</h3>
+<ul>
+<li>The ureter is <strong>retroperitoneal throughout</strong> its course.</li>
+<li>It crosses the pelvic brim <strong>anterior</strong> to the bifurcation of the common iliac artery.</li>
+<li>It enters the bladder <strong>posterolaterally</strong>.</li>
+<li>It lies very close to the <strong>uterine artery</strong> near the lateral fornix and may be damaged during hysterectomy.</li>
+<li><strong>Relation to the ovary and uterine artery:</strong> in its upper portion, the ureter lies lateral to the ovary. In its lower portion, it passes in the broad ligament and curves beneath the uterine artery.</li>
+</ul>
+<figure class="study-figure">
+<svg viewBox="0 0 720 205" role="img" aria-labelledby="ureter-title ureter-desc">
+<title id="ureter-title">Ureter and uterine artery relationship</title><desc id="ureter-desc">Schematic showing the ureter passing beneath the uterine artery near the cervix, an important relationship during hysterectomy.</desc>
+<path d="M140 36 C190 65 200 120 230 165" fill="none" class="diagram-organ"/>
+<path d="M110 145 C210 112 310 105 425 115" fill="none" class="diagram-highlight-line"/>
+<circle cx="230" cy="120" r="8" class="diagram-dot"/>
+<text x="30" y="28" class="diagram-small">Uterine artery</text><path d="M112 32 L165 63" class="diagram-line"/>
+<text x="275" y="165" class="diagram-small">Ureter passes beneath the uterine artery</text><path d="M270 151 L237 126" class="diagram-line"/>
+<rect x="465" y="38" width="220" height="115" rx="12" class="diagram-node"/>
+<text x="575" y="67" text-anchor="middle" class="diagram-strong">Surgical relevance</text><text x="575" y="91" text-anchor="middle" class="diagram-small">Close to uterine artery</text><text x="575" y="112" text-anchor="middle" class="diagram-small">near lateral fornix</text><text x="575" y="133" text-anchor="middle" class="diagram-small">Risk during hysterectomy</text>
+</svg>
+<figcaption>Relationship highlighted in the source; schematic only.</figcaption>
+</figure>
+
+<h3>The urethra</h3>
+<ul>
+<li>Female urethra is approximately <strong>3.5 cm long</strong>.</li>
+<li>It has a slight posterior angulation at the junction of its lower and middle thirds.</li>
+<li>It is lined by <strong>transitional epithelium</strong>.</li>
+<li>Its wall contains smooth muscle arranged in an <strong>outer longitudinal</strong> and <strong>inner circular</strong> layer.</li>
+<li>The upper part is mobile, while the lower part is relatively fixed.</li>
+<li><strong>Lymphatic drainage:</strong> upper part to iliac nodes; lower part follows the vulva (inguinal and external iliac nodes).</li>
+</ul>
+
+<h3>The bladder</h3>
+<ul>
+<li>The urinary bladder lies <strong>anterior to the uterus</strong>.</li>
+<li>Average capacity stated in the source: <strong>400 mL</strong>.</li>
+<li>It is lined by <strong>transitional epithelium</strong>.</li>
+<li>The base of the bladder is related to the cervix.</li>
+<li><strong>Blood supply:</strong> superior and inferior vesical arteries (branches of the internal iliac artery).</li>
+<li><strong>Lymphatic drainage:</strong> iliac nodes.</li>
+</ul>
+
+<h3>The rectum</h3>
+<ul>
+<li>The rectum extends from the level of the <strong>3rd sacral vertebra</strong> to a point <strong>2.5 cm in front of the coccyx</strong>.</li>
+<li>It is approximately <strong>11 cm long</strong>.</li>
+<li><strong>Peritoneal relations:</strong> intraperitoneal in the upper third and anterior part of the middle third; retroperitoneal in the posterior part of the middle third and in the lower third.</li>
+</ul>
+<h4>Blood supply</h4>
+<table><thead><tr><th>Artery</th><th>Origin</th></tr></thead><tbody>
+<tr><td>Superior rectal artery</td><td>Direct continuation of the inferior mesenteric artery.</td></tr>
+<tr><td>Middle rectal artery</td><td>Internal iliac artery.</td></tr>
+<tr><td>Inferior rectal artery</td><td>Internal pudendal artery.</td></tr>
+</tbody></table>
+<h4>Venous drainage</h4>
+<table><thead><tr><th>Vein</th><th>Drainage route</th></tr></thead><tbody>
+<tr><td>Superior rectal vein</td><td>Inferior mesenteric vein, then hepatic portal system.</td></tr>
+<tr><td>Middle rectal vein</td><td>Inferior vena cava.</td></tr>
+<tr><td>Inferior rectal vein</td><td>Inferior vena cava.</td></tr>
+</tbody></table>
+<h4>Lymphatic drainage</h4>
+<table><thead><tr><th>Region</th><th>Lymph nodes</th></tr></thead><tbody>
+<tr><td>Rectum and upper two-thirds of anal canal</td><td>Internal iliac and para-aortic nodes.</td></tr>
+<tr><td>Lower one-third of anal canal</td><td>Superficial inguinal nodes.</td></tr>
+</tbody></table>
+<div class="callout"><strong>Chapter 2 quick recall</strong>
+<ul><li>SRY → testis; Sertoli → AMH; Leydig → testosterone; 5-alpha-reductase → DHT.</li><li>Müllerian ducts → tubes, uterus and upper two-thirds of vagina; sinovaginal bulbs → lower one-third.</li><li>Vagina: posterior wall 9 cm, anterior wall 7 cm; no glands; pH about 4.5.</li><li>Uterus: 7.5 × 5 × 3 cm; about 70 g; anteverted/anteflexed in about 80%.</li><li>Transformation zone = squamocolumnar junction.</li><li>Ampulla = widest and longest part of tube.</li><li>Right ovarian vein → IVC; left ovarian vein → left renal vein.</li><li>Ureter passes beneath uterine artery — remember during hysterectomy.</li><li>Rectal superior vein → portal system; middle and inferior rectal veins → IVC.</li></ul></div>
+<div class="source-note">Source: Irfan Masood &amp; Wida Elyassi, <em>Obstetrics &amp; Gynaecology</em>, Third Edition, Part I (Gynaecology), Chapter 2, printed pages 13–21. Notes follow the supplied scanned pages; diagrams are original study schematics, not reproduced textbook illustrations. Numerical values and stated conventions are retained as presented in this edition.</div>
+</template>
 <div id="phasePlaceholder" class="empty-state" hidden><strong>This chapter is scheduled for a later phase.</strong>The chapter title and page range are already mapped from the book's contents. I will add its notes after reviewing the corresponding scanned pages, rather than filling the section with generic or unverified material.</div>
 <div class="complete-row"><p id="completeText">Mark this heading complete when you have finished revising it. Your progress is saved in this browser.</p><button id="markDone" type="button">Mark heading complete ✓</button></div>
 <div class="lesson-nav"><button class="btn" id="prev" type="button">← Previous heading</button><span class="muted small" id="count"></span><button class="btn" id="next" type="button">Next heading →</button></div>
@@ -310,7 +683,7 @@ details[open]>summary .tree-chevron{transform:rotate(45deg);margin-top:3px}
 const $=id=>document.getElementById(id),root=document.documentElement;
 const chapters=[
 ['The Gynecologic History & Examination',3,12,true],
-['Embryology & Anatomy',13,21,false],
+['Embryology & Anatomy',13,21,true],
 ['The Normal Menstrual Cycle',23,27,false],
 ['Developmental & Hormonal Disorders',29,37,false],
 ['Disorders of the Menstrual Cycle',39,52,false],
@@ -355,12 +728,19 @@ function parseSections(markup){
  flushPrelude();
  return sections.map(section=>({...section,lessons:section.lessons.filter(x=>x.body.trim())}));
 }
-const sections=parseSections(sourceMarkup);
-const lessons=sections.flatMap((section,si)=>section.lessons.map((lesson,li)=>({...lesson,section:section.title,sectionNumber:section.number,sectionIndex:si,lessonNumber:li+1,id:'gynae-c1-'+section.number+'-'+(li+1)})));
+
+const chapterNames=chapters.map(x=>x[0]);
+const sourceMarkupByChapter=[
+ sourceMarkup,
+ $('chapter2-source').innerHTML
+];
+const sectionSets=sourceMarkupByChapter.map(parseSections);
+const lessonSets=sectionSets.map((set,ci)=>set.flatMap((section,si)=>section.lessons.map((lesson,li)=>({...lesson,chapterIndex:ci,chapter:chapterNames[ci],section:section.title,sectionNumber:section.number,sectionIndex:si,lessonNumber:li+1,id:'gynae-c'+(ci+1)+'-'+section.number+'-'+(li+1)}))));
+const lessons=lessonSets.flat();
 let active=0,fontSize=15,completed=new Set(read('gynae:heading-completed-v2',[]));
 function current(){return lessons[active]}
 function progress(){
- const done=lessons.filter(x=>completed.has(x.id)).length,pct=Math.round(done/lessons.length*100);
+ const done=lessons.filter(x=>completed.has(x.id)).length,pct=lessons.length?Math.round(done/lessons.length*100):0;
  $('doneText').textContent=done+' of '+lessons.length+' headings completed';
  $('donePct').textContent=pct+'%';$('doneBar').style.width=pct+'%';
  $('markDone').textContent=completed.has(current().id)?'✓ Heading completed — undo':'Mark heading complete ✓';
@@ -368,21 +748,23 @@ function progress(){
 function renderNav(){
  const q=$('search').value.trim().toLowerCase(),nav=$('chapters');nav.replaceChildren();let shown=0;
  chapters.forEach((chapter,ci)=>{
-  const chapterLessons=ci===0?lessons:[];
+  const chapterLessons=lessonSets[ci]||[];
   const matched=chapterLessons.filter(x=>!q||(chapter[0]+' '+x.section+' '+x.title+' '+x.body.replace(/<[^>]*>/g,' ')).toLowerCase().includes(q));
   if(q&&!matched.length&&(!chapter[3]||!chapter[0].toLowerCase().includes(q)))return;
   shown++;
-  const wrap=document.createElement('details');wrap.className='chapter-group';wrap.open=ci===0&&(!q||matched.length>0);
+  const wrap=document.createElement('details');wrap.className='chapter-group';wrap.open=chapter[3]&&(!q||matched.length>0);
   const summary=document.createElement('summary');
   const chevron=document.createElement('span');chevron.className='tree-chevron';
   const num=document.createElement('span');num.className='tree-section-number';num.textContent=String(ci+1).padStart(2,'0');
   const main=document.createElement('span');main.className='tree-section-main';
   const name=document.createElement('span');name.className='tree-section-name';name.textContent=chapter[0];
-  const meta=document.createElement('span');meta.className='tree-section-meta';meta.textContent=chapter[3]?lessons.filter(x=>completed.has(x.id)).length+' of '+lessons.length+' headings completed':'Printed pages '+chapter[1]+'–'+chapter[2]+' · Notes planned';
+  const meta=document.createElement('span');meta.className='tree-section-meta';
+  meta.textContent=chapter[3]?chapterLessons.filter(x=>completed.has(x.id)).length+' of '+chapterLessons.length+' headings completed':'Printed pages '+chapter[1]+'–'+chapter[2]+' · Notes planned';
   main.append(name,meta);summary.append(chevron,num,main);wrap.append(summary);
   if(chapter[3]){
+   const sections=sectionSets[ci];
    sections.forEach(section=>{
-    const sectionLessons=section.lessons.map(x=>lessons.find(y=>y.sectionNumber===section.number&&y.title===x.title)).filter(Boolean);
+    const sectionLessons=chapterLessons.filter(x=>x.sectionNumber===section.number&&x.section===section.title);
     const matches=sectionLessons.filter(x=>!q||(x.section+' '+x.title+' '+x.body.replace(/<[^>]*>/g,' ')).toLowerCase().includes(q));
     if(q&&!matches.length)return;
     const group=document.createElement('details');group.className='section-group';group.open=!!q||sectionLessons.some(x=>x.id===current().id);
@@ -408,12 +790,13 @@ function renderNav(){
  $('searchStatus').textContent=q?shown+' matching chapters / sections':chapters.length+' chapters · '+lessons.length+' focused headings';
 }
 function select(i){
- active=Math.max(0,Math.min(i,lessons.length-1));const x=current(),section=sections[x.sectionIndex];
- closeNav();$('sectionLabel').textContent='Chapter 1 · '+x.sectionNumber+'. '+x.section;
+ active=Math.max(0,Math.min(i,lessons.length-1));const x=current(),chapter=chapters[x.chapterIndex];
+ closeNav();
+ $('sectionLabel').textContent='Chapter '+(x.chapterIndex+1)+' · '+x.sectionNumber+'. '+x.section;
  $('chapterTitle').textContent=x.title;
- $('chapterIntro').textContent='The Gynecologic History & Examination · Printed pages 3–12';
- $('pageRange').textContent='Printed pages 3–12';
- $('chapterStatus').textContent='Phase 1 · Source-based notes';$('chapterStatus').classList.add('ready');
+ $('chapterIntro').textContent=chapter[0]+' · Printed pages '+chapter[1]+'–'+chapter[2];
+ $('pageRange').textContent='Printed pages '+chapter[1]+'–'+chapter[2];
+ $('chapterStatus').textContent='Source-based notes';$('chapterStatus').classList.add('ready');
  article.innerHTML=x.body;
  $('completeText').textContent='Mark this heading complete when you have finished revising it. Progress is saved in this browser.';
  $('markDone').disabled=false;
