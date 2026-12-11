@@ -405,7 +405,7 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
  .home-btn{width:35px;height:35px;flex-basis:35px}
 }
 
-</style>
+.home-btn{width:36px;height:36px;flex:0 0 36px;display:flex;align-items:center;justify-content:center;padding:0;line-height:0}.home-btn svg{width:19px;height:19px;display:block;flex:none;margin:0}</style>
 </head>
 <body>
 <div class="app">
@@ -821,14 +821,19 @@ const completed=new Set((Array.isArray(oldCompleted)?oldCompleted:[]).map(value=
 writeJSON("cm-completed",[...completed]);
 
 let readingFontSize=15;
-function setReadingFontSize(next){readingFontSize=Math.max(12,Math.min(22,next));$("lesson").style.fontSize=readingFontSize+"px";}
+const readingHint=document.querySelector(".tool-hint");
+const readingHintBase=readingHint?readingHint.textContent:"";
+function setReadingFontSize(next){readingFontSize=Math.max(12,Math.min(22,next));$("paperStage").style.zoom=String(readingFontSize/15);if(readingHint)readingHint.textContent=readingHintBase+" · Current text size: "+readingFontSize+"px";}
 document.addEventListener("keydown",event=>{
  const target=event.target,isEditing=target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
  if(isEditing||!(event.ctrlKey||event.metaKey)||event.altKey)return;
- if(event.key==="+"||event.key==="="||event.key==="Add"||event.code==="NumpadAdd"){event.preventDefault();setReadingFontSize(readingFontSize+1);}
- else if(event.key==="-"||event.key==="_"||event.key==="Subtract"||event.code==="NumpadSubtract"){event.preventDefault();setReadingFontSize(readingFontSize-1);}
- else if(event.key==="0"){event.preventDefault();setReadingFontSize(15);}
-});
+ const increase=event.key==="+"||event.key==="="||event.key==="Add"||event.code==="Equal"||event.code==="NumpadAdd";
+ const decrease=event.key==="-"||event.key==="_"||event.key==="Subtract"||event.code==="Minus"||event.code==="NumpadSubtract";
+ if(increase){event.preventDefault();event.stopPropagation();setReadingFontSize(readingFontSize+1);}
+ else if(decrease){event.preventDefault();event.stopPropagation();setReadingFontSize(readingFontSize-1);}
+ else if(event.key==="0"||event.code==="Digit0"||event.code==="Numpad0"){event.preventDefault();event.stopPropagation();setReadingFontSize(15);}
+},true);
+setReadingFontSize(readingFontSize);
 const savedCurrent=Number(readText("cm-current","0"));
 let current=Number.isInteger(savedCurrent)?Math.max(0,Math.min(savedCurrent,lessons.length-1)):0;
 let highlightMode=false,penMode=false,eraserMode=false,highlightColor="sun",penColor="#315d49",penWidth=2.5;
