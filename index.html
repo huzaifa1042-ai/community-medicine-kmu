@@ -996,6 +996,19 @@ function formatLessonMarkup(markup){
  });
  return template.innerHTML;
 }
+function mergeSavedLessonVisuals(savedMarkup,latestMarkup){
+ if(!latestMarkup||!latestMarkup.includes("visual-aid"))return savedMarkup;
+ const saved=document.createElement("template");
+ saved.innerHTML=savedMarkup||"";
+ const latest=document.createElement("template");
+ latest.innerHTML=latestMarkup;
+ const existing=new Set([...saved.content.querySelectorAll(".visual-aid")].map(fig=>fig.getAttribute("aria-label")||fig.textContent.trim().slice(0,100)));
+ latest.content.querySelectorAll(".visual-aid").forEach(fig=>{
+  const key=fig.getAttribute("aria-label")||fig.textContent.trim().slice(0,100);
+  if(!existing.has(key)){saved.content.appendChild(fig.cloneNode(true));existing.add(key);}
+ });
+ return saved.innerHTML;
+}
 function render(){
  const d=lessons[current],trackable=isTrackable(d),doneCount=trackableLessons.filter(lesson=>completed.has(lesson.id)).length;
  selectedWebText="";hideSelectionMenu();
@@ -1005,7 +1018,8 @@ function render(){
  $("title").textContent=d.title;$("intro").textContent=d.intro;$("lo").textContent=d.lo;$("pagecount").textContent="Heading "+(current+1)+" of "+lessons.length;
  const mcqReview=/High-Yield MCQ Review/i.test(d.title);
  $("lesson").classList.toggle("mcq-review",mcqReview);
- $("lesson").innerHTML=formatLessonMarkup(savedHighlights[d.id]||d.body);
+ const savedMarkup=savedHighlights[d.id];
+ $("lesson").innerHTML=formatLessonMarkup(savedMarkup?mergeSavedLessonVisuals(savedMarkup,d.body):d.body);
  $("count").textContent=(current+1)+" / "+lessons.length;
  $("penCanvas").classList.toggle("drawing",penMode);$("penCanvas").classList.toggle("erasing",eraserMode);
  $("penCanvas").style.pointerEvents=(penMode||eraserMode)?"auto":"none";
