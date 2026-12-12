@@ -28,7 +28,7 @@
 /* Community Medicine visual system — shared study-room shell */
 .top{height:68px;padding:0 5vw;background:var(--bg);position:sticky;top:0;z-index:40}
 .top-left{gap:12px}
-.menu-btn{width:42px;height:42px;display:grid;place-items:center;padding:0;border-radius:11px;font-size:20px;line-height:1}
+.menu-btn{width:42px;height:42px;min-width:42px;display:grid;place-items:center;padding:0;border-radius:11px;font-size:21px;line-height:1;font-weight:500}
 .back{display:inline-flex;align-items:center;color:var(--green);font-size:11px;font-weight:750;letter-spacing:.06em;text-decoration:none;white-space:nowrap}.back:hover{color:var(--ink)}
 .brand strong{font:600 18px Georgia,serif}
 .brand small{font-size:10px;letter-spacing:.1em}
@@ -4403,11 +4403,21 @@ const chapters=[
 const read=(key,fallback)=>{try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch{return fallback}};
 const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
 const sidebar=$('sidebar'),backdrop=$('drawerBackdrop'),menu=$('menuToggle');
-function closeNav(){sidebar.classList.remove('open');backdrop.classList.remove('open');document.body.classList.remove('drawer-open');menu.setAttribute('aria-expanded','false')}
-function openNav(){sidebar.classList.add('open');backdrop.classList.add('open');document.body.classList.add('drawer-open');menu.setAttribute('aria-expanded','true')}
-menu.addEventListener('click',()=>sidebar.classList.contains('open')?closeNav():openNav());
-$('sideClose').addEventListener('click',closeNav);backdrop.addEventListener('click',closeNav);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
+function setDrawer(open){
+ sidebar.classList.toggle('open',open);
+ backdrop.classList.toggle('open',open);
+ document.body.classList.toggle('drawer-open',open);
+ menu.setAttribute('aria-expanded',String(open));
+ menu.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+ menu.textContent=open?'×':'☰';
+ if(!open)menu.focus({preventScroll:true});
+}
+function closeNav(){setDrawer(false)}
+function openNav(){setDrawer(true)}
+menu.onclick=()=>setDrawer(!sidebar.classList.contains('open'));
+$('sideClose').onclick=e=>{e.preventDefault();e.stopPropagation();setDrawer(false)};
+backdrop.onclick=()=>setDrawer(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setDrawer(false)});
 const article=$('article'),sourceMarkup=article.innerHTML;
 function restoreHeadingMarkup(savedMarkup,latestMarkup){
  const latest=document.createElement('template');
