@@ -14,7 +14,7 @@ The uploaded file `gyne-obs-irfan-masood-al-hayat_compress.pdf` is available, bu
 | 16 | Menopause | 151–157 | Pending source verification |
 | 17 | Instruments | 159–164 | Pending source verification |
 
-**Total queued:** 32 printed pages across Chapters 13–17.
+**Total queued:** 30 printed pages across Chapters 13–17.
 
 Please share clear page images or a searchable/OCR PDF for these ranges. Individual page images are fine; the pages do not need to be combined into one file.
 
@@ -25,6 +25,7 @@ Please share clear page images or a searchable/OCR PDF for these ranges. Individ
 - Checked all 52 literal JavaScript DOM lookups against the page's declared IDs: no missing IDs were found.
 - Checked the chapter source templates and confirmed that all 16 template blocks (Chapters 2–17) contain heading content.
 - Checked in-page hash links: no broken targets were found.
+- Compiled the embedded JavaScript for syntax: one script block, no syntax errors.
 - No textbook-specific corrections were made where the source could not be read. Existing notes have been preserved rather than guessed or silently rewritten.
 
 ## Verification rule
