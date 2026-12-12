@@ -1513,6 +1513,14 @@ if("ResizeObserver" in window){
  const observer=new ResizeObserver(()=>requestAnimationFrame(resizePenCanvas));
  observer.observe($("paperStage"));
 }
+
+const renalLink=document.createElement("a");
+renalLink.href="renal-ii.html";
+renalLink.textContent="✦ Renal-II · 4th Year";
+renalLink.setAttribute("aria-label","Open Renal-II fourth-year MBBS study room");
+renalLink.style.cssText="position:fixed;right:18px;bottom:68px;z-index:1200;padding:11px 16px;border-radius:999px;background:#35634e;color:#fff;text-decoration:none;font:600 13px system-ui;box-shadow:0 8px 24px #1d302740";
+document.body.append(renalLink);
+
 const sketchyLink=document.createElement("a");
 sketchyLink.href="sketchy-pointers.html";
 sketchyLink.textContent="✦ Sketchy Pointers";
