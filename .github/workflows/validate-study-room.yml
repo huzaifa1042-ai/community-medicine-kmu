@@ -60,6 +60,7 @@ jobs:
             throw new Error('Gynaecology source headings appear incomplete');
           }
           const community = fs.readFileSync('index.html', 'utf8');
+          const hub = fs.readFileSync('study/index.html', 'utf8');
           if (community.includes('$("lesson").style.fontSize=readingFontSize+"px"')) {
             throw new Error('Community Medicine applies font size twice; remove the extra inline font-size scaling');
           }
