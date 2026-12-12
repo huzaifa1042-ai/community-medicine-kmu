@@ -66,5 +66,16 @@ jobs:
           if (gynae.includes("article.style.fontSize=fontSize+'px'")) {
             throw new Error('Gynaecology applies font size twice; remove the extra inline font-size scaling');
           }
+          if (!gynae.includes('function restoreHeadingMarkup(savedMarkup,latestMarkup)') ||
+              !gynae.includes('restoreHeadingMarkup(savedMarkup,x.body)') ||
+              gynae.includes('article.innerHTML=savedHighlights[x.id]||x.body;')) {
+            throw new Error('Gynaecology must render the current heading and safely rebase older saved highlights');
+          }
+          if (!community.includes('href="./study/"') ||
+              !gynae.includes("window.location.href='../study/'") ||
+              !hub.includes('href="../"') ||
+              !hub.includes('href="../gynecology/"')) {
+            throw new Error('A study-room Home or Study Hub link points to the wrong relative path');
+          }
           console.log('Study-room structural checks passed.');
           NODE
