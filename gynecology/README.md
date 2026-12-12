@@ -1,29 +1,50 @@
-# Medical Study Hub — Gynaecology rollout
+# Obstetrics & Gynaecology Study Room
 
-This branch adds an independent Medical Study Hub entry point and an isolated Obstetrics & Gynaecology study room.
+This is the Gynaecology study room inside the **Medical Study Hub** repository.
 
-## Safety boundaries
-- Existing root `index.html` remains the Community Medicine application and is not changed.
-- No Block L content or Community Medicine assets are changed.
-- Gynaecology lives under `gynecology/` with its own styles, scripts, theme key, reading-position key, completion data and annotation storage.
-- The hub lives under `study/`.
+## Open the study rooms
 
-## Source inspected
-Irfan Masood & Wida Elyassi, *Obstetrics & Gynaecology*, Third Edition. The Library copy is a 166-page scanned PDF (81,328,608 bytes). The Gynaecology contents page lists 17 chapters, with printed page ranges 03–164. The reader uses the book's exact chapter titles and ranges. Printed page 3 maps to PDF page 4 (the printed page number is one greater than the PDF page index).
+- [Medical Study Hub](../study/)
+- [Community Medicine Study Room](../)
+- [Gynaecology Study Room](./)
 
-## Reader features
-- Responsive chapter tree with chapter search and per-chapter completion tracking.
-- Local PDF selection; the PDF is rendered in-browser with PDF.js and is not uploaded to GitHub or a server.
-- Page navigation, chapter-to-page navigation, zoom, fullscreen and saved last reading position.
-- Per-PDF-page freehand highlighter, pen and eraser.
-- Undo last mark and clear all annotations on the current page with confirmation.
-- Local persistence for annotations, theme, completion and reading position.
-- Independent localStorage keys prefixed with `gynae:`.
+Live site: https://huzaifa1042-ai.github.io/community-medicine-kmu/gynecology/
 
-## Browser requirements
-- PDF.js is loaded from cdnjs, so an internet connection is needed to load the PDF rendering library.
-- The 81 MB scanned PDF must be selected again after a browser reload; it is intentionally not stored in the repository or automatically uploaded.
-- Since the book is scanned, annotation is freehand over the rendered page, not text-selection highlighting.
+## How the heading system works
 
-## Next development
-Test on desktop and mobile with the actual PDF, then consider optional page thumbnails, a more advanced chapter/heading tree, annotation export/backup and an offline PDF.js bundle. Keep the original Community Medicine files untouched.
+The reader keeps the same focused study pattern as Community Medicine:
+
+1. Open a chapter in the sidebar.
+2. Expand a numbered section.
+3. Select an individual heading.
+4. Only that heading's notes appear in the reading area.
+5. Use Previous / Next to move between individual headings; the reading area is replaced, not appended.
+
+The source notes are embedded in `index.html`. The chapter tree is built from the embedded chapter headings. It does not require selecting or uploading a PDF.
+
+## Study tools
+
+- Chapter → section → heading navigation with search.
+- One selected heading at a time.
+- Previous / Next heading navigation.
+- Light, Dark, Luxe and Neon appearance modes.
+- Reading-size controls and fullscreen.
+- Text highlighting, freehand pen and eraser.
+- Per-heading completion tracking.
+- Local browser storage for reading progress, highlights and pen strokes.
+
+## Storage and content safety
+
+Highlights are stored locally by heading ID. When the website's heading structure changes, an older saved snapshot must not replace the current heading's notes. The reader rebases saved highlights onto the current heading text where possible and displays the latest source content.
+
+No study notes or annotations are uploaded to a server. Clearing browser storage may remove locally saved progress and annotations.
+
+## Repository layout
+
+- `index.html` — Community Medicine Study Room.
+- `gynecology/index.html` — this Gynaecology Study Room.
+- `study/index.html` — Medical Study Hub landing page.
+- `index.text-only.backup.html` — Community Medicine text-only fallback.
+- `.github/workflows/validate-study-room.yml` — JavaScript, structure and navigation checks.
+
+The study rooms are self-contained HTML pages and do not need a frontend framework or external runtime library.
