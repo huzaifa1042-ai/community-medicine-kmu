@@ -31,7 +31,7 @@ jobs:
           const pages = ['index.html', 'gynecology/index.html', 'study/index.html'];
           for (const page of pages) {
             const html = fs.readFileSync(page, 'utf8');
-            const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+            const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
               .map(match => match[1].trim()).filter(Boolean);
             if (!scripts.length) throw new Error(`No inline JavaScript found in ${page}`);
             scripts.forEach((script, index) => {
@@ -56,7 +56,7 @@ jobs:
           if (!gynae.includes('range.setStartAfter(heading)') || !gynae.includes('range.setEndBefore(nextHeading)')) {
             throw new Error('Gynaecology heading parser is missing its range-based content extraction');
           }
-          if ((gynae.match(/<h3\\b/gi) || []).length < 100) {
+          if ((gynae.match(/<h3\b/gi) || []).length < 100) {
             throw new Error('Gynaecology source headings appear incomplete');
           }
           const community = fs.readFileSync('index.html', 'utf8');
