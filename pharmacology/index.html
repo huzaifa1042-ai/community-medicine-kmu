@@ -1522,9 +1522,9 @@ body.drawer-open{overflow:hidden}
 
 <h2>1. Block K · GIT and hepatobiliary pharmacology</h2>
 <h3>Chapter map and learning-objective tracker</h3>
-<p>This block is reserved for the GIT and hepatobiliary pharmacology learning objectives. Individual drug-class notes will be added topic by topic, matched to the supplied Block K LO and Sketchy Ultimate.</p>
+<p>This block contains revision notes on antiemetics, acid-peptic disease, laxatives and antidiarrhoeal drugs, inflammatory bowel disease, hepatobiliary disorders, and supplementary pancreatic pharmacology. Use the chapter map to navigate the current notes; verify exact item-by-item coverage against the official Block K learning objectives.</p>
 <ul><li>Antiemetics and prokinetic drugs.</li><li>Acid-peptic disease: antacids, H2 blockers, proton-pump inhibitors and mucosal protectants.</li><li>Laxatives and antidiarrhoeal drugs.</li><li>Inflammatory bowel disease pharmacology and other LO-listed agents.</li><li>Hepatobiliary pharmacology and relevant antimicrobial topics.</li></ul>
-<div class="source-note">Block K · GIT and Hepatobiliary II. Topics are mapped to the supplied LO; detailed notes will be added from the matching source pages rather than filled with generic placeholders.
+<div class="source-note">Block K · GIT and Hepatobiliary II. The following sections are the current revision notes. Confirm exact item-by-item coverage against the official KMU learning objectives; pancreatic pharmacology is explicitly supplementary.</div>
 <h2>1. Antiemetic Drugs</h2>
 <p><strong>KMU learning objectives (GIT &amp; Hepatobiliary-II, Pharmacology LOs 45–64):</strong> Classify antiemetics; explain the mechanisms, clinical uses and adverse effects of 5-HT<sub>3</sub> antagonists, H<sub>1</sub> antagonists, anticholinergics, D<sub>2</sub> blockers, neuroleptics, benzodiazepines and glucocorticoids; compare metoclopramide with domperidone; explain the interaction between metoclopramide and levodopa; and identify agents used for morning sickness and chemotherapy-induced vomiting.</p>
 <div class="callout pearl"><strong>Core concept:</strong> Vomiting is coordinated by brainstem pathways receiving input from the chemoreceptor trigger zone (CTZ), vestibular system, gastrointestinal vagal afferents and higher centres. Choose an antiemetic according to the dominant pathway and the cause of nausea.</div>
@@ -2462,12 +2462,11 @@ body.drawer-open{overflow:hidden}
 <li>Chronic pancreatic pain may need endoscopic or surgical assessment, not simply escalating analgesics.</li>
 </ol>
 <p class="source-note"><strong>Curriculum alignment:</strong> Supplementary Block K · GIT and Hepatobiliary Pharmacology. This chapter adds clinically relevant pancreatic pharmacology, especially pancreatic enzyme replacement and supportive management of pancreatitis. It is an extension topic rather than a claim about a specific numbered KMU learning objective; follow current local gastroenterology guidance.</p>
-</div>
 </template>
 <template id="chapter3-source">
 <h2>1. Block L · Renal, endocrine and reproductive pharmacology</h2>
 <h3>Chapter map and learning-objective tracker</h3>
-<p>This block is reserved for the renal, endocrine and reproductive pharmacology learning objectives. Individual drug-class notes will be added topic by topic, matched to the supplied Block L LO and Sketchy Ultimate.</p>
+<p>This block contains revision notes covering diuretics, antidiabetic drugs, thyroid/adrenal/pituitary pharmacology, calcium and bone medicines, reproductive hormones, and contraception. Use the chapter map to navigate the current notes; verify exact item-by-item coverage against the official Block L learning objectives.</p>
 <ul><li>Diuretics and drugs affecting renal function.</li><li>Antidiabetic drugs and glucose-lowering therapies.</li><li>Thyroid, adrenal, pituitary and other endocrine drugs.</li><li>Calcium, bone and mineral pharmacology.</li><li>Reproductive hormones, contraception and related drug classes.</li></ul>
 <h3>1. Diuretics and drugs affecting renal function</h3>
 <p><strong>Core approach:</strong> Diuretics increase renal sodium and water excretion. Their site of action predicts their potency, electrolyte effects and major clinical uses. The notes below provide a standard pharmacology foundation for Block L; exact local learning-objective wording should be checked against the supplied module document when available.</p>
@@ -3351,7 +3350,7 @@ body.drawer-open{overflow:hidden}
 </ol>
 <div class="source-note">Block L · Contraceptive drugs and hormonal contraception. Educational synthesis for revision. Medical eligibility, postpartum timing, missed-pill advice, emergency contraception and product duration can change with national guidance and product labelling; verify current WHO/CDC MEC and local protocols before clinical use.</div>
 
-<div class="source-note">Block L · Renal II, Endocrine II and Reproduction II. Topics are mapped to the supplied LO; detailed notes will be added from the matching source pages rather than filled with generic placeholders.</div>
+<div class="source-note">Block L · Renal II, Endocrine II and Reproduction II. These notes provide a six-topic revision synthesis; confirm exact item-by-item coverage against the supplied KMU learning objectives and current local guidance.</div>
 </template>
 <div id="phasePlaceholder" class="empty-state" hidden><strong>This chapter is scheduled for a later phase.</strong>The chapter title and page range are already mapped from the book's contents. I will add its notes after reviewing the corresponding scanned pages, rather than filling the section with generic or unverified material.</div>
 <div class="complete-row"><p id="completeText">Mark this topic complete when you have finished revising it. Your progress is saved in this browser.</p><button id="markDone" type="button">Mark topic complete ✓</button></div>
@@ -3475,9 +3474,25 @@ function parseSections(markup){
 }
 
 const chapterNames=chapters.map(x=>x[0]);
-const sourceMarkupByChapter=[sourceMarkup,$('chapter2-source').innerHTML,$('chapter3-source').innerHTML];
+function splitChapterMarkup(markup,headingText){
+ const template=document.createElement('template');template.innerHTML=markup;
+ const marker=[...template.content.querySelectorAll('h2')].find(h=>h.textContent.replace(/\\s+/g,' ').trim()===headingText);
+ if(!marker)throw new Error('Could not find chapter boundary: '+headingText);
+ const beforeRange=document.createRange();beforeRange.setStart(template.content,0);beforeRange.setEndBefore(marker);
+ const before=document.createElement('div');before.append(beforeRange.cloneContents());
+ const afterRange=document.createRange();afterRange.setStartBefore(marker);afterRange.setEnd(template.content,template.content.childNodes.length);
+ const after=document.createElement('div');after.append(afterRange.cloneContents());
+ return {before:before.innerHTML,after:after.innerHTML};
+}
+const blockKSplit=splitChapterMarkup($('chapter2-source').innerHTML,'1. Block K · GIT and hepatobiliary pharmacology');
+const sourceMarkupByChapter=[sourceMarkup+blockKSplit.before,blockKSplit.after,$('chapter3-source').innerHTML];
 const sectionSets=sourceMarkupByChapter.map(parseSections);
-const lessonSets=sectionSets.map((set,ci)=>set.flatMap((section,si)=>section.lessons.map((lesson,li)=>({...lesson,chapterIndex:ci,chapter:chapterNames[ci],section:section.title,sectionNumber:section.number,sectionIndex:si,lessonNumber:li+1,id:'pharma-c'+(ci+1)+'-'+section.number+'-'+(li+1)}))));
+const lessonSets=sectionSets.map((set,ci)=>set.flatMap((section,si)=>section.lessons.map((lesson,li)=>{
+ const movedNeuroscienceTopic=ci===0&&section.number>=6&&section.number<=9;
+ const stableChapter=movedNeuroscienceTopic?2:ci+1;
+ const stableSection=movedNeuroscienceTopic?section.number-5:(ci===1?section.number+4:section.number);
+ return {...lesson,chapterIndex:ci,chapter:chapterNames[ci],section:section.title,sectionNumber:section.number,sectionIndex:si,lessonNumber:li+1,id:'pharma-c'+stableChapter+'-'+stableSection+'-'+(li+1)};
+}))));
 const lessons=lessonSets.flat();
 let active=0,fontSize=15,completed=new Set(read('pharma:topic-completed-v2',[]));
 function current(){return lessons[active]||null}
