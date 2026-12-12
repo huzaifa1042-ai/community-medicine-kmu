@@ -3492,7 +3492,7 @@ const lessonSets=sectionSets.map((set,ci)=>set.flatMap((section,si)=>section.les
  const stableChapter=movedNeuroscienceTopic?2:ci+1;
  const stableSection=movedNeuroscienceTopic?section.number-5:(ci===1?section.number+4:section.number);
  return {...lesson,chapterIndex:ci,chapter:chapterNames[ci],section:section.title,sectionNumber:section.number,sectionIndex:si,lessonNumber:li+1,id:'pharma-c'+stableChapter+'-'+stableSection+'-'+(li+1)};
-}))));
+})));
 const lessons=lessonSets.flat();
 let active=0,fontSize=15,completed=new Set(read('pharma:topic-completed-v2',[]));
 function current(){return lessons[active]||null}
