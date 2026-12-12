@@ -232,6 +232,18 @@ details[open]>summary .tree-chevron{transform:rotate(45deg);margin-top:3px}
 .top-actions .btn{white-space:nowrap}
 @media(max-width:600px){.top{gap:6px}.top-actions{gap:4px}.top-actions .study-tools{gap:2px;padding:2px}.top-actions .tool-btn{width:28px;height:28px;flex-basis:28px}.top-actions .tool-btn svg{width:15px;height:15px}.top-actions .btn{padding:7px 8px;font-size:10px}.brand small{display:none}}
 
+
+/* Navigation drawer — mirrors the Community Medicine reading layout */
+.layout{display:block;min-height:calc(100vh - 66px)}
+.side{position:fixed;z-index:40;inset:0 auto 0 0;width:min(360px,92vw);height:100vh;min-height:100vh;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-right:1px solid var(--line);padding:24px 17px;transform:translateX(-105%);transition:transform .24s ease;box-shadow:var(--shadow)}
+.side.open{transform:translateX(0)}
+.drawer-backdrop{position:fixed;z-index:30;inset:0;background:rgba(8,14,10,.42);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+.drawer-backdrop.open{opacity:1;visibility:visible}
+body.drawer-open{overflow:hidden}
+.side-head{position:sticky;top:-24px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 0 14px;margin:0 0 14px;background:var(--paper)}
+.side-close{width:34px;height:34px;flex:0 0 34px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
+.side-close:hover{background:var(--soft);color:var(--green)}
+@media(prefers-reduced-motion:reduce){.side,.drawer-backdrop{transition:none}}
 </style>
 </head>
 <body>
@@ -3154,6 +3166,7 @@ details[open]>summary .tree-chevron{transform:rotate(45deg);margin-top:3px}
 </template>
 <template id="chapter11-source">
 <h2>1. Benign ovarian cysts</h2>
+<div class="callout"><strong>Study annotation — clinical context</strong>The handwritten note at the chapter opening links ovarian cysts with the differential diagnosis of a <strong>pelvic mass</strong> and <strong>chronic pelvic pain</strong>. Keep these presentations in mind when taking the history and assessing an adnexal mass.</div>
 <h3>Physiological ovarian cysts</h3>
 <ul>
 <li>Physiological cysts are normal cysts of the menstrual cycle.</li>
@@ -3253,6 +3266,7 @@ details[open]>summary .tree-chevron{transform:rotate(45deg);margin-top:3px}
 <li><strong>Rupture:</strong> sudden rupture may cause acute abdomen and chemical peritonitis; slow rupture may cause chronic granulomatous peritonitis and dense adhesions.</li>
 <li>Treatment is surgical removal (ovarian cystectomy). Indications listed are tissue diagnosis, symptomatic cysts, cysts larger than 5 cm and enlarging cysts.</li>
 </ul>
+<div class="callout"><strong>Study annotation — acute pain with a dermoid cyst</strong>The handwritten margin note highlights <strong>torsion</strong>, <strong>rupture</strong> and <strong>haemorrhage into the cyst</strong> as causes to remember when a patient with an ovarian cyst develops acute abdominal pain. The printed text specifically describes torsion as a surgical emergency and rupture as a cause of acute abdomen/chemical peritonitis.</div>
 <h3>Monodermal teratomas</h3>
 <ul>
 <li><strong>Struma ovarii:</strong> composed of mature thyroid tissue; may produce thyroid hormones and cause thyrotoxicosis.</li>
@@ -3310,6 +3324,7 @@ details[open]>summary .tree-chevron{transform:rotate(45deg);margin-top:3px}
 <tr><td><strong>Inhibin</strong></td><td>Granulosa-cell tumours.</td></tr>
 <tr><td><strong>Oestradiol</strong></td><td>Follicular cysts and sex cord–stromal tumours.</td></tr>
 </tbody></table>
+<div class="callout"><strong>Study annotation — interpreting CA-125</strong>The handwritten note emphasises that <strong>CA-125 is not specific</strong>. It may support the assessment of suspected ovarian cancer, but should not be treated as diagnostic on its own; interpret it with the clinical picture and imaging.</div>
 <h3>FIGO staging of ovarian cancer</h3>
 <p>The source states that staging is based on clinicopathological assessment and that Stage III is the most common stage at presentation (approximately 50%).</p>
 <table><thead><tr><th>Stage</th><th>Extent of disease in the supplied edition</th></tr></thead><tbody>
@@ -3343,7 +3358,7 @@ details[open]>summary .tree-chevron{transform:rotate(45deg);margin-top:3px}
 <li>Adverse effects listed are hypertension, delayed wound healing, arterial thrombosis and gastrointestinal perforation.</li>
 </ul>
 <h3>Follow-up after ovarian cancer treatment</h3>
-<ul><li>CA-125 levels are used for surveillance after surgery.</li><li>Rising CA-125 levels after surgery suggest recurrent disease, as stated in the source.</li></ul>
+<ul><li>CA-125 levels are used for surveillance after surgery.</li><li>Rising CA-125 levels after surgery suggest recurrent disease, as stated in the source.</li><li>The handwritten follow-up note adds <strong>clinical examination</strong> alongside CA-125 surveillance.</li></ul>
 <h3>Management of sex cord–stromal tumours</h3>
 <ul>
 <li><strong>Young patients wishing to preserve fertility:</strong> unilateral salpingo-oophorectomy plus endometrial biopsy, because these tumours may produce oestrogen and cause endometrial hyperplasia or cancer.</li>
@@ -4529,7 +4544,7 @@ function renderNav(){
      const b=document.createElement('button');b.type='button';b.className='item'+(selected&&x.id===selected.id?' active':'')+(completed.has(x.id)?' done':'');
      const ix=document.createElement('span');ix.className='tree-item-index';ix.textContent=completed.has(x.id)?'✓':String(x.lessonNumber).padStart(2,'0');
      const title=document.createElement('span');title.className='tree-item-title';title.textContent=x.title;b.append(ix,title);
-     b.addEventListener('click',()=>select(lessons.indexOf(x)));list.append(b);
+     b.addEventListener('click',()=>{select(lessons.indexOf(x));closeNav()});list.append(b);
     });
     group.append(list);wrap.append(group);
    });
