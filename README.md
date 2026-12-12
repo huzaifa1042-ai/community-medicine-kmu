@@ -54,6 +54,13 @@ Each topic is divided into individual headings, with a separate high-yield MCQ r
 - Visual memory aids across all 22 Block L sections, including process flows, comparison grids, timelines, diagnostic thresholds and classification maps; all diagrams are embedded and work offline and sanitary wells, hospital waste segregation, disaster management, population pyramids, ANC timing, IMNCI, diabetes thresholds, occupational control and snakebite first aid
 - Corrected text-only fallback preserved as `index.text-only.backup.html`
 
+## Pharmacology
+
+- Block J — Neurosciences II: Parkinson pharmacology and anxiolytic/hypnotic drugs started.
+- Block K — GIT and Hepatobiliary II: LO-mapped workspace created; topic notes added progressively.
+- Block L — Renal, Endocrine and Reproduction II: LO-mapped workspace created; topic notes added progressively.
+- The Pharmacology room uses the same standalone study interface, searchable chapter tree, per-topic progress, highlights, pen, eraser, printing and theme controls as the Gynaecology room.
+
 ## Use
 Open [the study website](https://huzaifa1042-ai.github.io/community-medicine-kmu/) or open `index.html` directly. No build step, framework, external library, or internet connection is required for the study content. Web searching requires an internet connection. Browser local storage is used for progress and annotations.
 
