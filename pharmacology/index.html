@@ -665,7 +665,7 @@ function select(i){
  }
  active=Math.max(0,Math.min(i,lessons.length-1));const x=current(),chapter=chapters[x.chapterIndex];
  closeNav();
- $('sectionLabel').textContent='Block '+(x.chapterIndex+10)+' · '+x.sectionNumber+'. '+x.section;
+ $('sectionLabel').textContent='Block '+String.fromCharCode(74+x.chapterIndex)+' · '+x.sectionNumber+'. '+x.section;
  $('chapterTitle').textContent=x.title;
  $('chapterIntro').textContent='';
  const savedMarkup=savedHighlights[x.id];
