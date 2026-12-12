@@ -420,6 +420,15 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
 }
 
 .home-btn{width:36px;height:36px;flex:0 0 36px;display:flex;align-items:center;justify-content:center;padding:0;line-height:0}.home-btn svg{width:19px;height:19px;display:block;flex:none;margin:0}.lo-reference{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin:18px 2px 4px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--soft) 22%,var(--paper));color:var(--muted);font-size:11px;line-height:1.55}.lo-reference-label{flex:0 0 auto;color:var(--green);font-size:10px;font-weight:750;letter-spacing:.07em;text-transform:uppercase}.lo-reference #lo{min-width:0}
+
+/* Compact, always-visible annotation icons at the far right of the header. */
+.study-tools{display:flex;align-items:center;gap:3px;padding:3px;border:0;background:transparent;box-shadow:none}
+.study-tools .tool-btn{width:31px;height:31px;min-width:31px;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);font-size:0;line-height:1}
+.study-tools .tool-btn svg{width:19px;height:19px}
+.study-tools .tool-btn:hover{background:var(--soft);border-color:var(--line);color:var(--green)}
+.study-tools .tool-btn.active{background:var(--soft);border-color:color-mix(in srgb,var(--green) 35%,var(--line));color:var(--green);box-shadow:none}
+@media(max-width:520px){.study-tools{gap:1px;padding:1px}.study-tools .tool-btn{width:28px;height:28px;min-width:28px}}
+
 </style>
 </head>
 <body>
@@ -1437,7 +1446,6 @@ function setTheme(theme){
  const button=$("theme");
  if(button){
   button.textContent=icons[mode]+" "+labels[mode];
-  button.setAttribute("aria-pressed",String(mode==="luxe"));
   button.setAttribute("aria-label","Current theme: "+labels[mode]+". Click to switch appearance.");
   button.title="Current appearance: "+labels[mode]+". Click to cycle Light, Dark, Luxe and Neon.";
  }
@@ -1500,10 +1508,3 @@ render();
 </script>
 </body>
 </html>
-/* Compact, always-visible annotation icons at the far right of the header. */
-.study-tools{display:flex;align-items:center;gap:3px;padding:3px;border:0;background:transparent;box-shadow:none}
-.study-tools .tool-btn{width:31px;height:31px;min-width:31px;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);font-size:0;line-height:1}
-.study-tools .tool-btn svg{width:19px;height:19px}
-.study-tools .tool-btn:hover{background:var(--soft);border-color:var(--line);color:var(--green)}
-.study-tools .tool-btn.active{background:var(--soft);border-color:color-mix(in srgb,var(--green) 35%,var(--line));color:var(--green);box-shadow:none}
-@media(max-width:520px){.study-tools{gap:1px;padding:1px}.study-tools .tool-btn{width:28px;height:28px;min-width:28px}}
