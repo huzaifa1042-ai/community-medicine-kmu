@@ -84,7 +84,7 @@ jobs:
           const chapter10Start = gynae.indexOf('<template id="chapter10-source">');
           const chapter11Start = gynae.indexOf('<template id="chapter11-source">');
           const chapter10 = gynae.slice(chapter10Start, chapter11Start);
-          for (const required of ['Carcinosarcoma', 'Homologous sarcomatous element', 'Rhabdomyosarcoma', 'Sarcoma botryoides']) {
+          for (const required of ['Carcinosarcoma', 'Homologous sarcomatous element', 'Rhabdomyosarcoma', 'sarcoma botryoides']) {
             if (!chapter10.includes(required)) throw new Error('Chapter 10 content is incomplete: ' + required);
           }
           if (!gynae.includes('function restoreHeadingMarkup(savedMarkup,latestMarkup)') ||
