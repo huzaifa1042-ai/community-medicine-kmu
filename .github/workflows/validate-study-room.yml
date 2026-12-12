@@ -60,11 +60,44 @@ jobs:
             throw new Error('Gynaecology source headings appear incomplete');
           }
           const community = fs.readFileSync('index.html', 'utf8');
+          const hub = fs.readFileSync('study/index.html', 'utf8');
           if (community.includes('$("lesson").style.fontSize=readingFontSize+"px"')) {
             throw new Error('Community Medicine applies font size twice; remove the extra inline font-size scaling');
           }
           if (gynae.includes("article.style.fontSize=fontSize+'px'")) {
             throw new Error('Gynaecology applies font size twice; remove the extra inline font-size scaling');
+          }
+          const templateTags = [...gynae.matchAll(/<\/?template\b[^>]*>/gi)].map(match => match[0]);
+          let templateDepth = 0;
+          for (const tag of templateTags) {
+            if (/^<\//.test(tag)) templateDepth--;
+            else {
+              if (templateDepth !== 0) throw new Error('Nested chapter templates make later chapter sources inaccessible');
+              templateDepth++;
+            }
+            if (templateDepth < 0) throw new Error('Unexpected closing template tag');
+          }
+          if (templateDepth !== 0) throw new Error('An embedded chapter template is not closed');
+          const chapterTemplateIds = [...gynae.matchAll(/<template\s+id="chapter(\d+)-source"/g)].map(match => Number(match[1]));
+          if (chapterTemplateIds.length !== 16 || chapterTemplateIds.some((number, index) => number !== index + 2)) {
+            throw new Error('Expected 16 top-level Gynaecology source templates for chapters 2–17');
+          }
+          const chapter10Start = gynae.indexOf('<template id="chapter10-source">');
+          const chapter11Start = gynae.indexOf('<template id="chapter11-source">');
+          const chapter10 = gynae.slice(chapter10Start, chapter11Start);
+          for (const required of ['Carcinosarcoma', 'Homologous sarcomatous element', 'Rhabdomyosarcoma', 'sarcoma botryoides']) {
+            if (!chapter10.includes(required)) throw new Error('Chapter 10 content is incomplete: ' + required);
+          }
+          if (!gynae.includes('function restoreHeadingMarkup(savedMarkup,latestMarkup)') ||
+              !gynae.includes('restoreHeadingMarkup(savedMarkup,x.body)') ||
+              gynae.includes('article.innerHTML=savedHighlights[x.id]||x.body;')) {
+            throw new Error('Gynaecology must render the current heading and safely rebase older saved highlights');
+          }
+          if (!community.includes('href="./study/"') ||
+              !gynae.includes("window.location.href='../study/'") ||
+              !hub.includes('href="../"') ||
+              !hub.includes('href="../gynecology/"')) {
+            throw new Error('A study-room Home or Study Hub link points to the wrong relative path');
           }
           console.log('Study-room structural checks passed.');
           NODE

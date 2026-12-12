@@ -3107,7 +3107,29 @@ details[open]>summary .tree-chevron{transform:rotate(45deg);margin-top:3px}
 <h3>Carcinosarcoma (mixed epithelial sarcoma)</h3>
 <ul>
 <li>Contains two elements: a carcinomatous element with glandular proliferation and a sarcomatous element.</li>
-<li>The sarcomatous com
+<li><strong>Homologous sarcomatous element:</strong> tissues normally found in the uterus, including endometrial, myometrial and stromal tissue.</li>
+<li><strong>Heterologous sarcomatous element:</strong> tissues not normally found in the uterus, such as bone, cartilage and skeletal muscle.</li>
+</ul>
+<h3>Presentation</h3>
+<ul>
+<li>Usually presents in postmenopausal women.</li>
+<li>History of pelvic radiation may be present.</li>
+<li>Postmenopausal bleeding may occur, sometimes with a fleshy mass protruding from the cervix.</li>
+<li>Uterine enlargement may be present.</li>
+</ul>
+<h3>Treatment and prognosis</h3>
+<ul>
+<li>Treatment listed in the source is surgery followed by postoperative radiotherapy.</li>
+<li><strong>Five-year survival:</strong> 73% when the tumour is confined to the uterus and 25% when it has spread outside the uterus.</li>
+</ul>
+<h3>Rhabdomyosarcoma (heterologous sarcoma)</h3>
+<ul>
+<li>Composed of heterologous sarcomatous elements — tissues not normally found in the uterus, such as skeletal muscle, bone and cartilage.</li>
+<li><strong>Adult type:</strong> may present as a large fleshy mass protruding from the uterine wall into the uterine cavity. It can metastasise through the bloodstream, and local recurrence is common.</li>
+<li><strong>Infantile type:</strong> also called <em>sarcoma botryoides</em> or embryonal rhabdomyosarcoma. It may present with blood-stained watery discharge and grape-like masses in the vagina, usually arising from the cervix. The source describes local spread, peritoneal penetration, urinary-tract obstruction, local recurrence after removal and distant metastases.</li>
+</ul>
+<div class="source-note">Source: Irfan Masood &amp; Wida Elyassi, <em>Obstetrics &amp; Gynaecology</em>, Third Edition, Part I (Gynaecology), Chapter 10, printed pages 101–111. Notes are reorganised from the supplied pages; figures and numerical values are retained as presented in this edition.</div>
+</template>
 <template id="chapter11-source">
 <h2>1. Benign ovarian cysts</h2>
 <h3>Physiological ovarian cysts</h3>
@@ -4314,7 +4336,6 @@ details[open]>summary .tree-chevron{transform:rotate(45deg);margin-top:3px}
 <li>FIGO stages: I uterine body, II cervix, III locoregional spread, IV bowel/bladder/distant metastasis.</li>
 </ul></div>
 <div class="source-note">Source: Irfan Masood &amp; Wida Elyassi, <em>Obstetrics &amp; Gynaecology</em>, Third Edition, Part I (Gynaecology), Chapter 10, printed pages 101–110 (the supplied scan includes a repeated page image after this range). Notes follow the supplied scanned pages; diagrams are original study schematics. Numerical thresholds, staging conventions and treatment statements are retained as presented in this edition and are not a current clinical protocol.</div>
-</template>
 <div id="phasePlaceholder" class="empty-state" hidden><strong>This chapter is scheduled for a later phase.</strong>The chapter title and page range are already mapped from the book's contents. I will add its notes after reviewing the corresponding scanned pages, rather than filling the section with generic or unverified material.</div>
 <div class="complete-row"><p id="completeText">Mark this heading complete when you have finished revising it. Your progress is saved in this browser.</p><button id="markDone" type="button">Mark heading complete ✓</button></div>
 <div class="lesson-nav"><button class="btn" id="prev" type="button">← Previous heading</button><span class="muted small" id="count"></span><button class="btn" id="next" type="button">Next heading →</button></div>
@@ -4350,6 +4371,42 @@ menu.addEventListener('click',()=>sidebar.classList.contains('open')?closeNav():
 $('sideClose').addEventListener('click',closeNav);backdrop.addEventListener('click',closeNav);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
 const article=$('article'),sourceMarkup=article.innerHTML;
+function restoreHeadingMarkup(savedMarkup,latestMarkup){
+ const latest=document.createElement('template');
+ latest.innerHTML=latestMarkup||'';
+ if(!savedMarkup)return latest.innerHTML;
+ const saved=document.createElement('template');
+ saved.innerHTML=savedMarkup;
+ const normalise=value=>(value||'').replace(/\s+/g,' ').trim();
+ const savedText=normalise(saved.content.textContent);
+ const latestText=normalise(latest.content.textContent);
+ const hasOldHeading=!!saved.content.querySelector('h1,h2,h3');
+ if(!hasOldHeading&&savedText===latestText)return saved.innerHTML;
+ const marks=[...saved.content.querySelectorAll('.reader-highlight')].map(mark=>({
+  text:mark.textContent,
+  className:[...mark.classList].filter(name=>name==='reader-highlight'||/^hl-[a-z0-9_-]+$/.test(name)).join(' ')
+ })).filter(mark=>mark.text);
+ marks.forEach(mark=>{
+  const walker=document.createTreeWalker(latest.content,4);
+  let node;
+  while((node=walker.nextNode())){
+   const value=node.nodeValue||'';
+   const index=value.indexOf(mark.text);
+   if(index<0)continue;
+   const fragment=document.createDocumentFragment();
+   if(index)fragment.append(document.createTextNode(value.slice(0,index)));
+   const span=document.createElement('span');
+   span.className=mark.className||'reader-highlight hl-sun';
+   span.textContent=mark.text;
+   fragment.append(span);
+   if(index+mark.text.length<value.length)fragment.append(document.createTextNode(value.slice(index+mark.text.length)));
+   node.parentNode.replaceChild(fragment,node);
+   break;
+  }
+ });
+ return latest.innerHTML;
+}
+
 function parseSections(markup){
  const template=document.createElement('template');
  template.innerHTML=markup;
@@ -4476,7 +4533,10 @@ function select(i){
  $('sectionLabel').textContent='Chapter '+(x.chapterIndex+1)+' · '+x.sectionNumber+'. '+x.section;
  $('chapterTitle').textContent=x.title;
  $('chapterIntro').textContent='';
- article.innerHTML=savedHighlights[x.id]||x.body;
+ const savedMarkup=savedHighlights[x.id];
+ const headingMarkup=restoreHeadingMarkup(savedMarkup,x.body);
+ if(savedMarkup&&headingMarkup!==savedMarkup){savedHighlights[x.id]=headingMarkup;persistHighlights()}
+ article.innerHTML=headingMarkup;
  $('completeText').textContent='Mark this heading complete when you have finished revising it. Progress is saved in this browser.';
  $('markDone').disabled=false;
  $('count').textContent='Heading '+(active+1)+' of '+lessons.length;
