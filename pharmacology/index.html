@@ -3476,7 +3476,7 @@ function parseSections(markup){
 const chapterNames=chapters.map(x=>x[0]);
 function splitChapterMarkup(markup,headingText){
  const template=document.createElement('template');template.innerHTML=markup;
- const marker=[...template.content.querySelectorAll('h2')].find(h=>h.textContent.replace(/\\s+/g,' ').trim()===headingText);
+ const marker=[...template.content.querySelectorAll('h2')].find(h=>h.textContent.replace(/\s+/g,' ').trim()===headingText);
  if(!marker)throw new Error('Could not find chapter boundary: '+headingText);
  const beforeRange=document.createRange();beforeRange.setStart(template.content,0);beforeRange.setEndBefore(marker);
  const before=document.createElement('div');before.append(beforeRange.cloneContents());
