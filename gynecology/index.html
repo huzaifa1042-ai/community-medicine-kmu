@@ -219,21 +219,16 @@ details[open]>summary .tree-chevron{transform:rotate(45deg);margin-top:3px}
  .side.open{transform:translateX(0)!important}
  .drawer-backdrop{display:block!important}
 }
-.lesson-nav-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 18px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
-.lesson-nav-top .btn,.lesson-nav .btn{min-height:42px}
-.lesson-nav-top .muted{font-size:11px;text-align:center}
 .chapter-group>summary,.section-group>summary{cursor:pointer;list-style:none}
 .chapter-group>summary::-webkit-details-marker,.section-group>summary::-webkit-details-marker{display:none}
 .chapter-group[open]>.chapter-group-content{display:block}
-@media(max-width:520px){.lesson-nav-top{gap:6px;padding:8px}.lesson-nav-top .btn{padding:8px;font-size:11px}.lesson-nav-top .muted{font-size:9px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="top-left"><button class="btn menu-btn" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">☰</button><a class="back home-icon" href="../study/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.7 8.5-7 8.5 7M5.5 9.4v10h13v-10M9.5 19.4v-6h5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="brand"><strong>Obstetrics &amp; Gynaecology</strong><small>Embedded Notes · Irfan Masood &amp; Wida Elyassi</small></div></div><div class="top-actions"><button class="btn" id="theme" type="button">☾ Theme</button><button class="btn" id="full" type="button">⛶ Fullscreen</button></div></header>
 <div class="layout">
 <aside class="side" id="sidebar" aria-label="Study navigation"><div class="side-head"><div><h2>The Study Room</h2><div class="muted">KMU · Obstetrics &amp; Gynaecology</div></div><button class="side-close" id="sideClose" type="button" aria-label="Close navigation">×</button></div><div class="overview"><div class="overview-line"><span id="doneText">0 headings completed</span><strong id="donePct">0%</strong></div><div class="meter"><span id="doneBar"></span></div></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Find a chapter…" aria-label="Find a chapter"></label><div class="search-status" id="searchStatus" aria-live="polite">17 chapters · Loading headings…</div><div class="section-label">Part I · Gynaecology</div><nav class="chapter-list" id="chapters" aria-label="Gynaecology chapters"></nav></aside><div class="drawer-backdrop" id="drawerBackdrop"></div>
-<main class="main"><div class="eyebrow" id="sectionLabel">1 · History taking</div><h1 id="chapterTitle">Before starting the consultation</h1><p class="intro" id="chapterIntro">Chapter 1 · The Gynecologic History &amp; Examination</p><div class="chapter-meta"><span class="chip ready" id="chapterStatus">Phase 1 · Notes available</span><span class="chip" id="pageRange">Printed pages 3–12</span><span class="chip">Source-based rewrite</span></div>
-<div class="lesson-nav-top" aria-label="Heading navigation"><button class="btn" id="prevTop" type="button">← Previous</button><span class="muted" id="countTop">Heading 1</span><button class="btn primary" id="nextTop" type="button">Next heading →</button></div>
+<main class="main"><div class="eyebrow" id="sectionLabel">1 · History taking</div><h1 id="chapterTitle">Before starting the consultation</h1><p class="intro" id="chapterIntro"></p>
 <div class="toolbar"><span class="hint" id="toolbarHint">Text size: Ctrl + + / Ctrl + − (Mac: ⌘ + + / ⌘ + −) · Ctrl + 0 resets</span><button id="print" type="button"><span aria-hidden="true">▤</span> Print notes</button></div>
 <div class="study-tools" aria-label="Study tools">
  <span class="tool-hint">Select text to highlight · Draw directly on the page · Marks are saved per heading.</span>
@@ -4462,20 +4457,17 @@ function select(i){
  closeNav();
  $('sectionLabel').textContent='Chapter '+(x.chapterIndex+1)+' · '+x.sectionNumber+'. '+x.section;
  $('chapterTitle').textContent=x.title;
- $('chapterIntro').textContent=chapter[0]+' · Printed pages '+chapter[1]+'–'+chapter[2];
- $('pageRange').textContent='Printed pages '+chapter[1]+'–'+chapter[2];
- $('chapterStatus').textContent='Source-based notes';$('chapterStatus').classList.add('ready');
+ $('chapterIntro').textContent='';
  article.innerHTML=savedHighlights[x.id]||x.body;
  $('completeText').textContent='Mark this heading complete when you have finished revising it. Progress is saved in this browser.';
  $('markDone').disabled=false;
  $('count').textContent='Heading '+(active+1)+' of '+lessons.length;
- $('countTop').textContent='Heading '+(active+1)+' of '+lessons.length;
- $('prev').disabled=active===0;$('next').disabled=active===lessons.length-1;$('prevTop').disabled=active===0;$('nextTop').disabled=active===lessons.length-1;
+ $('prev').disabled=active===0;$('next').disabled=active===lessons.length-1;
  renderNav();progress();article.style.fontSize=fontSize+'px';refreshAnnotationModes();requestAnimationFrame(resizePenCanvas);window.scrollTo({top:0,behavior:'smooth'});
 }
 $('search').addEventListener('input',renderNav);
 $('markDone').addEventListener('click',()=>{const id=current().id;if(completed.has(id))completed.delete(id);else completed.add(id);write('gynae:heading-completed-v2',[...completed]);renderNav();progress()});
-$('prev').addEventListener('click',()=>select(active-1));$('next').addEventListener('click',()=>select(active+1));$('prevTop').addEventListener('click',()=>select(active-1));$('nextTop').addEventListener('click',()=>select(active+1));
+$('prev').addEventListener('click',()=>select(active-1));$('next').addEventListener('click',()=>select(active+1));
 $('theme').addEventListener('click',()=>{const modes=['light','dark','luxe','neon'],current=root.dataset.theme||'light',next=modes[(modes.indexOf(current)+1)%modes.length];root.dataset.theme=next;write('gynae:theme',next);paintTheme()});
 function paintTheme(){const mode=root.dataset.theme||'light',labels={light:'☀ Light',dark:'☾ Dark',luxe:'✦ Luxe',neon:'✧ Neon'};$('theme').textContent=labels[mode];$('theme').removeAttribute('aria-pressed');$('theme').title='Current appearance: '+mode+'. Click to cycle Light, Dark, Luxe and Neon.'}
 const savedTheme=read('gynae:theme','light');if(['light','dark','luxe','neon'].includes(savedTheme))root.dataset.theme=savedTheme;paintTheme();
