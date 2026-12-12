@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Repository-wide static checks for standalone study-room HTML files.
 
-Checks every tracked/local HTML file for duplicate IDs, broken local links,
+Checks every study HTML file for duplicate IDs, broken local links,
 and JavaScript syntax errors in inline script blocks. Uses only Python stdlib
 plus Node.js (available in the CI workflow).
 """
