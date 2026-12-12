@@ -66,10 +66,10 @@ jobs:
           if (gynae.includes("article.style.fontSize=fontSize+'px'")) {
             throw new Error('Gynaecology applies font size twice; remove the extra inline font-size scaling');
           }
-          const templateTags = [...gynae.matchAll(/<\\/?template\\b[^>]*>/gi)].map(match => match[0]);
+          const templateTags = [...gynae.matchAll(/<\/?template\b[^>]*>/gi)].map(match => match[0]);
           let templateDepth = 0;
           for (const tag of templateTags) {
-            if (/^<\\//.test(tag)) templateDepth--;
+            if (/^<\//.test(tag)) templateDepth--;
             else {
               if (templateDepth !== 0) throw new Error('Nested chapter templates make later chapter sources inaccessible');
               templateDepth++;
@@ -77,7 +77,7 @@ jobs:
             if (templateDepth < 0) throw new Error('Unexpected closing template tag');
           }
           if (templateDepth !== 0) throw new Error('An embedded chapter template is not closed');
-          const chapterTemplateIds = [...gynae.matchAll(/<template\\s+id="chapter(\\d+)-source"/g)].map(match => Number(match[1]));
+          const chapterTemplateIds = [...gynae.matchAll(/<template\s+id="chapter(\d+)-source"/g)].map(match => Number(match[1]));
           if (chapterTemplateIds.length !== 16 || chapterTemplateIds.some((number, index) => number !== index + 2)) {
             throw new Error('Expected 16 top-level Gynaecology source templates for chapters 2–17');
           }
