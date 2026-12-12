@@ -1513,6 +1513,12 @@ if("ResizeObserver" in window){
  const observer=new ResizeObserver(()=>requestAnimationFrame(resizePenCanvas));
  observer.observe($("paperStage"));
 }
+const sketchyLink=document.createElement("a");
+sketchyLink.href="sketchy-pointers.html";
+sketchyLink.textContent="✦ Sketchy Pointers";
+sketchyLink.setAttribute("aria-label","Open Sketchy Pointers Microbiology and Pharmacology study room");
+sketchyLink.style.cssText="position:fixed;right:18px;bottom:18px;z-index:1200;padding:11px 16px;border-radius:999px;background:#6d3ca0;color:#fff;text-decoration:none;font:600 13px system-ui;box-shadow:0 8px 24px #241b3540";
+document.body.append(sketchyLink);
 render();
 
 </script>
