@@ -42,10 +42,12 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:32px 0 24px;m
 </div>
 <script>
 const root=document.documentElement,button=document.getElementById('theme');
-const saved=localStorage.getItem('medicalHubTheme');
+let saved='light';
+try{saved=localStorage.getItem('medicalHubTheme')||'light';}catch{}
 if(saved==='dark')root.dataset.theme='dark';
 function paint(){button.textContent=root.dataset.theme==='dark'?'☀ Light':'◐ Theme';button.setAttribute('aria-pressed',String(root.dataset.theme==='dark'));}
-paint();button.addEventListener('click',()=>{if(root.dataset.theme==='dark')delete root.dataset.theme;else root.dataset.theme='dark';localStorage.setItem('medicalHubTheme',root.dataset.theme||'light');paint();});
+function saveTheme(value){try{localStorage.setItem('medicalHubTheme',value);}catch{}}
+paint();button.addEventListener('click',()=>{if(root.dataset.theme==='dark')delete root.dataset.theme;else root.dataset.theme='dark';saveTheme(root.dataset.theme||'light');paint();});
 </script>
 </body>
 </html>

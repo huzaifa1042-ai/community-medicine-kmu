@@ -1058,7 +1058,7 @@ function render(){
  const mcqReview=/High-Yield MCQ Review/i.test(d.title);
  $("lesson").classList.toggle("mcq-review",mcqReview);
  const savedMarkup=savedHighlights[d.id];
- $("lesson").innerHTML=formatLessonMarkup(savedMarkup?mergeSavedLessonVisuals(savedMarkup,d.body):d.body);$("lesson").style.fontSize=readingFontSize+"px";
+ $("lesson").innerHTML=formatLessonMarkup(savedMarkup?mergeSavedLessonVisuals(savedMarkup,d.body):d.body);
  const blockLessons=lessons.map((lesson,index)=>({lesson,index})).filter(item=>item.lesson.block===d.block);
  const blockPosition=blockLessons.findIndex(item=>item.index===current)+1;
  $("count").textContent=blockPosition+" of "+blockLessons.length+" headings · Block "+d.block;

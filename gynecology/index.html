@@ -4351,30 +4351,37 @@ $('sideClose').addEventListener('click',closeNav);backdrop.addEventListener('cli
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
 const article=$('article'),sourceMarkup=article.innerHTML;
 function parseSections(markup){
- const template=document.createElement('template');template.innerHTML=markup;
- const sections=[];let section=null,lesson=null,prelude=[];
- const flushPrelude=()=>{if(section&&prelude.length){const meaningful=prelude.some(n=>n.textContent.trim());if(meaningful)section.lessons.push({title:'Overview',body:prelude.map(n=>n.outerHTML||n.textContent).join('')});prelude=[]}};
- // Walk nested source containers as well as direct children. Some chapters wrap
- // headings in layout divs; a direct-child-only scan silently returned zero lessons.
- const visit=(node)=>{
-  if(node.nodeType===Node.TEXT_NODE){if(node.textContent.trim()){if(lesson)lesson.body+=node.textContent;else if(section)prelude.push(node.cloneNode(true))}return}
-  if(node.nodeType!==Node.ELEMENT_NODE)return;
-  if(node.tagName==='H2'){
-   flushPrelude();section={title:node.textContent.trim().replace(/^\d+\.\s*/,''),number:sections.length+1,lessons:[]};sections.push(section);lesson=null;return;
-  }
-  if(node.tagName==='H3'){
-   flushPrelude();
-   if(!section){section={title:'General',number:sections.length+1,lessons:[]};sections.push(section)}
-   lesson={title:node.textContent.trim(),body:''};section.lessons.push(lesson);return;
-  }
-  const hasStructuralHeading=node.querySelector&&node.querySelector('h2,h3');
-  if(hasStructuralHeading){[...node.childNodes].forEach(visit);return}
-  if(lesson)lesson.body+=node.outerHTML;
-  else if(section)prelude.push(node.cloneNode(true));
+ const template=document.createElement('template');
+ template.innerHTML=markup;
+ const headings=[...template.content.querySelectorAll('h2,h3')];
+ const sections=[];
+ const contentBetween=(heading,nextHeading)=>{
+  const range=document.createRange();
+  range.setStartAfter(heading);
+  if(nextHeading)range.setEndBefore(nextHeading);
+  else range.setEnd(template.content,template.content.childNodes.length);
+  const holder=document.createElement('div');
+  holder.appendChild(range.cloneContents());
+  return holder.innerHTML.trim();
  };
- [...template.content.childNodes].forEach(visit);
- flushPrelude();
- return sections.map(section=>({...section,lessons:section.lessons.filter(x=>x.body.trim())}));
+ let section=null;
+ headings.forEach((heading,index)=>{
+  const body=contentBetween(heading,headings[index+1]||null);
+  if(heading.tagName==='H2'){
+   section={title:heading.textContent.trim().replace(/^\d+\.\s*/,''),number:sections.length+1,lessons:[]};
+   sections.push(section);
+   if(body)section.lessons.push({title:'Overview',body});
+   return;
+  }
+  if(heading.tagName==='H3'){
+   if(!section){
+    section={title:'General',number:sections.length+1,lessons:[]};
+    sections.push(section);
+   }
+   if(body)section.lessons.push({title:heading.textContent.trim(),body});
+  }
+ });
+ return sections;
 }
 
 const chapterNames=chapters.map(x=>x[0]);
@@ -4401,15 +4408,17 @@ const sectionSets=sourceMarkupByChapter.map(parseSections);
 const lessonSets=sectionSets.map((set,ci)=>set.flatMap((section,si)=>section.lessons.map((lesson,li)=>({...lesson,chapterIndex:ci,chapter:chapterNames[ci],section:section.title,sectionNumber:section.number,sectionIndex:si,lessonNumber:li+1,id:'gynae-c'+(ci+1)+'-'+section.number+'-'+(li+1)}))));
 const lessons=lessonSets.flat();
 let active=0,fontSize=15,completed=new Set(read('gynae:heading-completed-v2',[]));
-function current(){return lessons[active]}
+function current(){return lessons[active]||null}
 function progress(){
  const done=lessons.filter(x=>completed.has(x.id)).length,pct=lessons.length?Math.round(done/lessons.length*100):0;
  $('doneText').textContent=done+' of '+lessons.length+' headings completed';
  $('donePct').textContent=pct+'%';$('doneBar').style.width=pct+'%';
- $('markDone').textContent=completed.has(current().id)?'✓ Heading completed — undo':'Mark heading complete ✓';
+ const selected=current();
+ $('markDone').disabled=!selected;
+ $('markDone').textContent=selected&&completed.has(selected.id)?'✓ Heading completed — undo':'Mark heading complete ✓';
 }
 function renderNav(){
- const q=$('search').value.trim().toLowerCase(),nav=$('chapters');nav.replaceChildren();let shown=0;
+ const q=$('search').value.trim().toLowerCase(),nav=$('chapters');nav.replaceChildren();let shown=0;const selected=current();
  chapters.forEach((chapter,ci)=>{
   const chapterLessons=lessonSets[ci]||[];
   const matched=chapterLessons.filter(x=>!q||(chapter[0]+' '+x.section+' '+x.title+' '+x.body.replace(/<[^>]*>/g,' ')).toLowerCase().includes(q));
@@ -4430,7 +4439,7 @@ function renderNav(){
     const sectionLessons=chapterLessons.filter(x=>x.sectionNumber===section.number&&x.section===section.title);
     const matches=sectionLessons.filter(x=>!q||(x.section+' '+x.title+' '+x.body.replace(/<[^>]*>/g,' ')).toLowerCase().includes(q));
     if(q&&!matches.length)return;
-    const group=document.createElement('details');group.className='section-group';group.open=!!q||sectionLessons.some(x=>x.id===current().id);
+    const group=document.createElement('details');group.className='section-group';group.open=!!q||!!(selected&&sectionLessons.some(x=>x.id===selected.id));
     const head=document.createElement('summary');head.className='section-summary';
     const arrow=document.createElement('span');arrow.className='tree-chevron';
     const label=document.createElement('span');label.className='section-name';label.textContent=section.number+'. '+section.title;
@@ -4438,7 +4447,7 @@ function renderNav(){
     head.append(arrow,label,count);group.append(head);
     const list=document.createElement('div');list.className='lesson-list';
     matches.forEach(x=>{
-     const b=document.createElement('button');b.type='button';b.className='item'+(x.id===current().id?' active':'')+(completed.has(x.id)?' done':'');
+     const b=document.createElement('button');b.type='button';b.className='item'+(selected&&x.id===selected.id?' active':'')+(completed.has(x.id)?' done':'');
      const ix=document.createElement('span');ix.className='tree-item-index';ix.textContent=completed.has(x.id)?'✓':String(x.lessonNumber).padStart(2,'0');
      const title=document.createElement('span');title.className='tree-item-title';title.textContent=x.title;b.append(ix,title);
      b.addEventListener('click',()=>select(lessons.indexOf(x)));list.append(b);
@@ -4453,6 +4462,15 @@ function renderNav(){
  $('searchStatus').textContent=q?shown+' matching chapters / sections':chapters.length+' chapters · '+lessons.length+' focused headings';
 }
 function select(i){
+ if(!lessons.length){
+  $('chapterTitle').textContent='Headings could not be loaded';
+  $('sectionLabel').textContent='Gynaecology study room';
+  $('chapterIntro').textContent='The source notes are present, but the heading index could not be built. Please reload the page.';
+  $('article').replaceChildren();
+  $('count').textContent='0 headings';
+  $('prev').disabled=true;$('next').disabled=true;$('markDone').disabled=true;
+  progress();return;
+ }
  active=Math.max(0,Math.min(i,lessons.length-1));const x=current(),chapter=chapters[x.chapterIndex];
  closeNav();
  $('sectionLabel').textContent='Chapter '+(x.chapterIndex+1)+' · '+x.sectionNumber+'. '+x.section;
@@ -4463,7 +4481,7 @@ function select(i){
  $('markDone').disabled=false;
  $('count').textContent='Heading '+(active+1)+' of '+lessons.length;
  $('prev').disabled=active===0;$('next').disabled=active===lessons.length-1;
- renderNav();progress();article.style.fontSize=fontSize+'px';refreshAnnotationModes();requestAnimationFrame(resizePenCanvas);window.scrollTo({top:0,behavior:'smooth'});
+ renderNav();progress();refreshAnnotationModes();requestAnimationFrame(resizePenCanvas);window.scrollTo({top:0,behavior:'smooth'});
 }
 $('search').addEventListener('input',renderNav);
 $('markDone').addEventListener('click',()=>{const id=current().id;if(completed.has(id))completed.delete(id);else completed.add(id);write('gynae:heading-completed-v2',[...completed]);renderNav();progress()});

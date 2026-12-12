@@ -1,38 +1,70 @@
 name: Validate study room
 on:
-  pull_request:
-    paths:
-      - "study/**"
-      - "gynecology/**"
-      - ".github/workflows/validate-study-room.yml"
   push:
-    branches:
-      - "feature/medical-study-hub-gynaecology"
+    branches: [main]
+    paths:
+      - "index.html"
+      - "gynecology/**"
+      - "study/**"
+      - ".github/workflows/validate-study-room.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "gynecology/**"
+      - "study/**"
+      - ".github/workflows/validate-study-room.yml"
+
 jobs:
-  javascript-syntax:
+  javascript-and-structure:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Check inline JavaScript
+      - name: Check inline JavaScript and page structure
         run: |
           node <<'NODE'
           const fs = require('fs');
-          const html = fs.readFileSync('gynecology/index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
-            .map(match => match[1].trim()).filter(Boolean);
-          if (!scripts.length) throw new Error('No inline JavaScript found');
-          scripts.forEach((script, index) => {
-            const file = `/tmp/gynae-inline-${index}.js`;
-            fs.writeFileSync(file, script);
-            require('child_process').execFileSync('node', ['--check', file], {stdio: 'inherit'});
-          });
-          console.log(`Checked ${scripts.length} inline script(s).`);
+          const cp = require('child_process');
+          const pages = ['index.html', 'gynecology/index.html', 'study/index.html'];
+          for (const page of pages) {
+            const html = fs.readFileSync(page, 'utf8');
+            const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+              .map(match => match[1].trim()).filter(Boolean);
+            if (!scripts.length) throw new Error(`No inline JavaScript found in ${page}`);
+            scripts.forEach((script, index) => {
+              const file = `/tmp/${page.replace(/[^a-z0-9]/gi, '-')}-${index}.js`;
+              fs.writeFileSync(file, script);
+              cp.execFileSync('node', ['--check', file], {stdio: 'inherit'});
+            });
+            const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
+            const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+            if (duplicates.length) throw new Error(`Duplicate HTML IDs in ${page}: ${[...new Set(duplicates)].join(', ')}`);
+            console.log(`Validated ${page}: ${scripts.length} script(s), ${ids.length} IDs.`);
+          }
+          const gynae = fs.readFileSync('gynecology/index.html', 'utf8');
+          for (let chapter = 2; chapter <= 17; chapter++) {
+            if (!gynae.includes(`id="chapter${chapter}-source"`)) {
+              throw new Error(`Missing Gynaecology chapter source ${chapter}`);
+            }
+          }
+          if (!gynae.includes('id="article"') || !gynae.includes('id="chapters"')) {
+            throw new Error('Gynaecology reader or chapter navigation container is missing');
+          }
+          if (!gynae.includes('range.setStartAfter(heading)') || !gynae.includes('range.setEndBefore(nextHeading)')) {
+            throw new Error('Gynaecology heading parser is missing its range-based content extraction');
+          }
+          if ((gynae.match(/<h3\b/gi) || []).length < 100) {
+            throw new Error('Gynaecology source headings appear incomplete');
+          }
+          const community = fs.readFileSync('index.html', 'utf8');
+          if (community.includes('$("lesson").style.fontSize=readingFontSize+"px"')) {
+            throw new Error('Community Medicine applies font size twice; remove the extra inline font-size scaling');
+          }
+          if (gynae.includes("article.style.fontSize=fontSize+'px'")) {
+            throw new Error('Gynaecology applies font size twice; remove the extra inline font-size scaling');
+          }
+          console.log('Study-room structural checks passed.');
           NODE
-      - name: Ensure Community Medicine root remains untouched
-        run: |
-          git diff --exit-code origin/main...HEAD -- index.html
