@@ -4403,7 +4403,17 @@ closeButton.addEventListener('pointerup',e=>{
  if(e.pointerType==='touch')handleDrawerClose(e);
 });
 backdrop.onclick=()=>setDrawer(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')setDrawer(false)});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ const search=$('search');
+ if(search&&search.value){
+  search.value='';
+  renderNav();
+  search.blur();
+  return;
+ }
+ if(sidebar.classList.contains('open'))setDrawer(false);
+});
 const article=$('article'),sourceMarkup=article.innerHTML;
 function restoreHeadingMarkup(savedMarkup,latestMarkup){
  const latest=document.createElement('template');
