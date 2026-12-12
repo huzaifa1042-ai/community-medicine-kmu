@@ -4350,6 +4350,42 @@ menu.addEventListener('click',()=>sidebar.classList.contains('open')?closeNav():
 $('sideClose').addEventListener('click',closeNav);backdrop.addEventListener('click',closeNav);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
 const article=$('article'),sourceMarkup=article.innerHTML;
+function restoreHeadingMarkup(savedMarkup,latestMarkup){
+ const latest=document.createElement('template');
+ latest.innerHTML=latestMarkup||'';
+ if(!savedMarkup)return latest.innerHTML;
+ const saved=document.createElement('template');
+ saved.innerHTML=savedMarkup;
+ const normalise=value=>(value||'').replace(/\\s+/g,' ').trim();
+ const savedText=normalise(saved.content.textContent);
+ const latestText=normalise(latest.content.textContent);
+ const hasOldHeading=!!saved.content.querySelector('h1,h2,h3');
+ if(!hasOldHeading&&savedText===latestText)return saved.innerHTML;
+ const marks=[...saved.content.querySelectorAll('.reader-highlight')].map(mark=>({
+  text:mark.textContent,
+  className:[...mark.classList].filter(name=>name==='reader-highlight'||/^hl-[a-z0-9_-]+$/.test(name)).join(' ')
+ })).filter(mark=>mark.text);
+ marks.forEach(mark=>{
+  const walker=document.createTreeWalker(latest.content,4);
+  let node;
+  while((node=walker.nextNode())){
+   const value=node.nodeValue||'';
+   const index=value.indexOf(mark.text);
+   if(index<0)continue;
+   const fragment=document.createDocumentFragment();
+   if(index)fragment.append(document.createTextNode(value.slice(0,index)));
+   const span=document.createElement('span');
+   span.className=mark.className||'reader-highlight hl-sun';
+   span.textContent=mark.text;
+   fragment.append(span);
+   if(index+mark.text.length<value.length)fragment.append(document.createTextNode(value.slice(index+mark.text.length)));
+   node.parentNode.replaceChild(fragment,node);
+   break;
+  }
+ });
+ return latest.innerHTML;
+}
+
 function parseSections(markup){
  const template=document.createElement('template');
  template.innerHTML=markup;
@@ -4476,7 +4512,10 @@ function select(i){
  $('sectionLabel').textContent='Chapter '+(x.chapterIndex+1)+' · '+x.sectionNumber+'. '+x.section;
  $('chapterTitle').textContent=x.title;
  $('chapterIntro').textContent='';
- article.innerHTML=savedHighlights[x.id]||x.body;
+ const savedMarkup=savedHighlights[x.id];
+ const headingMarkup=restoreHeadingMarkup(savedMarkup,x.body);
+ if(savedMarkup&&headingMarkup!==savedMarkup){savedHighlights[x.id]=headingMarkup;persistHighlights()}
+ article.innerHTML=headingMarkup;
  $('completeText').textContent='Mark this heading complete when you have finished revising it. Progress is saved in this browser.';
  $('markDone').disabled=false;
  $('count').textContent='Heading '+(active+1)+' of '+lessons.length;
