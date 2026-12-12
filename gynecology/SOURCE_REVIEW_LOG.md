@@ -24,6 +24,15 @@ A user-supplied text extraction file now provides readable content corresponding
 - Compared these topics with the existing `chapter14-source` notes. Existing notes already cover the main extracted sections; added smoking and diabetes mellitus to the stress-incontinence risk factors.
 - The supplied extraction cuts off during the stress-incontinence section on printed page 142. Do not mark the rest of Chapter 14 as source-reviewed until pages 143–145 are supplied.
 
+### Chapter 14 — additional supplied extract detail (13 December 2026)
+
+The latest user message re-supplied the Chapter 14 extract from the opening definitions through the end of the colposuspension subsection. It confirms the already-reviewed printed-page 139–142 material and gives a more complete transcription of stress-incontinence management. The existing notes were compared against it again.
+
+- The website already matches the definitions, micturition physiology/innervation, basic investigations, imaging, urodynamic indications, cystometry values, urodynamic patterns, stress-incontinence definition/mechanism, risk factors, presentation/diagnosis, conservative measures and colposuspension details.
+- The extract explicitly lists four surgical options: mid-urethral tape, colposuspension, peri-urethral injection bulking agents and **“vaginal cone pressures”**. That final phrase is retained verbatim in the website with a note that its intended meaning is unclear in the supplied transcription; it has not been silently corrected or reinterpreted.
+- The extract still ends after colposuspension complications. It does **not** provide the remainder of Chapter 14, including the subsequent mid-urethral tape, peri-urethral injection, detrusor overactivity and overflow-incontinence material already present in the website template. Those website sections must remain unverified against this supplied extract until the missing source pages are provided.
+- Printed pages 143–145 remain outstanding. The latest extract does not extend the source-review boundary beyond printed page 142.
+
 ## Pages visually accessible so far
 
 | PDF page | Printed page | What is visible | Review status |
