@@ -204,22 +204,7 @@ details[open]>summary .tree-chevron{transform:rotate(45deg);margin-top:3px}
 .hl-rose{background:linear-gradient(transparent 53%,rgba(233,183,189,.50) 53%);border-bottom:1px solid rgba(177,99,111,.5)}
 .hl-lilac{background:linear-gradient(transparent 53%,rgba(201,188,232,.55) 53%);border-bottom:1px solid rgba(126,104,174,.5)}
 
-/* Navigation visibility and heading-by-heading controls */
-@media(min-width:851px){
- .layout{display:grid!important;grid-template-columns:310px minmax(0,1fr)!important;align-items:start}
- .side{position:sticky!important;inset:auto!important;top:68px!important;transform:none!important;width:auto!important;height:calc(100vh - 68px)!important;min-height:0!important;max-height:calc(100vh - 68px);overflow:auto;z-index:10;box-shadow:none!important}
- .side-close{display:none}
- .drawer-backdrop{display:none!important}
- .main{max-width:none!important}
- .menu-btn{display:none!important}
-}
-@media(max-width:850px){
- .menu-btn{min-width:42px!important;width:auto!important;padding:0 11px!important;font-size:12px!important;font-weight:750;gap:6px}
- .menu-btn::after{content:'Chapters'}
- .side{position:fixed!important;inset:0 auto 0 0!important;width:min(360px,92vw)!important;height:100dvh!important;max-height:100dvh!important;transform:translateX(-105%)!important;z-index:50!important}
- .side.open{transform:translateX(0)!important}
- .drawer-backdrop{display:block!important}
-}
+/* Sidebar uses the responsive drawer rules below at every screen width. */
 .chapter-group>summary,.section-group>summary{cursor:pointer;list-style:none}
 .chapter-group>summary::-webkit-details-marker,.section-group>summary::-webkit-details-marker{display:none}
 .chapter-group[open]>.chapter-group-content{display:block}
@@ -236,9 +221,9 @@ details[open]>summary .tree-chevron{transform:rotate(45deg);margin-top:3px}
 
 /* Navigation drawer — mirrors the Community Medicine reading layout */
 .layout{display:block;min-height:calc(100vh - 66px)}
-.side{position:fixed;z-index:40;inset:0 auto 0 0;width:min(360px,92vw);height:100vh;min-height:100vh;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-right:1px solid var(--line);padding:24px 17px;transform:translateX(-105%);transition:transform .24s ease;box-shadow:var(--shadow)}
+.side{position:fixed;z-index:50;inset:0 auto 0 0;width:min(360px,92vw);height:100vh;min-height:100vh;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-right:1px solid var(--line);padding:24px 17px;transform:translateX(-105%);transition:transform .24s ease;box-shadow:var(--shadow)}
 .side.open{transform:translateX(0)}
-.drawer-backdrop{position:fixed;z-index:30;inset:0;background:rgba(8,14,10,.42);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+.drawer-backdrop{position:fixed;z-index:45;inset:0;background:rgba(8,14,10,.42);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
 .drawer-backdrop.open{opacity:1;visibility:visible}
 body.drawer-open{overflow:hidden}
 .side-head{position:sticky;top:-24px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 0 14px;margin:0 0 14px;background:var(--paper)}
@@ -4416,13 +4401,16 @@ function closeNav(){setDrawer(false)}
 function openNav(){setDrawer(true)}
 menu.onclick=()=>setDrawer(!sidebar.classList.contains('open'));
 // Delegate the close action from the sidebar in capture phase so clicks on the SVG/X itself are handled reliably.
-sidebar.addEventListener('click',e=>{
- const closeButton=e.target.closest('#sideClose');
- if(!closeButton)return;
+const closeButton=$('sideClose');
+function handleDrawerClose(e){
  e.preventDefault();
  e.stopPropagation();
  setDrawer(false);
-},true);
+}
+closeButton.addEventListener('click',handleDrawerClose);
+closeButton.addEventListener('pointerup',e=>{
+ if(e.pointerType==='touch')handleDrawerClose(e);
+});
 backdrop.onclick=()=>setDrawer(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setDrawer(false)});
 const article=$('article'),sourceMarkup=article.innerHTML;
@@ -4536,7 +4524,7 @@ function renderNav(){
   const matched=chapterLessons.filter(x=>!q||(chapter[0]+' '+x.section+' '+x.title+' '+x.body.replace(/<[^>]*>/g,' ')).toLowerCase().includes(q));
   if(q&&!matched.length&&(!chapter[3]||!chapter[0].toLowerCase().includes(q)))return;
   shown++;
-  const wrap=document.createElement('details');wrap.className='chapter-group';wrap.open=chapter[3]&&(!q||matched.length>0);
+  const wrap=document.createElement('details');wrap.className='chapter-group';wrap.open=!!q&&matched.length>0;
   const summary=document.createElement('summary');
   const chevron=document.createElement('span');chevron.className='tree-chevron';
   const num=document.createElement('span');num.className='tree-section-number';num.textContent=String(ci+1).padStart(2,'0');
@@ -4551,7 +4539,7 @@ function renderNav(){
     const sectionLessons=chapterLessons.filter(x=>x.sectionNumber===section.number&&x.section===section.title);
     const matches=sectionLessons.filter(x=>!q||(x.section+' '+x.title+' '+x.body.replace(/<[^>]*>/g,' ')).toLowerCase().includes(q));
     if(q&&!matches.length)return;
-    const group=document.createElement('details');group.className='section-group';group.open=!!q||!!(selected&&sectionLessons.some(x=>x.id===selected.id));
+    const group=document.createElement('details');group.className='section-group';group.open=!!q&&matches.length>0;
     const head=document.createElement('summary');head.className='section-summary';
     const arrow=document.createElement('span');arrow.className='tree-chevron';
     const label=document.createElement('span');label.className='section-name';label.textContent=section.number+'. '+section.title;
