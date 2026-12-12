@@ -785,7 +785,7 @@ const lessons = [
 {"block":"L","chapter":"22 · Social Security and Health Insurance","title":"Health Insurance: Definition, Role and Coverage","lo":"Community Medicine LOs E41–E42","intro":"The source defines health insurance and lists its role, benefits and covered population.","body":"<ul><li><strong>Definition:</strong> a scheme funded by employer and employee contributions to provide medical care.</li><li><strong>Role:</strong> provides cash and medical benefits for sickness, maternity and work-related injury.</li><li><strong>Benefit:</strong> pension for dependants if the worker dies of an occupational injury.</li><li><strong>Coverage:</strong> industrial workers and their families.</li></ul>"},
 {"block":"L","chapter":"22 · Social Security and Health Insurance","title":"Health Insurance in Pakistan: PESSI Coverage and Facilities","lo":"Community Medicine LOs E41–E42","intro":"The source gives the PESSI medical coverage available to insured workers and their families, plus the types of facilities provided.","body":"<h2>Health insurance in Pakistan</h2><ul><li><strong>PESSI:</strong> Free medical treatment for the insured worker, wife, children and parents.</li><li><strong>Facilities:</strong> Medical aid posts, social security dispensaries, small hospitals and specialised hospitals.</li></ul>"},
 {"block":"L","chapter":"22 · Social Security and Health Insurance","title":"Topic 22 · High-Yield MCQ Review","lo":"Community Medicine LOs E41–E42","intro":"All 9 social-security and health-insurance MCQ pointers from the source, with their examination tags retained.","body":"<ol><li><strong>Health for All benchmark:</strong> Historical WHO health expenditure target was 5% of GNP. <span class='tag'>KMU</span></li><li><strong>Basic Health Unit coverage:</strong> Target service radius of 5–10 km. <span class='tag'>KMU</span></li><li><strong>Community needs assessment:</strong> Identifies service gaps and priorities using community data. <span class='tag'>SMC 2024</span></li><li><strong>Needs-assessment sequence:</strong> Collect data, identify priorities, then develop and implement interventions. <span class='tag'>SMC 2024</span></li><li><strong>Primary purpose of social security:</strong> Provide retirement, survivor and disability insurance benefits. <span class='tag'>NWSM 2023</span></li><li><strong>Efficiency:</strong> Compares programme outputs with resources used, including staff, money and materials. <span class='tag'>KMU</span></li><li><strong>Disability (Social Security Administration):</strong> Inability to perform any substantial gainful activity, not simply the person’s previous job. <span class='tag'>NWSM 2023</span></li><li><strong>Factors determining benefit:</strong> Earnings history, age at retirement and marital status. <span class='tag'>NWSM 2023</span></li><li><strong>EOBI:</strong> Full retirement benefits at 60 years. <span class='tag'>NWSM 2023</span></li></ol>"}
-];;;
+].filter(lesson => lesson.block === "K" || lesson.block === "L");
 const $=id=>document.getElementById(id);
 
 function readJSON(key,fallback){
@@ -1514,19 +1514,6 @@ if("ResizeObserver" in window){
  observer.observe($("paperStage"));
 }
 
-const renalLink=document.createElement("a");
-renalLink.href="renal-ii.html";
-renalLink.textContent="✦ Renal-II · 4th Year";
-renalLink.setAttribute("aria-label","Open Renal-II fourth-year MBBS study room");
-renalLink.style.cssText="position:fixed;right:18px;bottom:68px;z-index:1200;padding:11px 16px;border-radius:999px;background:#35634e;color:#fff;text-decoration:none;font:600 13px system-ui;box-shadow:0 8px 24px #1d302740";
-document.body.append(renalLink);
-
-const sketchyLink=document.createElement("a");
-sketchyLink.href="sketchy-pointers.html";
-sketchyLink.textContent="✦ Sketchy Pointers";
-sketchyLink.setAttribute("aria-label","Open Sketchy Pointers Microbiology and Pharmacology study room");
-sketchyLink.style.cssText="position:fixed;right:18px;bottom:18px;z-index:1200;padding:11px 16px;border-radius:999px;background:#6d3ca0;color:#fff;text-decoration:none;font:600 13px system-ui;box-shadow:0 8px 24px #241b3540";
-document.body.append(sketchyLink);
 render();
 
 </script>
