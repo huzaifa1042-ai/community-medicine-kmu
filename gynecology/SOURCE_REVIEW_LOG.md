@@ -47,6 +47,8 @@ The contents page in the first PDF confirms these printed page ranges:
 - Compiled the embedded JavaScript: no syntax errors.
 - Compared the visible Chapter 1 pages (printed 3–10) with the existing website outline/content. The matching sections are already present; no unsupported rewrite was made.
 - Existing notes in Chapters 13–17 have been preserved. They are populated, but their fidelity to the supplied edition remains unverified until the relevant pages can be read.
+- Re-audited all 16 chapter templates (Chapters 2–17): 602 headings, 121 tables and 51 callout boxes; no empty headings, duplicate HTML IDs or malformed named HTML entities were detected.
+- Reopened both uploaded PDFs through file search in this review round. Their extracted text still consists of the repeated CamScanner watermark; no additional readable page text was returned, so no new printed pages could be source-verified.
 
 ## Verification rule
 
