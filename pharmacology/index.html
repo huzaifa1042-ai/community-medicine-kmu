@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f4ee">
+<title>Pharmacology · Study Room</title>
+<style>
+:root{color-scheme:light;--bg:#f5f4ee;--paper:#fffefa;--ink:#202a25;--muted:#78827b;--line:#e6e8df;--green:#315d49;--soft:#e8f0e9;--gold:#b68b4a;--red:#a34f4f;--shadow:0 12px 35px rgba(30,45,35,.06)}
+[data-theme=dark]{color-scheme:dark;--bg:#151b18;--paper:#1e2722;--ink:#edf1eb;--muted:#a3afa6;--line:#344139;--green:#a6c7ae;--soft:#293a30;--gold:#d6b478;--red:#df9999;--shadow:none}[data-theme=luxe]{color-scheme:light;--bg:#f7f7f5;--paper:#fff;--ink:#243044;--muted:#788293;--line:#e7e2d8;--green:#1e6258;--soft:#f1f5f3;--gold:#b89560;--red:#a34f4f;--shadow:0 16px 42px rgba(35,46,61,.075)}[data-theme=luxe] body{font-family:ui-sans-serif,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.78;letter-spacing:.006em}[data-theme=luxe] .top{background:rgba(255,255,255,.96);box-shadow:0 3px 18px rgba(35,46,61,.035)}[data-theme=luxe] .article{font-family:ui-sans-serif,"Segoe UI",system-ui,sans-serif}
+[data-theme=neon]{color-scheme:dark;--bg:#070812;--paper:#101326;--ink:#f1efff;--muted:#a6a5c7;--line:#29284b;--green:#56e7ff;--soft:#1a1b3a;--gold:#ffd66b;--red:#ff8caa;--shadow:0 14px 42px rgba(0,0,0,.42)}
+[data-theme=neon] .top,[data-theme=neon] .side,[data-theme=neon] .toolbar{background:#0b0d1b;border-color:#29284b}
+[data-theme=neon] .overview,[data-theme=neon] .article figure,[data-theme=neon] .article .call,[data-theme=neon] .article .memory-card,[data-theme=neon] .article .visual-aid{background:linear-gradient(145deg,#12162b,#17142b);border-color:#38345f;box-shadow:0 0 18px rgba(86,231,255,.07)}
+[data-theme=neon] .btn:hover,[data-theme=neon] .chapter.active,[data-theme=neon] .chapter:hover,[data-theme=neon] .toolbar button:hover{box-shadow:0 0 0 1px rgba(86,231,255,.45),0 0 18px rgba(86,231,255,.12)}
+[data-theme=neon] .home-icon{color:#56e7ff}
+[data-theme=neon] .meter span{background:linear-gradient(90deg,#56e7ff,#b56cff,#ffd66b)}
+[data-theme=neon] .article h2{border-color:#38345f}
+[data-theme=neon] .article strong,[data-theme=neon] .article h3{color:#7beaff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.top{height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4vw;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:20}.top-left{display:flex;align-items:center;gap:12px;min-width:0}.back{color:var(--green);font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}.home-icon{width:36px;height:36px;flex:0 0 36px;display:flex;align-items:center;justify-content:center;padding:0;line-height:0;vertical-align:middle;border:1px solid var(--line);border-radius:9px;background:var(--paper)}.home-icon svg{width:19px;height:19px;display:block;flex:none;margin:0}.brand{min-width:0}.brand strong{display:block;font:600 18px Georgia,serif}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}.top-actions{display:flex;gap:7px}.btn{border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);padding:8px 11px;cursor:pointer;font-size:12px}.btn:hover{background:var(--soft)}.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.layout{display:grid;grid-template-columns:310px minmax(0,1fr);min-height:calc(100vh - 66px)}.side{position:sticky;top:66px;height:calc(100vh - 66px);border-right:1px solid var(--line);background:var(--paper);padding:20px 14px;overflow:auto}.side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 14px}.side h2{font:600 19px Georgia,serif;margin:0}.muted{font-size:11px;color:var(--muted)}.overview{padding:11px 12px;margin:0 2px 14px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--soft) 35%,var(--paper))}.overview-line{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px}.overview-line strong{color:var(--green)}.meter{height:4px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:7px}.meter span{display:block;height:100%;background:var(--green);width:0;transition:width .2s}.search{display:flex;align-items:center;gap:8px;height:39px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}.search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:11px}.search-status{min-height:19px;padding:5px 4px 2px;color:var(--muted);font-size:10px}.section-label{font-size:10px;font-weight:800;letter-spacing:.13em;color:var(--green);text-transform:uppercase;margin:13px 5px 7px}.chapter{display:flex;align-items:flex-start;gap:9px;width:100%;padding:9px;border:0;border-radius:9px;background:transparent;color:var(--ink);text-align:left;cursor:pointer;font-size:11px;line-height:1.4}.chapter:hover,.chapter.active{background:var(--soft);color:var(--green)}.chapter.locked{opacity:.58}.num{display:grid;place-items:center;flex:0 0 24px;height:24px;border:1px solid var(--line);border-radius:7px;color:var(--muted);font-size:10px;font-weight:750}.chapter.active .num{border-color:var(--green);color:var(--green)}.chapter-text{flex:1;min-width:0}.chapter-text small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.done-mark{color:var(--green);font-weight:800}
+.main{min-width:0;padding:30px clamp(16px,3.5vw,48px) 60px;max-width:1250px;width:100%;margin:0 auto}.eyebrow{font-size:10px;letter-spacing:.16em;color:var(--green);font-weight:800;text-transform:uppercase}.main h1{font:500 clamp(27px,3.5vw,40px)/1.15 Georgia,serif;margin:9px 0}.intro{color:var(--muted);max-width:820px;font-size:12px;margin:0 0 17px}.chapter-meta{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 20px}.chip{border:1px solid var(--line);border-radius:30px;padding:5px 9px;color:var(--muted);font-size:10px}.chip.ready{color:var(--green);background:var(--soft);border-color:transparent}
+.toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:13px 0 18px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.toolbar .hint{font-size:10px;color:var(--muted);margin-right:auto}.toolbar button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 9px;font-size:10px;cursor:pointer}.toolbar button:hover{background:var(--soft)}
+.article{max-width:900px}.article h2{font:500 25px Georgia,serif;margin:30px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}.article h3{font:650 15px system-ui,sans-serif;color:var(--green);margin:22px 0 8px}.article h4{font-size:12px;margin:14px 0 5px}.article p{margin:7px 0}.article ul,.article ol{padding-left:22px;margin:7px 0 13px}.article li{padding:2px 0}.article li::marker{color:var(--green)}.article strong{font-weight:700}.article table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:12px;background:var(--paper)}.article th,.article td{padding:9px 10px;border:1px solid var(--line);text-align:left;vertical-align:top}.article th{background:var(--soft);color:var(--green);font-weight:700}.callout{padding:13px 15px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;background:var(--paper);margin:15px 0}.callout strong{display:block;margin-bottom:4px}.callout.pearl{border-left-color:var(--green)}.callout.caution{border-left-color:var(--red)}.definition{color:var(--muted);font-size:12px}.source-note{margin-top:30px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}.empty-state{padding:30px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);background:var(--paper)}.empty-state strong{display:block;color:var(--ink);font:500 22px Georgia,serif;margin-bottom:7px}.complete-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.complete-row p{margin:0;color:var(--muted);font-size:11px}.complete-row button{border:1px solid var(--green);border-radius:9px;background:var(--green);color:white;padding:9px 12px;font-size:11px;cursor:pointer}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:relative;top:auto;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px 13px}.side-head{margin-bottom:8px}.side h2{font-size:17px}.chapter-list{display:flex;gap:5px;overflow:auto;padding:2px 0 5px}.chapter{width:auto;min-width:205px;flex:0 0 auto;border:1px solid var(--line)}.section-label{display:none}.main{padding:22px 14px 42px}.top{padding:0 12px}.back{font-size:0}.back:before{content:'←';font-size:20px}.home-icon:before{content:none}.top-actions .btn{padding:7px 8px;font-size:10px}}
+@media(max-width:520px){.brand strong{font-size:15px}.brand small{font-size:8px}.article h2{font-size:22px}.article table{font-size:10px}.article th,.article td{padding:7px}.toolbar .hint{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Community Medicine visual system — shared study-room shell */
+.top{height:68px;padding:0 5vw;background:var(--bg);position:sticky;top:0;z-index:40}
+.top-left{gap:12px}
+.menu-btn{width:42px;height:42px;min-width:42px;display:grid;place-items:center;padding:0;border-radius:11px;font-size:21px;line-height:1;font-weight:500}
+.back{display:inline-flex;align-items:center;color:var(--green);font-size:11px;font-weight:750;letter-spacing:.06em;text-decoration:none;white-space:nowrap}.back:hover{color:var(--ink)}
+.brand strong{font:600 18px Georgia,serif}
+.brand small{font-size:10px;letter-spacing:.1em}
+.top-actions{align-items:center;gap:8px}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 13px;border-radius:10px;font:inherit;font-size:13px}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.layout{display:block;min-height:calc(100vh - 68px)}
+.side{position:fixed;z-index:50;inset:0 auto 0 0;width:min(360px,92vw);height:100vh;min-height:100vh;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-right:1px solid var(--line);padding:24px 17px;transform:translateX(-105%);transition:transform .24s ease;box-shadow:var(--shadow)}
+.side.open{transform:translateX(0)}
+.drawer-backdrop{position:fixed;z-index:45;inset:0;background:rgba(8,14,10,.42);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+.drawer-backdrop.open{opacity:1;visibility:visible}
+body.drawer-open{overflow:hidden}
+.side-head{position:sticky;top:-24px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 0 14px;margin:0 0 14px;background:var(--paper)}
+.side h2{font:600 22px Georgia,serif;margin:0}
+#sidebar #sideClose.side-close{display:grid!important;place-items:center!important;position:relative;z-index:100;pointer-events:auto;touch-action:manipulation;width:38px;height:38px;min-width:38px;flex:0 0 38px;padding:0!important;border:1.5px solid var(--green)!important;border-radius:11px;background:var(--soft)!important;color:var(--green)!important;font-size:0!important;line-height:1;cursor:pointer;opacity:1!important;visibility:visible!important}
+#sidebar #sideClose.side-close:hover{background:var(--green)!important;color:#fff!important}
+#sidebar #sideClose.side-close svg{display:block;width:19px;height:19px;stroke:currentColor;}
+.overview{padding:12px 13px;margin:3px 0 14px;border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--soft) 36%,var(--paper))}
+.overview-line{font-size:11px}
+.meter{height:5px;margin-top:8px}
+.search{height:42px;border-radius:11px;padding:0 10px;background:var(--bg)}
+.search input{font-size:12px}
+.search-status{min-height:18px;margin:7px 3px 3px;padding:0;font-size:10px}
+.section-label{margin:14px 5px 7px;font-size:11px;letter-spacing:.13em}
+.chapter-list{position:relative;display:block;margin:5px 0 0 14px;padding:3px 0 8px 13px;border-left:1px solid var(--line);overflow:visible}
+.chapter{position:relative;display:flex;align-items:flex-start;gap:8px;width:100%;padding:7px 8px;margin:2px 0;border:0;border-radius:8px;font-size:11px;line-height:1.4}
+.chapter:before{content:"";position:absolute;left:-14px;top:15px;width:13px;border-top:1px solid var(--line)}
+.chapter:hover,.chapter.active{background:var(--soft);color:var(--green)}
+.chapter.active{font-weight:700;box-shadow:inset 2px 0 0 var(--green)}
+.chapter.locked{opacity:.58}
+.num{display:grid;place-items:center;flex:0 0 23px;height:23px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--muted);font-size:10px}
+.chapter.active .num{border-color:color-mix(in srgb,var(--green) 35%,var(--line));color:var(--green)}
+.chapter-text{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.chapter-text small{font-size:9.5px;line-height:1.2}
+.done-mark{flex:0 0 auto}
+.main{min-width:0;width:min(900px,calc(100% - 42px));max-width:900px;margin:46px auto 70px;padding:0}
+.eyebrow{font-size:11px;letter-spacing:.15em}
+.main h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}
+.intro{font-size:15px;line-height:1.65;margin:0 0 24px;max-width:760px}
+.chapter-meta{gap:8px;margin-bottom:18px}
+.chip{font-size:11px;padding:4px 9px}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:0;border:0;border-radius:0;background:transparent}
+.toolbar .hint{font-size:11px;margin-right:auto}
+.toolbar button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;border-radius:10px;font:600 12px system-ui,sans-serif;cursor:pointer}
+.toolbar button:hover{background:var(--soft);border-color:color-mix(in srgb,var(--green) 30%,var(--line))}
+.article{max-width:none;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,40px);min-height:310px;box-shadow:var(--shadow);font-size:15px;line-height:1.75;letter-spacing:.005em}
+.article h2{position:relative;font:600 clamp(21px,2.5vw,24px)/1.25 Georgia,serif;color:var(--ink);margin:30px 0 14px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.article h2:first-child{margin-top:0}
+.article h2:after{content:"";position:absolute;left:0;bottom:-1px;width:48px;height:2px;background:var(--green);border-radius:3px}
+.article h3{font:650 17px/1.35 system-ui,sans-serif;color:var(--green);margin:23px 0 8px}
+.article h4{font:650 14px/1.4 system-ui,sans-serif;color:var(--muted);letter-spacing:.045em;text-transform:uppercase;margin:18px 0 6px}
+.article p{font-size:15px;line-height:1.78;margin:11px 0;color:var(--ink);max-width:78ch}
+.article ul,.article ol{padding-left:24px;margin:11px 0 17px}
+.article li{font-size:14.5px;line-height:1.72;padding-left:3px;margin:8px 0}
+.article li::marker{color:var(--green);font-weight:700}
+.article ul ul,.article ol ol,.article ul ol,.article ol ul{margin:5px 0 8px;padding-left:21px}
+.article ul ul li,.article ol ul li{font-size:14px;color:var(--muted);margin:3px 0}
+.article ul ul li::marker{color:var(--gold)}
+.article strong{color:var(--green);font-weight:650}
+.article table{width:100%;border-collapse:separate;border-spacing:0;display:block;overflow:auto;font-size:13px;line-height:1.55;margin:17px 0 20px;border:1px solid var(--line);border-radius:11px}
+.article td,.article th{padding:10px 12px;border:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top;min-width:115px}
+.article tr:last-child td{border-bottom:0}
+.article td:last-child,.article th:last-child{border-right:0}
+.article th{background:var(--soft);color:var(--green);font-size:11px;letter-spacing:.045em;text-transform:uppercase;font-weight:750}
+.article tr:nth-child(even) td{background:color-mix(in srgb,var(--soft) 28%,var(--paper))}
+.callout{background:var(--soft);border:1px solid color-mix(in srgb,var(--green) 15%,var(--line));border-left:3px solid var(--green);padding:13px 16px;margin:19px 0;border-radius:0 10px 10px 0;font-size:14px;line-height:1.7}
+.callout strong{color:var(--green)}
+.callout.pearl{border-left-color:var(--green)}
+.callout.caution{border-left-color:var(--red)}
+.source-note{font-size:10px;line-height:1.6}
+.complete-row{margin-top:18px}
+.drawer-backdrop{display:block}
+@media(max-width:760px){
+ .top{padding:0 16px}
+ .main{width:calc(100% - 32px);margin:29px auto 45px}
+ .side{padding:19px 15px}
+ .chapter-list{margin-top:4px}
+ .article{padding:21px 18px;font-size:14.5px}
+ .article h2{font-size:21px;margin-top:25px}
+ .article h3{font-size:16px;margin-top:20px}
+ .article p{font-size:14.5px}
+ .article li{font-size:14px}
+ .article td,.article th{padding:9px 10px}
+ .intro{font-size:14px}
+}
+@media(max-width:520px){.top-actions{gap:6px}.top-actions .btn{padding:8px 9px;font-size:11px}.main h1{font-size:31px}}
+@media(prefers-reduced-motion:reduce){.side,.drawer-backdrop,.meter span{transition:none}}
+
+
+/* Hierarchical chapter → section → focused topic navigation */
+.section-group{position:relative;margin:4px 0 5px 14px;padding-left:10px;border-left:1px solid var(--line)}
+.section-summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:8px 7px;border-radius:8px;color:var(--green);background:color-mix(in srgb,var(--soft) 45%,var(--paper));font-size:10.5px;font-weight:750;line-height:1.35}
+.section-summary::-webkit-details-marker{display:none}
+.section-summary:hover{background:var(--soft)}
+.section-summary .tree-chevron{width:6px;height:6px;flex:0 0 6px}
+.section-name{flex:1;min-width:0}
+.section-count{flex:0 0 auto;color:var(--muted);font-size:9px;font-variant-numeric:tabular-nums}
+.section-group .lesson-list{margin:3px 0 6px 13px;padding-left:12px}
+.planned-note{margin:7px 10px 10px 45px;padding:8px 10px;border-left:1px solid var(--line);color:var(--muted);font-size:10px;line-height:1.5}
+.eyebrow{max-width:100%;line-height:1.5}
+.article{min-height:260px}
+@media(max-width:760px){.section-summary{font-size:10px}.planned-note{margin-left:35px}}
+
+
+.lesson-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 35px}
+.lesson-nav .btn:disabled{opacity:.35;cursor:not-allowed}
+.lesson-nav #count{font-variant-numeric:tabular-nums;text-align:center}
+@media(max-width:520px){.lesson-nav .btn{padding:8px 9px;font-size:11px}}
+
+
+/* Clear, readable nested lesson links in the chapter drawer */
+.chapter-group{margin:5px 0 9px}
+.chapter-group>summary{display:flex;align-items:flex-start;gap:10px;list-style:none;padding:10px 9px;border:1px solid var(--line);border-radius:11px;background:var(--paper);cursor:pointer}
+.chapter-group>summary::-webkit-details-marker{display:none}
+.chapter-group>summary:hover,.chapter-group[open]>summary{background:var(--soft);border-color:color-mix(in srgb,var(--green) 22%,var(--line))}
+.tree-chevron{display:inline-block;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .16s ease;flex:0 0 7px;margin:5px 2px 0 0}
+details[open]>summary .tree-chevron{transform:rotate(45deg);margin-top:3px}
+.tree-section-number{display:grid;place-items:center;flex:0 0 27px;height:27px;border:1px solid var(--line);border-radius:8px;color:var(--green);font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.tree-section-main{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.tree-section-name{font-size:12px;line-height:1.4;font-weight:700;color:var(--ink)}
+.tree-section-meta{font-size:10px;line-height:1.35;color:var(--muted)}
+.section-group{margin:7px 0 8px 15px;padding-left:10px}
+.section-summary{padding:9px 8px;font-size:11px;line-height:1.45;border:1px solid transparent}
+.section-summary:hover{border-color:var(--line)}
+.section-count{font-size:10px;font-weight:650}
+.lesson-list{display:flex;flex-direction:column;gap:3px;margin:5px 0 8px 12px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.item{display:flex;align-items:flex-start;gap:9px;width:100%;padding:8px 9px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--ink);text-align:left;cursor:pointer;font:500 12px/1.45 system-ui,sans-serif}
+.item:hover{background:var(--soft);border-color:var(--line)}
+.item.active{background:var(--soft);border-color:color-mix(in srgb,var(--green) 30%,var(--line));color:var(--green);font-weight:700;box-shadow:inset 2px 0 0 var(--green)}
+.item.done .tree-item-title{color:var(--muted)}
+.tree-item-index{display:grid;place-items:center;flex:0 0 21px;min-height:21px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:9px;font-weight:750;font-variant-numeric:tabular-nums}
+.item.active .tree-item-index{border-color:var(--green);color:var(--green)}
+.tree-item-title{flex:1;min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){.item{font-size:11.5px;padding:8px}.tree-section-name{font-size:11.5px}}
+
+
+.study-figure{margin:22px 0 25px;padding:16px 14px 12px;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:0 5px 18px rgba(35,50,35,.045)}
+.study-figure svg{display:block;width:100%;height:auto;max-height:310px;overflow:visible}
+.study-figure figcaption{margin-top:10px;text-align:center;color:var(--muted);font-size:11px;line-height:1.5}
+.diagram-node{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.diagram-highlight{fill:color-mix(in srgb,var(--green) 13%,var(--paper));stroke:var(--green);stroke-width:1.8}
+.diagram-organ{fill:none;stroke:var(--green);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.diagram-inner{fill:color-mix(in srgb,var(--green) 16%,var(--paper));stroke:var(--green);stroke-width:2}
+.diagram-line{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.diagram-highlight-line{fill:none;stroke:var(--green);stroke-width:5;stroke-linecap:round}
+.diagram-dot{fill:var(--green);stroke:var(--paper);stroke-width:3}
+.diagram-strong{fill:var(--ink);font:700 15px system-ui,sans-serif}
+.diagram-small{fill:var(--muted);font:500 11px system-ui,sans-serif}
+#article .study-figure+*{margin-top:8px}
+@media(max-width:600px){.study-figure{padding:10px 7px}.study-figure figcaption{font-size:10px}}
+
+
+.study-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 8px}
+.tool-hint{font-size:10px;color:var(--muted);margin-right:auto}
+.tool-btn,.pen-action{border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:7px 10px;font-size:11px;cursor:pointer}
+.tool-btn.active{background:var(--soft);border-color:var(--green);color:var(--green)}
+.tool-panel{margin:7px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tool-panel[hidden],.tool-caption[hidden]{display:none}
+.tool-caption{font-size:10px;color:var(--muted);margin:4px 0 8px}
+.swatch{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);cursor:pointer}
+.swatch[aria-pressed=true]{outline:2px solid var(--green);outline-offset:2px}
+.swatch[data-highlight=sun]{background:#f0d98a}.swatch[data-highlight=sage]{background:#a9cbb7}.swatch[data-highlight=rose]{background:#e9b7bd}.swatch[data-highlight=lilac]{background:#c9bce8}
+.swatch[data-pen=ink]{background:#315d49}.swatch[data-pen=blue]{background:#477cb8}.swatch[data-pen=berry]{background:#a85d73}.swatch[data-pen=charcoal]{background:#4a514d}
+.pen-size{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}.pen-size input{width:90px;accent-color:var(--green)}
+.pen-action.danger{color:#a34444}
+.paper-stage{position:relative}
+.pen-canvas{position:absolute;z-index:5;top:0;left:0;display:block;pointer-events:none;touch-action:none}
+.pen-canvas.drawing{pointer-events:auto;cursor:crosshair}
+.pen-canvas.erasing{pointer-events:auto;cursor:cell}
+.reader-highlight{border-radius:2px;padding:0 .025em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hl-sun{background:linear-gradient(transparent 53%,rgba(240,217,138,.50) 53%);border-bottom:1px solid rgba(184,143,54,.64)}
+.hl-sage{background:linear-gradient(transparent 53%,rgba(169,203,183,.52) 53%);border-bottom:1px solid rgba(74,133,97,.56)}
+.hl-rose{background:linear-gradient(transparent 53%,rgba(233,183,189,.50) 53%);border-bottom:1px solid rgba(177,99,111,.5)}
+.hl-lilac{background:linear-gradient(transparent 53%,rgba(201,188,232,.55) 53%);border-bottom:1px solid rgba(126,104,174,.5)}
+
+/* Sidebar uses the responsive drawer rules below at every screen width. */
+.chapter-group>summary,.section-group>summary{cursor:pointer;list-style:none}
+.chapter-group>summary::-webkit-details-marker,.section-group>summary::-webkit-details-marker{display:none}
+.chapter-group[open]>.chapter-group-content{display:block}
+
+/* Compact study toolbar, matching the Community Medicine header */
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
+.top-actions .study-tools{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;margin:0;padding:4px;border:1px solid var(--line);border-radius:11px;background:var(--paper);box-shadow:var(--shadow)}
+.top-actions .tool-btn{width:32px;height:32px;display:grid;place-items:center;flex:0 0 32px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer}
+.top-actions .tool-btn svg{width:17px;height:17px;display:block}
+.top-actions .tool-btn:hover,.top-actions .tool-btn.active{background:var(--soft);border-color:color-mix(in srgb,var(--green) 35%,var(--line));color:var(--green)}
+.top-actions .btn{white-space:nowrap}
+@media(max-width:600px){.top{gap:6px}.top-actions{gap:4px}.top-actions .study-tools{gap:2px;padding:2px}.top-actions .tool-btn{width:28px;height:28px;flex-basis:28px}.top-actions .tool-btn svg{width:15px;height:15px}.top-actions .btn{padding:7px 8px;font-size:10px}.brand small{display:none}}
+
+
+/* Navigation drawer — mirrors the Community Medicine reading layout */
+.layout{display:block;min-height:calc(100vh - 66px)}
+.side{position:fixed;z-index:50;inset:0 auto 0 0;width:min(360px,92vw);height:100vh;min-height:100vh;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-right:1px solid var(--line);padding:24px 17px;transform:translateX(-105%);transition:transform .24s ease;box-shadow:var(--shadow)}
+.side.open{transform:translateX(0)}
+.drawer-backdrop{position:fixed;z-index:45;inset:0;background:rgba(8,14,10,.42);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+.drawer-backdrop.open{opacity:1;visibility:visible}
+body.drawer-open{overflow:hidden}
+.side-head{position:sticky;top:-24px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 0 14px;margin:0 0 14px;background:var(--paper)}
+.side-close{width:34px;height:34px;flex:0 0 34px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
+.side-close:hover{background:var(--soft);color:var(--green)}
+@media(prefers-reduced-motion:reduce){.side,.drawer-backdrop{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-left"><button class="btn menu-btn" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">☰</button><a class="back home-icon" href="../study/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.7 8.5-7 8.5 7M5.5 9.4v10h13v-10M9.5 19.4v-6h5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="brand"><strong>Pharmacology</strong><small>Sketchy Ultimate · Blocks J, K &amp; L</small></div></div><div class="top-actions"><div class="study-tools" aria-label="Study tools"><button class="tool-btn" id="highlightToggle" type="button" aria-pressed="false" aria-label="Highlighter" title="Highlighter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 9.8-9.8 4 4L8 20H4v-4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m12.5 7.5 4 4M4 20h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><button class="tool-btn" id="penToggle" type="button" aria-pressed="false" aria-label="Pen" title="Pen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4.2-.9L19 8.3 15.7 5 4.9 15.8 4 20Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m13.8 6.9 3.3 3.3M4 20h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><button class="tool-btn" id="eraserToggle" type="button" aria-pressed="false" aria-label="Eraser" title="Eraser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7.2 5.5 11.3 11.3-3.8 3.8H9.2l-5-5a2 2 0 0 1 0-2.8l5.8-5.8a2 2 0 0 1 2.8 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.5 18.5 7.1-7.1M14.7 20.6h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><button class="tool-btn" id="print" type="button" aria-label="Print notes" title="Print notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M17 11h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><button class="btn" id="full" type="button" aria-label="Fullscreen" title="Fullscreen">⛶</button><button class="btn" id="theme" type="button">☾ Theme</button></div></header>
+<div class="layout">
+<aside class="side" id="sidebar" aria-label="Study navigation"><div class="side-head"><div><h2>The Study Room</h2><div class="muted">KMU · Pharmacology</div></div><button class="side-close" id="sideClose" type="button" aria-label="Close navigation" title="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="overview"><div class="overview-line"><span id="doneText">0 topics completed</span><strong id="donePct">0%</strong></div><div class="meter"><span id="doneBar"></span></div></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Find a drug class or topic…" aria-label="Find a chapter"></label><div class="search-status" id="searchStatus" aria-live="polite">3 blocks · Loading topics…</div><div class="section-label">Pharmacology · Blocks J, K &amp; L</div><nav class="chapter-list" id="chapters" aria-label="Pharmacology blocks"></nav></aside><div class="drawer-backdrop" id="drawerBackdrop"></div>
+<main class="main"><div class="eyebrow" id="sectionLabel">1 · Parkinson's disease</div><h1 id="chapterTitle">Pharmacology study notes</h1><p class="intro" id="chapterIntro"></p>
+
+<div class="tool-panel" id="highlightPanel" hidden><span class="tool-caption">Choose a colour, then select text in the notes.</span>
+ <button class="swatch" data-highlight="sun" aria-label="Yellow" aria-pressed="true"></button><button class="swatch" data-highlight="sage" aria-label="Green" aria-pressed="false"></button><button class="swatch" data-highlight="rose" aria-label="Rose" aria-pressed="false"></button><button class="swatch" data-highlight="lilac" aria-label="Lilac" aria-pressed="false"></button>
+</div>
+<div class="tool-panel" id="penPanel" hidden><span class="tool-caption">Draw on the notes. Marks are saved for this topic.</span>
+ <button class="swatch" data-pen="ink" aria-label="Green pen" aria-pressed="true"></button><button class="swatch" data-pen="blue" aria-label="Blue pen" aria-pressed="false"></button><button class="swatch" data-pen="berry" aria-label="Berry pen" aria-pressed="false"></button><button class="swatch" data-pen="charcoal" aria-label="Charcoal pen" aria-pressed="false"></button>
+ <label class="pen-size">Size <input id="penSize" type="range" min="1" max="7" value="2.5" step=".5"><span id="penSizeValue">2.5</span></label>
+ <button class="pen-action" id="undoPen" type="button">Undo</button><button class="pen-action" id="clearPen" type="button">Clear marks</button>
+</div>
+<div class="tool-panel" id="eraserPanel" hidden><span class="tool-caption">Erase a mark by drawing over it.</span><button class="pen-action danger" id="clearPageAnnotations" type="button">Clear all annotations on this topic</button></div>
+<p class="tool-caption" id="storageStatus" role="status" aria-live="polite" hidden></p>
+<div class="paper-stage" id="paperStage">
+<article class="article" id="article">
+<h2>1. Drugs for Parkinson's disease</h2>
+<h3>Pathophysiology and treatment principle</h3>
+<ul>
+<li>Degeneration of dopaminergic neurons in the substantia nigra pars compacta causes reduced dopamine in the basal ganglia.</li>
+<li>The resulting imbalance is characterised by reduced dopaminergic activity and relative excess cholinergic activity.</li>
+<li>Treatment aims to increase dopaminergic activity or reduce central cholinergic activity.</li>
+</ul>
+<h3>Classification of antiparkinsonian drugs</h3>
+<table><thead><tr><th>Class</th><th>Drugs</th></tr></thead><tbody>
+<tr><td>Dopamine precursor</td><td>Levodopa combined with carbidopa or benserazide.</td></tr>
+<tr><td>Dopamine agonists</td><td>Bromocriptine, pramipexole, ropinirole, rotigotine and apomorphine.</td></tr>
+<tr><td>MAO-B inhibitors</td><td>Selegiline and rasagiline.</td></tr>
+<tr><td>COMT inhibitors</td><td>Entacapone and tolcapone.</td></tr>
+<tr><td>Other dopaminergic drug</td><td>Amantadine.</td></tr>
+<tr><td>Central anticholinergics</td><td>Benztropine and trihexyphenidyl.</td></tr>
+</tbody></table>
+<h3>Levodopa and peripheral decarboxylase inhibitors</h3>
+<p><strong>Levodopa</strong> is a dopamine precursor and remains the most effective symptomatic treatment for Parkinson's motor features, particularly bradykinesia and rigidity.</p>
+<ul>
+<li>Levodopa is absorbed from the small intestine and competes with dietary amino acids for absorption and transport.</li>
+<li>It crosses the blood–brain barrier through an amino-acid transport system and is converted to dopamine by dopa decarboxylase.</li>
+<li>Carbidopa and benserazide inhibit peripheral dopa decarboxylase and do not cross the blood–brain barrier.</li>
+<li>Combining levodopa with carbidopa/benserazide reduces peripheral dopamine formation, increases levodopa reaching the CNS and reduces peripheral nausea, vomiting and cardiovascular adverse effects.</li>
+<li>These combinations do not prevent central adverse effects such as dyskinesias, hallucinations or psychosis.</li>
+</ul>
+<div class="callout pearl"><strong>High-yield distinction</strong>Carbidopa acts peripherally; it does not inhibit conversion of levodopa to dopamine inside the brain.</div>
+<h3>Levodopa adverse effects and interactions</h3>
+<ul>
+<li><strong>Motor:</strong> dyskinesias and motor fluctuations.</li>
+<li><strong>Psychiatric:</strong> hallucinations, confusion and psychosis.</li>
+<li><strong>Cardiovascular:</strong> postural hypotension and arrhythmias, particularly from peripheral dopamine formation.</li>
+<li><strong>Gastrointestinal:</strong> nausea and vomiting.</li>
+<li><strong>Pyridoxine (vitamin B6):</strong> can increase peripheral levodopa decarboxylation when levodopa is given without a peripheral decarboxylase inhibitor.</li>
+<li>High-protein meals may reduce levodopa absorption or transport into the brain because amino acids compete with it.</li>
+</ul>
+<h3>Motor response fluctuations</h3>
+<table><thead><tr><th>Phenomenon</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Wearing-off</td><td>The clinical benefit becomes shorter and symptoms return before the next scheduled dose.</td></tr>
+<tr><td>On–off phenomenon</td><td>Unpredictable switching between mobility (ON) and severe akinesia (OFF), not consistently related to dose timing.</td></tr>
+<tr><td>Dyskinesia</td><td>Involuntary movements associated with dopaminergic treatment, often at peak levodopa effect.</td></tr>
+</tbody></table>
+<h3>Dopamine agonists</h3>
+<p>These drugs directly stimulate dopamine receptors and do not require conversion from levodopa.</p>
+<ul>
+<li><strong>Non-ergot:</strong> pramipexole, ropinirole, rotigotine and apomorphine.</li>
+<li><strong>Ergot-derived:</strong> bromocriptine.</li>
+<li>Pramipexole and ropinirole are used in Parkinson's disease and restless legs syndrome.</li>
+<li>Apomorphine is a potent, short-acting rescue treatment for selected severe OFF episodes and is administered subcutaneously.</li>
+<li>Bromocriptine also suppresses prolactin secretion and is used in hyperprolactinaemia.</li>
+</ul>
+<h3>Dopamine agonist adverse effects and precautions</h3>
+<ul>
+<li>Nausea, vomiting, postural hypotension, hallucinations and somnolence.</li>
+<li>Sudden sleep episodes and impulse-control disorders can occur with dopamine agonists.</li>
+<li>Ergot-derived agents such as bromocriptine can cause vasospasm and, less commonly, fibrotic complications; they are generally not preferred for routine first-line Parkinson treatment.</li>
+<li>Apomorphine commonly causes nausea; antiemetic planning is required, while avoiding dopamine-blocking antiemetics.</li>
+</ul>
+<h3>MAO-B inhibitors</h3>
+<ul>
+<li><strong>Drugs:</strong> selegiline and rasagiline.</li>
+<li><strong>MOA:</strong> inhibit monoamine oxidase-B in the CNS, reducing dopamine breakdown and increasing dopaminergic activity.</li>
+<li>May be used for symptomatic treatment or as an adjunct to levodopa to reduce OFF time.</li>
+<li>Selegiline has amphetamine-like metabolites and may cause insomnia, especially if taken late in the day.</li>
+<li>Important interactions include serotonergic drugs and certain opioids; combinations can precipitate serotonin toxicity. Check the specific drug and dose before combining.</li>
+</ul>
+<h3>COMT inhibitors</h3>
+<table><thead><tr><th>Drug</th><th>Key points</th></tr></thead><tbody>
+<tr><td>Entacapone</td><td>Predominantly peripheral COMT inhibition; used with levodopa to prolong its effect.</td></tr>
+<tr><td>Tolcapone</td><td>Peripheral and central COMT inhibition; use is limited by potentially severe hepatotoxicity and requires liver monitoring under relevant prescribing guidance.</td></tr>
+</tbody></table>
+<ul><li>They reduce levodopa metabolism and can prolong ON time.</li><li>They may increase levodopa-related dyskinesia, nausea and diarrhoea; levodopa dose adjustment may be needed.</li></ul>
+<h3>Amantadine</h3>
+<ul>
+<li>Has dopaminergic effects, including increased dopamine release, and antagonises NMDA-type glutamate receptors.</li>
+<li>Can be used for Parkinson symptoms and is particularly useful for levodopa-induced dyskinesia in selected patients.</li>
+<li>Adverse effects include confusion, hallucinations, ankle oedema and livedo reticularis (a mottled, net-like skin discoloration).</li>
+</ul>
+<h3>Central anticholinergics</h3>
+<ul>
+<li><strong>Drugs:</strong> benztropine and trihexyphenidyl.</li>
+<li><strong>MOA:</strong> central muscarinic receptor blockade reduces cholinergic activity in the striatum.</li>
+<li>May improve tremor and rigidity; they are less useful for bradykinesia and are generally avoided in older patients because of cognitive and peripheral anticholinergic adverse effects.</li>
+<li>Adverse effects: dry mouth, blurred vision, constipation, urinary retention, tachycardia and confusion.</li>
+<li>Avoid or use particular caution in narrow-angle glaucoma, urinary retention/BPH and cognitive impairment.</li>
+</ul>
+<h3>Drug-induced parkinsonism</h3>
+<ul>
+<li>May be caused by dopamine D2-receptor antagonists, including many antipsychotics and metoclopramide.</li>
+<li>Management begins with reviewing and, where clinically appropriate, reducing or replacing the causative drug.</li>
+<li>Central anticholinergics may be considered in selected cases. Levodopa is often less effective while dopamine receptors remain blocked.</li>
+</ul>
+<h3>High-yield comparison and recall</h3>
+<ul>
+<li>Levodopa supplies the dopamine precursor; carbidopa/benserazide block peripheral conversion.</li>
+<li>MAO-B inhibitors reduce dopamine breakdown; COMT inhibitors reduce levodopa metabolism.</li>
+<li>Dopamine agonists directly stimulate dopamine receptors.</li>
+<li>Amantadine is associated with livedo reticularis and may reduce dyskinesia.</li>
+<li>Central anticholinergics are most useful for tremor and are poorly tolerated in many older adults.</li>
+<li>Tolcapone has a major hepatotoxicity warning.</li>
+</ul>
+<div class="source-note">Study-room chapter: Block J · Neurosciences II. Organised around the supplied Block J learning objectives and the corresponding Sketchy Ultimate Parkinson pharmacology topic. Additional clinical safety notes are identified in the relevant sections; confirm prescribing decisions against current local guidance.</div>
+
+<h2>2. Anxiolytic and hypnotic drugs</h2>
+<h3>Basic concepts and classification</h3>
+<ul>
+<li><strong>Anxiolytics</strong> reduce anxiety; <strong>hypnotics</strong> facilitate sleep.</li>
+<li>Major groups include benzodiazepines, barbiturates, non-benzodiazepine hypnotics (Z-drugs), buspirone and melatonin-receptor agonists.</li>
+<li>Increasing CNS depression can progress from sedation to hypnosis, anaesthesia, coma and respiratory/cardiovascular failure. The sequence is dose- and agent-dependent.</li>
+</ul>
+<h3>Benzodiazepines: mechanism of action</h3>
+<ul>
+<li>Bind to an allosteric site at the interface of α and γ subunits of the GABA-A receptor, at a site distinct from GABA.</li>
+<li>Enhance the effect of GABA by increasing the <strong>frequency</strong> of chloride-channel opening.</li>
+<li>Require GABA to be present; they do not directly open the channel at therapeutic concentrations.</li>
+<li>Increased chloride conductance produces neuronal inhibition.</li>
+</ul>
+<div class="callout pearl"><strong>Exam distinction</strong>Benzodiazepines increase the frequency of GABA-A chloride-channel opening; barbiturates increase its duration.</div>
+<h3>Benzodiazepine classification</h3>
+<table><thead><tr><th>Approximate duration group</th><th>Examples</th><th>Clinical note</th></tr></thead><tbody>
+<tr><td>Short acting</td><td>Midazolam, triazolam</td><td>Procedural sedation/amnesia or sleep-onset use, depending on agent.</td></tr>
+<tr><td>Intermediate acting</td><td>Alprazolam, lorazepam, temazepam</td><td>Used for selected anxiety, seizure or sleep indications.</td></tr>
+<tr><td>Long acting</td><td>Diazepam, clonazepam, chlordiazepoxide</td><td>Longer persistence; active metabolites may accumulate.</td></tr>
+</tbody></table>
+<h3>Benzodiazepine pharmacological effects and uses</h3>
+<ul>
+<li>Anxiolysis, sedation, hypnosis, anterograde amnesia, anticonvulsant activity and skeletal-muscle relaxation.</li>
+<li><strong>Status epilepticus:</strong> IV lorazepam is a commonly preferred initial benzodiazepine where IV access is available; diazepam or midazolam are alternatives in appropriate settings.</li>
+<li><strong>Alcohol withdrawal:</strong> diazepam or chlordiazepoxide are commonly used; lorazepam is often preferred where significant hepatic impairment is present.</li>
+<li><strong>Procedural/pre-anaesthetic sedation:</strong> midazolam is commonly used because of its rapid onset and amnestic effect.</li>
+<li><strong>Anxiety:</strong> selected agents may be used short term; dependence and sedation risks limit prolonged use.</li>
+<li><strong>Insomnia:</strong> selected short-term use only, after considering non-drug treatment and the patient's risks.</li>
+</ul>
+<h3>Benzodiazepine adverse effects and interactions</h3>
+<ul>
+<li>Somnolence, impaired coordination, ataxia, confusion, falls and anterograde amnesia.</li>
+<li>Respiratory depression is more likely when combined with opioids, alcohol or other CNS depressants.</li>
+<li>Physical dependence and withdrawal can occur; abrupt cessation after regular use may cause severe withdrawal, including seizures.</li>
+<li>Paradoxical agitation or disinhibition can occur, particularly in some vulnerable patients.</li>
+<li>Older adults have increased risk of delirium, falls and fractures.</li>
+</ul>
+<h3>Important benzodiazepines and pharmacokinetics</h3>
+<ul>
+<li><strong>Lorazepam, oxazepam and temazepam</strong> undergo glucuronidation and have no clinically important active oxidative metabolites; they may be preferable in some patients with hepatic impairment, with dose and sedation precautions still required.</li>
+<li><strong>Midazolam:</strong> short acting; used for procedural sedation and anterograde amnesia.</li>
+<li><strong>Triazolam:</strong> short acting; may cause rebound insomnia and anterograde amnesia.</li>
+<li><strong>Diazepam:</strong> long acting with active metabolites; may accumulate with repeated dosing.</li>
+</ul>
+<h3>Flumazenil</h3>
+<ul>
+<li>Competitive antagonist at the benzodiazepine-binding site on the GABA-A receptor.</li>
+<li>Can reverse benzodiazepine sedation in selected circumstances.</li>
+<li>May precipitate acute withdrawal and seizures in benzodiazepine-dependent patients or mixed overdoses involving proconvulsant drugs; it is not a routine treatment for every sedative overdose.</li>
+</ul>
+<h3>Barbiturates</h3>
+<ul>
+<li><strong>Drugs:</strong> phenobarbital (long acting); thiopental and methohexital (ultra-short acting).</li>
+<li><strong>MOA:</strong> enhance GABA-A activity by increasing the <strong>duration</strong> of chloride-channel opening; at high concentrations they can directly gate the channel.</li>
+<li>Have a narrower therapeutic index than benzodiazepines and can cause profound respiratory and cardiovascular depression.</li>
+<li>Phenobarbital is used for selected seizure disorders; thiopental has been used for induction of anaesthesia.</li>
+<li>Barbiturates induce hepatic drug-metabolising enzymes and can cause clinically important interactions.</li>
+<li>Contraindicated in acute porphyria because they can precipitate an acute attack.</li>
+</ul>
+<h3>Buspirone</h3>
+<ul>
+<li>Non-benzodiazepine anxiolytic; partial agonist at 5-HT1A receptors.</li>
+<li>Used mainly for generalised anxiety disorder; onset is delayed and it is not useful for immediate relief of an acute panic episode.</li>
+<li>Does not produce the same degree of sedation, muscle relaxation, anticonvulsant effect or dependence as benzodiazepines.</li>
+<li>Adverse effects may include dizziness, nausea, headache and restlessness.</li>
+</ul>
+<h3>Z-drugs</h3>
+<table><thead><tr><th>Drug</th><th>Key point</th></tr></thead><tbody>
+<tr><td>Zolpidem</td><td>Primarily sleep-onset; acts at the benzodiazepine site on GABA-A receptors with relative preference for α1-containing receptors.</td></tr>
+<tr><td>Zaleplon</td><td>Very short acting; mainly sleep-onset.</td></tr>
+<tr><td>Eszopiclone</td><td>Can help sleep onset and maintenance.</td></tr>
+</tbody></table>
+<ul><li>Adverse effects include next-day impairment, dizziness, falls and complex sleep behaviours; risk increases with alcohol or other sedatives.</li><li>They can cause dependence and should be used cautiously and for limited periods when appropriate.</li></ul>
+<h3>Ramelteon</h3>
+<ul>
+<li>Melatonin MT1 and MT2 receptor agonist involved in regulation of circadian sleep timing.</li>
+<li>Used for sleep-onset insomnia.</li>
+<li>Has low abuse and dependence potential compared with GABAergic sedative-hypnotics.</li>
+<li>Adverse effects can include dizziness, fatigue and somnolence; clinically relevant interactions should be checked.</li>
+</ul>
+<h3>High-yield comparison and recall</h3>
+<ul>
+<li>Benzodiazepines: increase frequency of GABA-A chloride-channel opening.</li>
+<li>Barbiturates: increase duration; at high doses can directly open the channel.</li>
+<li>Buspirone: 5-HT1A partial agonist, delayed onset, minimal dependence.</li>
+<li>Z-drugs: GABA-A benzodiazepine-site hypnotics, commonly used for insomnia.</li>
+<li>Ramelteon: MT1/MT2 agonist, mainly sleep-onset insomnia.</li>
+<li>Flumazenil: benzodiazepine-site antagonist; seizure risk in dependent patients or mixed overdose.</li>
+</ul>
+<div class="source-note">Study-room chapter: Block J · Neurosciences II. This section organises the Block J anxiolytic/hypnotic objectives with the related Sketchy Ultimate pharmacology material. Drug choice, duration and reversal decisions require patient-specific assessment and current prescribing guidance.</div><canvas class="pen-canvas" id="penCanvas" aria-label="Freehand annotation layer"></canvas></div>
+
+<template id="chapter2-source">
+<h2>1. Block K · GIT and hepatobiliary pharmacology</h2>
+<h3>Chapter map and learning-objective tracker</h3>
+<p>This block is reserved for the GIT and hepatobiliary pharmacology learning objectives. Individual drug-class notes will be added topic by topic, matched to the supplied Block K LO and Sketchy Ultimate.</p>
+<ul><li>Antiemetics and prokinetic drugs.</li><li>Acid-peptic disease: antacids, H2 blockers, proton-pump inhibitors and mucosal protectants.</li><li>Laxatives and antidiarrhoeal drugs.</li><li>Inflammatory bowel disease pharmacology and other LO-listed agents.</li><li>Hepatobiliary pharmacology and relevant antimicrobial topics.</li></ul>
+<div class="source-note">Block K · GIT and Hepatobiliary II. Topics are mapped to the supplied LO; detailed notes will be added from the matching source pages rather than filled with generic placeholders.</div>
+</template>
+<template id="chapter3-source">
+<h2>1. Block L · Renal, endocrine and reproductive pharmacology</h2>
+<h3>Chapter map and learning-objective tracker</h3>
+<p>This block is reserved for the renal, endocrine and reproductive pharmacology learning objectives. Individual drug-class notes will be added topic by topic, matched to the supplied Block L LO and Sketchy Ultimate.</p>
+<ul><li>Diuretics and drugs affecting renal function.</li><li>Antidiabetic drugs and glucose-lowering therapies.</li><li>Thyroid, adrenal, pituitary and other endocrine drugs.</li><li>Calcium, bone and mineral pharmacology.</li><li>Reproductive hormones, contraception and related drug classes.</li></ul>
+<div class="source-note">Block L · Renal II, Endocrine II and Reproduction II. Topics are mapped to the supplied LO; detailed notes will be added from the matching source pages rather than filled with generic placeholders.</div>
+</template>ponent may be <strong>homologous</strong> (uterine tissues such as endometrial, myometrial or stromal tissue) or <strong>heterologous</strong> (tissues not normally from the uterus, such as bone, cartilage or skeletal muscle).</li>
+<li>Presentation listed: postmenopausal woman, history of pelvic radiation, postmenopausal bleeding with a fleshy mass protruding from the cervix, and uterine enlargement.</li>
+<li>Treatment: surgery followed by postoperative radiotherapy.</li>
+<li>Five-year survival in the source: 73% if confined to the uterus and 25% if spread outside the uterus.</li>
+</ul>
+<h3>Rhabdomyosarcoma (heterologous sarcoma)</h3>
+<ul>
+<li>Contains heterologous sarcomatous elements, such as skeletal muscle, bone or cartilage.</li>
+<li><strong>Adult type:</strong> presents as a large fleshy mass protruding from the uterine wall into the cavity; it metastasises through the bloodstream and local recurrence is common.</li>
+<li><strong>Infantile type:</strong> also called sarcoma botryoides or embryonal rhabdomyosarcoma. It presents with blood-stained watery vaginal discharge and grape-like masses, usually arising from the cervix. The source describes local spread, peritoneal penetration and urinary-tract obstruction; local recurrence and distant metastases may occur.</li>
+</ul>
+<div class="callout"><strong>Chapter 10 sarcoma recall</strong>Leiomyosarcoma arises from myometrium; carcinosarcoma has carcinomatous and sarcomatous elements; sarcoma botryoides is the grape-like infantile rhabdomyosarcoma pattern.</div>
+<div class="callout"><strong>Chapter 10 quick recall</strong>
+<ul>
+<li>Endometrial polyp = focal endometrial overgrowth; polypectomy is the treatment of choice.</li>
+<li>Fibroid = benign myometrial smooth-muscle tumour; intramural is most common, submucosal affects the cavity, subserosal projects outward.</li>
+<li>Submucosal fibroids can distort the endometrium and impair fertility.</li>
+<li>Fibroid degeneration: hyaline (gradual), red (acute, classically pregnancy), cystic (central necrosis).</li>
+<li>Asherman syndrome = intrauterine adhesions/fibrosis; hysteroscopic adhesiolysis is the treatment listed.</li>
+<li>Endometrial carcinoma arises from endometrial glands; unopposed oestrogen is the key Type I etiology.</li>
+<li>Postmenopausal bleeding is the commonest symptom in postmenopausal women; AUB in premenopausal women.</li>
+<li>TVUS endometrial thickness above 4 mm with postmenopausal bleeding is suspicious in this edition; MRI is listed for staging.</li>
+<li>Type I: oestrogen-dependent, endometrioid, lower grade; Type II: oestrogen-independent, serous/clear-cell, higher grade.</li>
+<li>FIGO stages: I uterine body, II cervix, III locoregional spread, IV bowel/bladder/distant metastasis.</li>
+</ul></div>
+<div class="source-note">Source: Irfan Masood &amp; Wida Elyassi, <em>Pharmacology</em>, Third Edition, Part I (Pharmacology), Chapter 10, printed pages 101–110 (the supplied scan includes a repeated page image after this range). Notes follow the supplied scanned pages; diagrams are original study schematics. Numerical thresholds, staging conventions and treatment statements are retained as presented in this edition and are not a current clinical protocol.</div>
+<div id="phasePlaceholder" class="empty-state" hidden><strong>This chapter is scheduled for a later phase.</strong>The chapter title and page range are already mapped from the book's contents. I will add its notes after reviewing the corresponding scanned pages, rather than filling the section with generic or unverified material.</div>
+<div class="complete-row"><p id="completeText">Mark this topic complete when you have finished revising it. Your progress is saved in this browser.</p><button id="markDone" type="button">Mark topic complete ✓</button></div>
+<div class="lesson-nav"><button class="btn" id="prev" type="button">← Previous topic</button><span class="muted small" id="count"></span><button class="btn" id="next" type="button">Next topic →</button></div>
+</main></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),root=document.documentElement;
+const chapters=[
+['Block J · Neurosciences II',1,71,true],
+['Block K · GIT & Hepatobiliary II',1,34,true],
+['Block L · Renal, Endocrine & Reproduction II',1,31,true]
+];
+const read=(key,fallback)=>{try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch{return fallback}};
+const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
+const sidebar=$('sidebar'),backdrop=$('drawerBackdrop'),menu=$('menuToggle');
+function setDrawer(open){
+ sidebar.classList.toggle('open',open);
+ backdrop.classList.toggle('open',open);
+ document.body.classList.toggle('drawer-open',open);
+ menu.setAttribute('aria-expanded',String(open));
+ menu.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+ menu.textContent=open?'×':'☰';
+ if(!open)menu.focus({preventScroll:true});
+}
+function closeNav(){setDrawer(false)}
+function openNav(){setDrawer(true)}
+menu.onclick=()=>setDrawer(!sidebar.classList.contains('open'));
+// Delegate the close action from the sidebar in capture phase so clicks on the SVG/X itself are handled reliably.
+const closeButton=$('sideClose');
+function handleDrawerClose(e){
+ e.preventDefault();
+ e.stopPropagation();
+ setDrawer(false);
+}
+closeButton.addEventListener('click',handleDrawerClose);
+closeButton.addEventListener('pointerup',e=>{
+ if(e.pointerType==='touch')handleDrawerClose(e);
+});
+backdrop.onclick=()=>setDrawer(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setDrawer(false)});
+const article=$('article'),sourceMarkup=article.innerHTML;
+function restoreTopicMarkup(savedMarkup,latestMarkup){
+ const latest=document.createElement('template');
+ latest.innerHTML=latestMarkup||'';
+ if(!savedMarkup)return latest.innerHTML;
+ const saved=document.createElement('template');
+ saved.innerHTML=savedMarkup;
+ const normalise=value=>(value||'').replace(/\s+/g,' ').trim();
+ const savedText=normalise(saved.content.textContent);
+ const latestText=normalise(latest.content.textContent);
+ const hasOldTopic=!!saved.content.querySelector('h1,h2,h3');
+ if(!hasOldTopic&&savedText===latestText)return saved.innerHTML;
+ const marks=[...saved.content.querySelectorAll('.reader-highlight')].map(mark=>({
+  text:mark.textContent,
+  className:[...mark.classList].filter(name=>name==='reader-highlight'||/^hl-[a-z0-9_-]+$/.test(name)).join(' ')
+ })).filter(mark=>mark.text);
+ marks.forEach(mark=>{
+  const walker=document.createTreeWalker(latest.content,4);
+  let node;
+  while((node=walker.nextNode())){
+   const value=node.nodeValue||'';
+   const index=value.indexOf(mark.text);
+   if(index<0)continue;
+   const fragment=document.createDocumentFragment();
+   if(index)fragment.append(document.createTextNode(value.slice(0,index)));
+   const span=document.createElement('span');
+   span.className=mark.className||'reader-highlight hl-sun';
+   span.textContent=mark.text;
+   fragment.append(span);
+   if(index+mark.text.length<value.length)fragment.append(document.createTextNode(value.slice(index+mark.text.length)));
+   node.parentNode.replaceChild(fragment,node);
+   break;
+  }
+ });
+ return latest.innerHTML;
+}
+
+function parseSections(markup){
+ const template=document.createElement('template');
+ template.innerHTML=markup;
+ const topics=[...template.content.querySelectorAll('h2,h3')];
+ const sections=[];
+ const contentBetween=(topic,nextTopic)=>{
+  const range=document.createRange();
+  range.setStartAfter(topic);
+  if(nextTopic)range.setEndBefore(nextTopic);
+  else range.setEnd(template.content,template.content.childNodes.length);
+  const holder=document.createElement('div');
+  holder.appendChild(range.cloneContents());
+  return holder.innerHTML.trim();
+ };
+ let section=null;
+ topics.forEach((topic,index)=>{
+  const body=contentBetween(topic,topics[index+1]||null);
+  if(topic.tagName==='H2'){
+   section={title:topic.textContent.trim().replace(/^\d+\.\s*/,''),number:sections.length+1,lessons:[]};
+   sections.push(section);
+   if(body)section.lessons.push({title:'Overview',body});
+   return;
+  }
+  if(topic.tagName==='H3'){
+   if(!section){
+    section={title:'General',number:sections.length+1,lessons:[]};
+    sections.push(section);
+   }
+   if(body)section.lessons.push({title:topic.textContent.trim(),body});
+  }
+ });
+ return sections;
+}
+
+const chapterNames=chapters.map(x=>x[0]);
+const sourceMarkupByChapter=[sourceMarkup,$('chapter2-source').innerHTML,$('chapter3-source').innerHTML];
+const sectionSets=sourceMarkupByChapter.map(parseSections);
+const lessonSets=sectionSets.map((set,ci)=>set.flatMap((section,si)=>section.lessons.map((lesson,li)=>({...lesson,chapterIndex:ci,chapter:chapterNames[ci],section:section.title,sectionNumber:section.number,sectionIndex:si,lessonNumber:li+1,id:'gynae-c'+(ci+1)+'-'+section.number+'-'+(li+1)}))));
+const lessons=lessonSets.flat();
+let active=0,fontSize=15,completed=new Set(read('pharma:topic-completed-v2',[]));
+function current(){return lessons[active]||null}
+function progress(){
+ const done=lessons.filter(x=>completed.has(x.id)).length,pct=lessons.length?Math.round(done/lessons.length*100):0;
+ $('doneText').textContent=done+' of '+lessons.length+' topics completed';
+ $('donePct').textContent=pct+'%';$('doneBar').style.width=pct+'%';
+ const selected=current();
+ $('markDone').disabled=!selected;
+ $('markDone').textContent=selected&&completed.has(selected.id)?'✓ Topic completed — undo':'Mark topic complete ✓';
+}
+function renderNav(){
+ const q=$('search').value.trim().toLowerCase(),nav=$('chapters');nav.replaceChildren();let shown=0;const selected=current();
+ chapters.forEach((chapter,ci)=>{
+  const chapterLessons=lessonSets[ci]||[];
+  const matched=chapterLessons.filter(x=>!q||(chapter[0]+' '+x.section+' '+x.title+' '+x.body.replace(/<[^>]*>/g,' ')).toLowerCase().includes(q));
+  if(q&&!matched.length&&(!chapter[3]||!chapter[0].toLowerCase().includes(q)))return;
+  shown++;
+  const wrap=document.createElement('details');wrap.className='chapter-group';wrap.open=!!q&&matched.length>0;
+  const summary=document.createElement('summary');
+  const chevron=document.createElement('span');chevron.className='tree-chevron';
+  const num=document.createElement('span');num.className='tree-section-number';num.textContent=String(ci+1).padStart(2,'0');
+  const main=document.createElement('span');main.className='tree-section-main';
+  const name=document.createElement('span');name.className='tree-section-name';name.textContent=chapter[0];
+  const meta=document.createElement('span');meta.className='tree-section-meta';
+  meta.textContent=chapter[3]?chapterLessons.filter(x=>completed.has(x.id)).length+' of '+chapterLessons.length+' topics completed':'LO reference pages '+chapter[1]+'–'+chapter[2]+' · LO mapping in progress';
+  main.append(name,meta);summary.append(chevron,num,main);wrap.append(summary);
+  if(chapter[3]){
+   const sections=sectionSets[ci];
+   sections.forEach(section=>{
+    const sectionLessons=chapterLessons.filter(x=>x.sectionNumber===section.number&&x.section===section.title);
+    const matches=sectionLessons.filter(x=>!q||(x.section+' '+x.title+' '+x.body.replace(/<[^>]*>/g,' ')).toLowerCase().includes(q));
+    if(q&&!matches.length)return;
+    const group=document.createElement('details');group.className='section-group';group.open=!!q&&matches.length>0;
+    const head=document.createElement('summary');head.className='section-summary';
+    const arrow=document.createElement('span');arrow.className='tree-chevron';
+    const label=document.createElement('span');label.className='section-name';label.textContent=section.number+'. '+section.title;
+    const count=document.createElement('span');count.className='section-count';count.textContent=sectionLessons.filter(x=>completed.has(x.id)).length+'/'+sectionLessons.length;
+    head.append(arrow,label,count);group.append(head);
+    const list=document.createElement('div');list.className='lesson-list';
+    matches.forEach(x=>{
+     const b=document.createElement('button');b.type='button';b.className='item'+(selected&&x.id===selected.id?' active':'')+(completed.has(x.id)?' done':'');
+     const ix=document.createElement('span');ix.className='tree-item-index';ix.textContent=completed.has(x.id)?'✓':String(x.lessonNumber).padStart(2,'0');
+     const title=document.createElement('span');title.className='tree-item-title';title.textContent=x.title;b.append(ix,title);
+     b.addEventListener('click',()=>{select(lessons.indexOf(x));closeNav()});list.append(b);
+    });
+    group.append(list);wrap.append(group);
+   });
+  }else{
+   const note=document.createElement('div');note.className='planned-note';note.textContent='LO reference pages '+chapter[1]+'–'+chapter[2]+' · Notes will be added after review.';wrap.append(note);
+  }
+  nav.append(wrap);
+ });
+ $('searchStatus').textContent=q?shown+' matching chapters / sections':chapters.length+' chapters · '+lessons.length+' focused topics';
+}
+function select(i){
+ if(!lessons.length){
+  $('chapterTitle').textContent='Topics could not be loaded';
+  $('sectionLabel').textContent='Pharmacology study room';
+  $('chapterIntro').textContent='The source notes are present, but the topic index could not be built. Please reload the page.';
+  $('article').replaceChildren();
+  $('count').textContent='0 topics';
+  $('prev').disabled=true;$('next').disabled=true;$('markDone').disabled=true;
+  progress();return;
+ }
+ active=Math.max(0,Math.min(i,lessons.length-1));const x=current(),chapter=chapters[x.chapterIndex];
+ closeNav();
+ $('sectionLabel').textContent='Block '+(x.chapterIndex+10)+' · '+x.sectionNumber+'. '+x.section;
+ $('chapterTitle').textContent=x.title;
+ $('chapterIntro').textContent='';
+ const savedMarkup=savedHighlights[x.id];
+ const topicMarkup=restoreTopicMarkup(savedMarkup,x.body);
+ if(savedMarkup&&topicMarkup!==savedMarkup){savedHighlights[x.id]=topicMarkup;persistHighlights()}
+ article.innerHTML=topicMarkup;
+ $('completeText').textContent='Mark this topic complete when you have finished revising it. Progress is saved in this browser.';
+ $('markDone').disabled=false;
+ $('count').textContent='Topic '+(active+1)+' of '+lessons.length;
+ $('prev').disabled=active===0;$('next').disabled=active===lessons.length-1;
+ renderNav();progress();refreshAnnotationModes();requestAnimationFrame(resizePenCanvas);window.scrollTo({top:0,behavior:'smooth'});
+}
+$('search').addEventListener('input',renderNav);
+$('markDone').addEventListener('click',()=>{const id=current().id;if(completed.has(id))completed.delete(id);else completed.add(id);write('pharma:topic-completed-v2',[...completed]);renderNav();progress()});
+$('prev').addEventListener('click',()=>select(active-1));$('next').addEventListener('click',()=>select(active+1));
+$('theme').addEventListener('click',()=>{const modes=['light','dark','luxe','neon'],current=root.dataset.theme||'light',next=modes[(modes.indexOf(current)+1)%modes.length];root.dataset.theme=next;write('pharma:theme',next);paintTheme()});
+function paintTheme(){const mode=root.dataset.theme||'light',labels={light:'☀ Light',dark:'☾ Dark',luxe:'✦ Luxe',neon:'✧ Neon'};$('theme').textContent=labels[mode];$('theme').removeAttribute('aria-pressed');$('theme').title='Current appearance: '+mode+'. Click to cycle Light, Dark, Luxe and Neon.'}
+const savedTheme=read('pharma:theme','light');if(['light','dark','luxe','neon'].includes(savedTheme))root.dataset.theme=savedTheme;paintTheme();
+$('full').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{const status=$('storageStatus');if(status){status.hidden=false;status.textContent='Fullscreen is not available in this browser window.'}}});
+document.addEventListener('fullscreenchange',()=>$('full').textContent=document.fullscreenElement?'✕ Exit':'⛶ Fullscreen');
+function setReadingSize(next){fontSize=Math.max(12,Math.min(22,next));$('paperStage').style.zoom=String(fontSize/15);}
+document.addEventListener('keydown',e=>{
+ const target=e.target,isEditing=target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+ if(isEditing||!(e.ctrlKey||e.metaKey)||e.altKey)return;
+ const increase=e.key==='+'||e.key==='='||e.key==='Add'||e.code==='Equal'||e.code==='NumpadAdd';
+ const decrease=e.key==='-'||e.key==='_'||e.key==='Subtract'||e.code==='Minus'||e.code==='NumpadSubtract';
+ if(increase){e.preventDefault();e.stopPropagation();setReadingSize(fontSize+1);}
+ else if(decrease){e.preventDefault();e.stopPropagation();setReadingSize(fontSize-1);}
+ else if(e.key==='0'||e.code==='Digit0'||e.code==='Numpad0'){e.preventDefault();e.stopPropagation();setReadingSize(15);}
+},true);
+const savedHighlights=read('pharma:reader-highlights',{});
+const penStrokes=read('pharma:pen-strokes',{});
+let highlightMode=false,penMode=false,eraserMode=false,highlightColor='sun',penColor='#315d49',penWidth=2.5,activeStroke=null,activeEraser=false,penDrawQueued=false;
+const penColors={ink:'#315d49',blue:'#477cb8',berry:'#a85d73',charcoal:'#4a514d'};
+const MAX_STROKES_PER_HEADING=24,MAX_POINTS_PER_STROKE=450,MIN_POINT_DISTANCE=2.5;
+function persistHighlights(){write('pharma:reader-highlights',savedHighlights)}
+function persistPen(){write('pharma:pen-strokes',penStrokes)}
+function saveHighlights(){savedHighlights[current().id]=article.innerHTML;persistHighlights()}
+function refreshAnnotationModes(){
+ $('highlightPanel').hidden=!highlightMode;$('penPanel').hidden=!penMode;$('eraserPanel').hidden=!eraserMode;
+ [['highlightToggle',highlightMode],['penToggle',penMode],['eraserToggle',eraserMode]].forEach(([id,on])=>{$(id).classList.toggle('active',on);$(id).setAttribute('aria-pressed',String(on))});
+ const canvas=$('penCanvas');canvas.classList.toggle('drawing',penMode);canvas.classList.toggle('erasing',eraserMode);canvas.style.pointerEvents=(penMode||eraserMode)?'auto':'none';
+}
+function setHighlightMode(on){highlightMode=on;penMode=false;eraserMode=false;activeEraser=false;refreshAnnotationModes()}
+function setPenMode(on){penMode=on;highlightMode=false;eraserMode=false;activeEraser=false;refreshAnnotationModes();if(on)requestAnimationFrame(resizePenCanvas)}
+function setEraserMode(on){eraserMode=on;highlightMode=false;penMode=false;activeEraser=false;refreshAnnotationModes();if(on)requestAnimationFrame(resizePenCanvas)}
+function currentStrokes(){const id=current().id;if(!Array.isArray(penStrokes[id]))penStrokes[id]=[];return penStrokes[id]}
+function drawPen(){
+ const canvas=$('penCanvas'),stage=$('paperStage');if(!canvas||!stage)return;
+ const rect=stage.getBoundingClientRect(),ratio=Math.min(2,Math.max(1,window.devicePixelRatio||1)),ctx=canvas.getContext('2d');
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,canvas.width/ratio,canvas.height/ratio);
+ (penStrokes[current().id]||[]).forEach(stroke=>{const points=stroke.points||[];if(!points.length)return;ctx.strokeStyle=stroke.color;ctx.fillStyle=stroke.color;ctx.lineWidth=stroke.width;ctx.lineCap='round';ctx.lineJoin='round';if(points.length===1){ctx.beginPath();ctx.arc(points[0].x*rect.width,points[0].y*rect.height,stroke.width/2,0,Math.PI*2);ctx.fill();return}ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x*rect.width,p.y*rect.height):ctx.moveTo(p.x*rect.width,p.y*rect.height));ctx.stroke()});
+}
+function schedulePenDraw(){if(penDrawQueued)return;penDrawQueued=true;requestAnimationFrame(()=>{penDrawQueued=false;drawPen()})}
+function resizePenCanvas(){const canvas=$('penCanvas'),stage=$('paperStage');if(!canvas||!stage)return;const rect=stage.getBoundingClientRect(),ratio=Math.min(2,Math.max(1,window.devicePixelRatio||1));if(rect.width<=0||rect.height<=0)return;canvas.width=Math.max(1,Math.round(rect.width*ratio));canvas.height=Math.max(1,Math.round(rect.height*ratio));canvas.style.width=rect.width+'px';canvas.style.height=rect.height+'px';drawPen()}
+function applySelectionHighlight(){
+ if(!highlightMode)return;const selection=window.getSelection();if(!selection||selection.isCollapsed||!selection.toString().trim())return;
+ const range=selection.getRangeAt(0);if(!article.contains(range.commonAncestorContainer))return;
+ const walker=document.createTreeWalker(article,NodeFilter.SHOW_TEXT),nodes=[];let node;
+ while((node=walker.nextNode())){if(!range.intersectsNode(node))continue;if(node.parentElement&&node.parentElement.closest('.reader-highlight,button'))continue;const start=node===range.startContainer?range.startOffset:0,end=node===range.endContainer?range.endOffset:node.nodeValue.length;if(end>start)nodes.push({node,start,end})}
+ let applied=false;for(let i=nodes.length-1;i>=0;i--){const item=nodes[i],value=item.node.nodeValue,fragment=document.createDocumentFragment();if(item.start)fragment.append(document.createTextNode(value.slice(0,item.start)));const mark=document.createElement('span');mark.className='reader-highlight hl-'+highlightColor;mark.textContent=value.slice(item.start,item.end);fragment.append(mark);if(item.end<value.length)fragment.append(document.createTextNode(value.slice(item.end)));if(item.node.parentNode){item.node.parentNode.replaceChild(fragment,item.node);applied=true}}
+ selection.removeAllRanges();if(applied)saveHighlights();
+}
+function removeHighlightAtPoint(x,y){const canvas=$('penCanvas'),prev=canvas.style.pointerEvents;canvas.style.pointerEvents='none';const target=document.elementFromPoint(x,y);canvas.style.pointerEvents=prev;const mark=target&&target.closest?target.closest('.reader-highlight'):null;if(!mark||!article.contains(mark))return false;const parent=mark.parentNode;while(mark.firstChild)parent.insertBefore(mark.firstChild,mark);parent.removeChild(mark);parent.normalize();saveHighlights();return true}
+function erasePenAtPoint(x,y){const stage=$('paperStage'),rect=stage.getBoundingClientRect();if(rect.width<=0||rect.height<=0)return false;const px=x-rect.left,py=y-rect.top,strokes=currentStrokes();let best=-1,bestD=Infinity;const dist=(x,y,a,b,c,d)=>{const dx=c-a,dy=d-b,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/l)):0;return Math.hypot(x-(a+t*dx),y-(b+t*dy))};strokes.forEach((s,i)=>{const pts=s.points||[];let d=Infinity;if(pts.length===1)d=Math.hypot(px-pts[0].x*rect.width,py-pts[0].y*rect.height);else for(let j=1;j<pts.length;j++)d=Math.min(d,dist(px,py,pts[j-1].x*rect.width,pts[j-1].y*rect.height,pts[j].x*rect.width,pts[j].y*rect.height));if(d<=Math.max(11,(Number(s.width)||2)/2+7)&&d<bestD){best=i;bestD=d}});if(best<0)return false;strokes.splice(best,1);persistPen();schedulePenDraw();return true}
+function eraseAnnotationAtPoint(x,y){return removeHighlightAtPoint(x,y)||erasePenAtPoint(x,y)}
+function clearCurrentAnnotations(){const id=current().id;if(!article.querySelector('.reader-highlight')&&!(penStrokes[id]||[]).length)return;if(!confirm('Clear all highlights and pen marks on this topic?'))return;delete savedHighlights[id];delete penStrokes[id];persistHighlights();persistPen();article.innerHTML=current().body;schedulePenDraw();setEraserMode(false)}
+article.addEventListener('mouseup',applySelectionHighlight);article.addEventListener('touchend',()=>{if(highlightMode)setTimeout(applySelectionHighlight,0)});
+$('highlightToggle').onclick=()=>setHighlightMode(!highlightMode);$('penToggle').onclick=()=>setPenMode(!penMode);$('eraserToggle').onclick=()=>setEraserMode(!eraserMode);
+$('clearPageAnnotations').onclick=clearCurrentAnnotations;
+document.querySelectorAll('[data-highlight]').forEach(btn=>btn.onclick=()=>{highlightColor=btn.dataset.highlight;document.querySelectorAll('[data-highlight]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)))});
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{penColor=penColors[btn.dataset.pen];document.querySelectorAll('[data-pen]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)))});
+$('penSize').addEventListener('input',e=>{penWidth=Number(e.target.value);$('penSizeValue').textContent=penWidth});
+$('undoPen').onclick=()=>{currentStrokes().pop();persistPen();schedulePenDraw()};
+$('clearPen').onclick=()=>{if(!currentStrokes().length)return;if(!confirm('Clear all pen marks on this topic?'))return;penStrokes[current().id]=[];persistPen();schedulePenDraw()};
+$('penCanvas').addEventListener('pointerdown',e=>{if(eraserMode){e.preventDefault();activeEraser=true;e.currentTarget.setPointerCapture(e.pointerId);eraseAnnotationAtPoint(e.clientX,e.clientY);return}if(!penMode)return;const rect=$('paperStage').getBoundingClientRect(),strokes=currentStrokes();if(!rect.width||!rect.height||strokes.length>=MAX_STROKES_PER_HEADING)return;e.preventDefault();activeStroke={color:penColor,width:penWidth,points:[{x:(e.clientX-rect.left)/rect.width,y:(e.clientY-rect.top)/rect.height}]};strokes.push(activeStroke);e.currentTarget.setPointerCapture(e.pointerId);schedulePenDraw()});
+$('penCanvas').addEventListener('pointermove',e=>{if(eraserMode&&activeEraser){eraseAnnotationAtPoint(e.clientX,e.clientY);return}if(!activeStroke||!penMode)return;const rect=$('paperStage').getBoundingClientRect();if(!rect.width||!rect.height)return;const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height,last=activeStroke.points[activeStroke.points.length-1],dx=(x-last.x)*rect.width,dy=(y-last.y)*rect.height;if(dx*dx+dy*dy<MIN_POINT_DISTANCE*MIN_POINT_DISTANCE||activeStroke.points.length>=MAX_POINTS_PER_STROKE)return;activeStroke.points.push({x:Number(x.toFixed(4)),y:Number(y.toFixed(4))});schedulePenDraw()});
+function finishPenStroke(){if(activeEraser){activeEraser=false;return}if(!activeStroke)return;activeStroke=null;persistPen();schedulePenDraw()}
+$('penCanvas').addEventListener('pointerup',finishPenStroke);$('penCanvas').addEventListener('pointercancel',finishPenStroke);$('penCanvas').addEventListener('lostpointercapture',finishPenStroke);
+window.addEventListener('resize',()=>requestAnimationFrame(resizePenCanvas));
+
+
+document.addEventListener('keydown',e=>{
+ const target=e.target,isEditing=target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+ if(isEditing)return;
+ if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k'){
+  e.preventDefault();openNav();requestAnimationFrame(()=>$('search').focus());return;
+ }
+ if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key==='Home'){
+  e.preventDefault();window.location.href='../study/';return;
+ }
+ if(e.altKey||e.ctrlKey||e.metaKey||window.getSelection()?.toString())return;
+ if(target&&target.closest&&target.closest('#sidebar'))return;
+ let direction=0;if(e.key==='ArrowRight'||e.key==='PageDown')direction=1;else if(e.key==='ArrowLeft'||e.key==='PageUp')direction=-1;
+ if(!direction)return;
+ const next=Math.max(0,Math.min(lessons.length-1,active+direction));if(next===active)return;
+ e.preventDefault();select(next);
+});
+$('print').addEventListener('click',()=>window.print());
+renderNav();select(0);setReadingSize(fontSize);refreshAnnotationModes();requestAnimationFrame(resizePenCanvas);
+})();
+</script>
+</body></html>
