@@ -4356,7 +4356,7 @@ function restoreHeadingMarkup(savedMarkup,latestMarkup){
  if(!savedMarkup)return latest.innerHTML;
  const saved=document.createElement('template');
  saved.innerHTML=savedMarkup;
- const normalise=value=>(value||'').replace(/\\s+/g,' ').trim();
+ const normalise=value=>(value||'').replace(/\s+/g,' ').trim();
  const savedText=normalise(saved.content.textContent);
  const latestText=normalise(latest.content.textContent);
  const hasOldHeading=!!saved.content.querySelector('h1,h2,h3');
