@@ -4368,7 +4368,7 @@ function parseSections(markup){
  headings.forEach((heading,index)=>{
   const body=contentBetween(heading,headings[index+1]||null);
   if(heading.tagName==='H2'){
-   section={title:heading.textContent.trim().replace(/^\\d+\\.\\s*/,''),number:sections.length+1,lessons:[]};
+   section={title:heading.textContent.trim().replace(/^\d+\.\s*/,''),number:sections.length+1,lessons:[]};
    sections.push(section);
    if(body)section.lessons.push({title:'Overview',body});
    return;
