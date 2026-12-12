@@ -56,10 +56,11 @@ Each topic is divided into individual headings, with a separate high-yield MCQ r
 
 ## Pharmacology
 
-- Block J — Neurosciences II: Parkinson pharmacology and anxiolytic/hypnotic drugs started.
-- Block K — GIT and Hepatobiliary II: LO-mapped workspace created; topic notes added progressively.
-- Block L — Renal, Endocrine and Reproduction II: LO-mapped workspace created; topic notes added progressively.
-- The Pharmacology room uses the same standalone study interface, searchable chapter tree, per-topic progress, highlights, pen, eraser, printing and theme controls as the Gynaecology room.
+- Block J — Neurosciences II: the website currently contains a populated topic collection covering multiple neuroscience pharmacology areas.
+- Block K — GIT and Hepatobiliary II: the website contains a populated topic collection; learning-objective completeness has not yet been independently certified.
+- Block L — Renal, Endocrine and Reproduction II: the website contains a populated topic collection; learning-objective completeness has not yet been independently certified.
+- The Pharmacology room provides a searchable chapter tree, per-topic progress, reading controls, highlights, pen, eraser, printing and theme controls.
+- See the live [Pharmacology study room](https://huzaifa1042-ai.github.io/community-medicine-kmu/pharmacology/) for the current implementation.
 
 ## Use
 Open [the study website](https://huzaifa1042-ai.github.io/community-medicine-kmu/) or open `index.html` directly. No build step, framework, external library, or internet connection is required for the study content. Web searching requires an internet connection. Browser local storage is used for progress and annotations.
