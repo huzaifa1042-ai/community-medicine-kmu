@@ -7,15 +7,6 @@
 <style>
 :root{color-scheme:light;--bg:#f5f4ee;--paper:#fffefa;--ink:#202a25;--muted:#78827b;--line:#e6e8df;--green:#315d49;--soft:#e8f0e9;--gold:#b68b4a;--red:#a34f4f;--shadow:0 12px 35px rgba(30,45,35,.06)}
 [data-theme=dark]{color-scheme:dark;--bg:#151b18;--paper:#1e2722;--ink:#edf1eb;--muted:#a3afa6;--line:#344139;--green:#a6c7ae;--soft:#293a30;--gold:#d6b478;--red:#df9999;--shadow:none}[data-theme=luxe]{color-scheme:light;--bg:#f7f7f5;--paper:#fff;--ink:#243044;--muted:#788293;--line:#e7e2d8;--green:#1e6258;--soft:#f1f5f3;--gold:#b89560;--red:#a34f4f;--shadow:0 16px 42px rgba(35,46,61,.075)}[data-theme=luxe] body{font-family:ui-sans-serif,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.78;letter-spacing:.006em}[data-theme=luxe] .top{background:rgba(255,255,255,.96);box-shadow:0 3px 18px rgba(35,46,61,.035)}[data-theme=luxe] .article{font-family:ui-sans-serif,"Segoe UI",system-ui,sans-serif}
-[data-theme=neon]{color-scheme:dark;--bg:#070812;--paper:#101326;--ink:#f1efff;--muted:#a6a5c7;--line:#29284b;--green:#56e7ff;--soft:#1a1b3a;--gold:#ffd66b;--red:#ff8caa;--shadow:0 14px 42px rgba(0,0,0,.42)}
-[data-theme=neon] .top,[data-theme=neon] .side{background:#0b0d1b;border-color:#29284b}
-[data-theme=neon] .article,[data-theme=neon] .tool-panel,[data-theme=neon] .study-tools,[data-theme=neon] .overview{background:linear-gradient(145deg,#12162b,#17142b);border-color:#38345f;box-shadow:0 0 18px rgba(86,231,255,.07)}
-[data-theme=neon] .btn:hover,[data-theme=neon] .tool-btn:hover,[data-theme=neon] .chapter-item.active{box-shadow:0 0 0 1px rgba(86,231,255,.45),0 0 18px rgba(86,231,255,.12)}
-[data-theme=neon] .home-icon{color:#56e7ff}
-[data-theme=neon] .meter span{background:linear-gradient(90deg,#56e7ff,#b56cff,#ffd66b)}
-[data-theme=neon] .tool-btn.active{color:#56e7ff;border-color:#56e7ff;background:#171b36}
-[data-theme=neon] .study-figure{background:#11152a;border-color:#39365f}
-
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .top{height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4vw;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:20}.top-left{display:flex;align-items:center;gap:12px;min-width:0}.back{color:var(--green);font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}.home-icon{width:36px;height:36px;flex:0 0 36px;display:flex;align-items:center;justify-content:center;padding:0;line-height:0;vertical-align:middle;border:1px solid var(--line);border-radius:9px;background:var(--paper)}.home-icon svg{width:19px;height:19px;display:block;flex:none;margin:0}.brand{min-width:0}.brand strong{display:block;font:600 18px Georgia,serif}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}.top-actions{display:flex;gap:7px}.btn{border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);padding:8px 11px;cursor:pointer;font-size:12px}.btn:hover{background:var(--soft)}.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
 .layout{display:grid;grid-template-columns:310px minmax(0,1fr);min-height:calc(100vh - 66px)}.side{position:sticky;top:66px;height:calc(100vh - 66px);border-right:1px solid var(--line);background:var(--paper);padding:20px 14px;overflow:auto}.side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 14px}.side h2{font:600 19px Georgia,serif;margin:0}.muted{font-size:11px;color:var(--muted)}.overview{padding:11px 12px;margin:0 2px 14px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--soft) 35%,var(--paper))}.overview-line{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px}.overview-line strong{color:var(--green)}.meter{height:4px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:7px}.meter span{display:block;height:100%;background:var(--green);width:0;transition:width .2s}.search{display:flex;align-items:center;gap:8px;height:39px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}.search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:11px}.search-status{min-height:19px;padding:5px 4px 2px;color:var(--muted);font-size:10px}.section-label{font-size:10px;font-weight:800;letter-spacing:.13em;color:var(--green);text-transform:uppercase;margin:13px 5px 7px}.chapter{display:flex;align-items:flex-start;gap:9px;width:100%;padding:9px;border:0;border-radius:9px;background:transparent;color:var(--ink);text-align:left;cursor:pointer;font-size:11px;line-height:1.4}.chapter:hover,.chapter.active{background:var(--soft);color:var(--green)}.chapter.locked{opacity:.58}.num{display:grid;place-items:center;flex:0 0 24px;height:24px;border:1px solid var(--line);border-radius:7px;color:var(--muted);font-size:10px;font-weight:750}.chapter.active .num{border-color:var(--green);color:var(--green)}.chapter-text{flex:1;min-width:0}.chapter-text small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.done-mark{color:var(--green);font-weight:800}
@@ -203,32 +194,20 @@ details[open]>summary .tree-chevron{transform:rotate(45deg);margin-top:3px}
 .hl-sage{background:linear-gradient(transparent 53%,rgba(169,203,183,.52) 53%);border-bottom:1px solid rgba(74,133,97,.56)}
 .hl-rose{background:linear-gradient(transparent 53%,rgba(233,183,189,.50) 53%);border-bottom:1px solid rgba(177,99,111,.5)}
 .hl-lilac{background:linear-gradient(transparent 53%,rgba(201,188,232,.55) 53%);border-bottom:1px solid rgba(126,104,174,.5)}
-
-/* Compact header annotation controls, matching the Community Medicine room */
-.top-actions{align-items:center;gap:6px;flex-wrap:nowrap}
-.header-study-tools{margin:0;padding:3px;gap:3px;flex-wrap:nowrap;border:1px solid var(--line);border-radius:10px;background:var(--paper);box-shadow:var(--shadow)}
-.header-study-tools .tool-btn{width:31px;height:31px;padding:0;display:grid;place-items:center;font-size:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted)}
-.header-study-tools .tool-btn::before{font-size:19px;line-height:1}
-#highlightToggle::before{content:"▰"}#penToggle::before{content:"✎"}#eraserToggle::before{content:"⌫"}
-#full{width:36px;height:36px;padding:0;font-size:0;display:grid;place-items:center}
-#full::before{content:"⛶";font-size:20px;line-height:1}
-.header-study-tools .tool-btn:hover{background:var(--soft);border-color:var(--line)}
-@media(max-width:760px){.top-actions{gap:4px}.header-study-tools{gap:2px;padding:2px}.header-study-tools .tool-btn{width:28px;height:28px}.header-study-tools .tool-btn::before{font-size:18px}#full{width:32px;height:32px}}
-
 </style>
 </head>
 <body>
-<header class="top"><div class="top-left"><button class="btn menu-btn" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">☰</button><a class="back home-icon" href="../study/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.7 8.5-7 8.5 7M5.5 9.4v10h13v-10M9.5 19.4v-6h5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="brand"><strong>Obstetrics &amp; Gynaecology</strong><small>Embedded Notes · Irfan Masood &amp; Wida Elyassi</small></div></div><div class="top-actions"><div class="study-tools header-study-tools" aria-label="Annotation tools">
- 
- <button class="tool-btn" id="highlightToggle" type="button" aria-pressed="false">▰</button>
- <button class="tool-btn" id="penToggle" type="button" aria-pressed="false">✎</button>
- <button class="tool-btn" id="eraserToggle" type="button" aria-pressed="false">⌫</button>
-</div><button class="btn" id="theme" type="button">☾ Theme</button><button class="btn" id="full" type="button">⛶ Fullscreen</button></div></header>
+<header class="top"><div class="top-left"><button class="btn menu-btn" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">☰</button><a class="back home-icon" href="../study/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.7 8.5-7 8.5 7M5.5 9.4v10h13v-10M9.5 19.4v-6h5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="brand"><strong>Obstetrics &amp; Gynaecology</strong><small>Embedded Notes · Irfan Masood &amp; Wida Elyassi</small></div></div><div class="top-actions"><button class="btn" id="theme" type="button">☾ Theme</button><button class="btn" id="full" type="button">⛶ Fullscreen</button></div></header>
 <div class="layout">
 <aside class="side" id="sidebar" aria-label="Study navigation"><div class="side-head"><div><h2>The Study Room</h2><div class="muted">KMU · Obstetrics &amp; Gynaecology</div></div><button class="side-close" id="sideClose" type="button" aria-label="Close navigation">×</button></div><div class="overview"><div class="overview-line"><span id="doneText">0 of 17 chapters completed</span><strong id="donePct">0%</strong></div><div class="meter"><span id="doneBar"></span></div></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Find a chapter…" aria-label="Find a chapter"></label><div class="search-status" id="searchStatus" aria-live="polite"></div><div class="section-label">Part I · Gynaecology</div><nav class="chapter-list" id="chapters" aria-label="Gynaecology chapters"></nav></aside><div class="drawer-backdrop" id="drawerBackdrop"></div>
 <main class="main"><div class="eyebrow" id="sectionLabel">1 · History taking</div><h1 id="chapterTitle">Before starting the consultation</h1><p class="intro" id="chapterIntro">Chapter 1 · The Gynecologic History &amp; Examination</p><div class="chapter-meta"><span class="chip ready" id="chapterStatus">Phase 1 · Notes available</span><span class="chip" id="pageRange">Printed pages 3–12</span><span class="chip">Source-based rewrite</span></div>
 <div class="toolbar"><span class="hint" id="toolbarHint">Text size: Ctrl + + / Ctrl + − (Mac: ⌘ + + / ⌘ + −) · Ctrl + 0 resets</span><button id="print" type="button"><span aria-hidden="true">▤</span> Print notes</button></div>
-
+<div class="study-tools" aria-label="Study tools">
+ <span class="tool-hint">Select text to highlight · Draw directly on the page · Marks are saved per heading.</span>
+ <button class="tool-btn" id="highlightToggle" type="button" aria-pressed="false">▰ Highlighter</button>
+ <button class="tool-btn" id="penToggle" type="button" aria-pressed="false">✎ Pen</button>
+ <button class="tool-btn" id="eraserToggle" type="button" aria-pressed="false">⌫ Eraser</button>
+</div>
 <div class="tool-panel" id="highlightPanel" hidden><span class="tool-caption">Choose a colour, then select text in the notes.</span>
  <button class="swatch" data-highlight="sun" aria-label="Yellow" aria-pressed="true"></button><button class="swatch" data-highlight="sage" aria-label="Green" aria-pressed="false"></button><button class="swatch" data-highlight="rose" aria-label="Rose" aria-pressed="false"></button><button class="swatch" data-highlight="lilac" aria-label="Lilac" aria-pressed="false"></button>
 </div>
@@ -4449,18 +4428,16 @@ function select(i){
  article.innerHTML=savedHighlights[x.id]||x.body;
  $('completeText').textContent='Mark this heading complete when you have finished revising it. Progress is saved in this browser.';
  $('markDone').disabled=false;
- const chapterLessons=lessons.filter(item=>item.chapterIndex===x.chapterIndex);
- const chapterPosition=chapterLessons.findIndex(item=>item.id===x.id)+1;
- $('count').textContent='Heading '+chapterPosition+' of '+chapterLessons.length+' · Chapter '+(x.chapterIndex+1);
+ $('count').textContent='Heading '+(active+1)+' of '+lessons.length;
  $('prev').disabled=active===0;$('next').disabled=active===lessons.length-1;
  renderNav();progress();article.style.fontSize=fontSize+'px';refreshAnnotationModes();requestAnimationFrame(resizePenCanvas);window.scrollTo({top:0,behavior:'smooth'});
 }
 $('search').addEventListener('input',renderNav);
 $('markDone').addEventListener('click',()=>{const id=current().id;if(completed.has(id))completed.delete(id);else completed.add(id);write('gynae:heading-completed-v2',[...completed]);renderNav();progress()});
 $('prev').addEventListener('click',()=>select(active-1));$('next').addEventListener('click',()=>select(active+1));
-$('theme').addEventListener('click',()=>{const modes=['light','dark','luxe','neon'],current=root.dataset.theme||'light',next=modes[(modes.indexOf(current)+1)%modes.length];root.dataset.theme=next;write('gynae:theme',next);paintTheme()});
-function paintTheme(){const mode=root.dataset.theme||'light',labels={light:'☀ Light',dark:'☾ Dark',luxe:'✦ Luxe',neon:'✧ Neon'};$('theme').textContent=labels[mode];$('theme').setAttribute('aria-pressed',String(mode==='luxe'));$('theme').title='Current appearance: '+mode+'. Click to cycle Light, Dark, Luxe and Neon.'}
-const savedTheme=read('gynae:theme','light');if(['light','dark','luxe','neon'].includes(savedTheme))root.dataset.theme=savedTheme;paintTheme();
+$('theme').addEventListener('click',()=>{const modes=['light','dark','luxe'],current=root.dataset.theme||'light',next=modes[(modes.indexOf(current)+1)%modes.length];root.dataset.theme=next;write('gynae:theme',next);paintTheme()});
+function paintTheme(){const mode=root.dataset.theme||'light',labels={light:'☀ Light',dark:'☾ Dark',luxe:'✦ Luxe'};$('theme').textContent=labels[mode];$('theme').setAttribute('aria-pressed',String(mode==='luxe'));$('theme').title='Current appearance: '+mode+'. Click to cycle Light, Dark and Luxe.'}
+const savedTheme=read('gynae:theme','light');if(['light','dark','luxe'].includes(savedTheme))root.dataset.theme=savedTheme;paintTheme();
 $('full').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{$('toolbarHint').textContent='Fullscreen is not available in this browser window.'}});
 document.addEventListener('fullscreenchange',()=>$('full').textContent=document.fullscreenElement?'✕ Exit':'⛶ Fullscreen');
 function setReadingSize(next){fontSize=Math.max(12,Math.min(22,next));$('paperStage').style.zoom=String(fontSize/15);$('toolbarHint').textContent='Text size: '+fontSize+'px · Ctrl / ⌘ + Plus or Minus · Ctrl / ⌘ + 0 resets';}
