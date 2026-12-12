@@ -4358,19 +4358,26 @@ const article=$('article'),sourceMarkup=article.innerHTML;
 function parseSections(markup){
  const template=document.createElement('template');template.innerHTML=markup;
  const sections=[];let section=null,lesson=null,prelude=[];
- const flushPrelude=()=>{if(section&&prelude.length){const meaningful=prelude.some(n=>n.textContent.trim());if(meaningful)section.lessons.push({title:section.title.toLowerCase().includes('quick revision checklist')?'Checklist':'Overview',body:prelude.map(n=>n.outerHTML||n.textContent).join('')});prelude=[]}};
- [...template.content.childNodes].forEach(node=>{
-  if(node.nodeType===Node.TEXT_NODE&&!node.textContent.trim())return;
-  if(node.nodeType===Node.ELEMENT_NODE&&node.tagName==='H2'){
-   flushPrelude();section={title:node.textContent.trim().replace(/^\d+\.\s*/,''),number:sections.length+1,lessons:[]};sections.push(section);lesson=null;prelude=[];
-  }else if(node.nodeType===Node.ELEMENT_NODE&&node.tagName==='H3'){
-   flushPrelude();lesson={title:node.textContent.trim(),body:''};section.lessons.push(lesson);
-  }else{
-   const markupNode=node.nodeType===Node.ELEMENT_NODE?node.outerHTML:node.textContent;
-   if(lesson)lesson.body+=markupNode;
-   else if(section)prelude.push(node.cloneNode(true));
+ const flushPrelude=()=>{if(section&&prelude.length){const meaningful=prelude.some(n=>n.textContent.trim());if(meaningful)section.lessons.push({title:'Overview',body:prelude.map(n=>n.outerHTML||n.textContent).join('')});prelude=[]}};
+ // Walk nested source containers as well as direct children. Some chapters wrap
+ // headings in layout divs; a direct-child-only scan silently returned zero lessons.
+ const visit=(node)=>{
+  if(node.nodeType===Node.TEXT_NODE){if(node.textContent.trim()){if(lesson)lesson.body+=node.textContent;else if(section)prelude.push(node.cloneNode(true))}return}
+  if(node.nodeType!==Node.ELEMENT_NODE)return;
+  if(node.tagName==='H2'){
+   flushPrelude();section={title:node.textContent.trim().replace(/^\d+\.\s*/,''),number:sections.length+1,lessons:[]};sections.push(section);lesson=null;return;
   }
- });
+  if(node.tagName==='H3'){
+   flushPrelude();
+   if(!section){section={title:'General',number:sections.length+1,lessons:[]};sections.push(section)}
+   lesson={title:node.textContent.trim(),body:''};section.lessons.push(lesson);return;
+  }
+  const hasStructuralHeading=node.querySelector&&node.querySelector('h2,h3');
+  if(hasStructuralHeading){[...node.childNodes].forEach(visit);return}
+  if(lesson)lesson.body+=node.outerHTML;
+  else if(section)prelude.push(node.cloneNode(true));
+ };
+ [...template.content.childNodes].forEach(visit);
  flushPrelude();
  return sections.map(section=>({...section,lessons:section.lessons.filter(x=>x.body.trim())}));
 }
