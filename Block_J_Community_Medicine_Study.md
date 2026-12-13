@@ -1514,7 +1514,7 @@ Maintains healthy relationships.
 
 Neuropsychiatric conditions have a point prevalence of about 10% in adults (about 450 million people). **India:** Mental morbidity of not less than 18–20 per 1,000.
 
-> **Updated epidemiology — separate from Haroon's source:** The source's estimate of about 450 million people is an older figure. WHO's 2026 fact sheet reports that nearly 1.2 billion people (nearly 1 in 7) were living with a mental disorder in 2023. Keep the source figure identifiable for historical/exam context; use the newer estimate when discussing current global burden. [WHO, Mental disorders (2026)](https://www.who.int/news-room/fact-sheets/detail/mental-disorders).
+> **Updated epidemiology — separate from Haroon's source:** The source's estimate of about 450 million people is an older figure. WHO's fact sheet dated 11 September 2026 states that more than a billion people live with a mental health condition. Keep the source figure identifiable for historical/exam context; use current WHO data when discussing global burden. [WHO, Mental health (11 September 2026)](https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-response).
 
 ### 2. Classification of Mental Disorders
 
@@ -1639,7 +1639,7 @@ flowchart TD
 **Insanity Defence:** Mental disease may remove criminal responsibility if, at the time of the act, the person could not: Understand the nature or quality of the act; or
 Recognise that the act was wrong.
 
-> **Pakistan legal context — separate from Haroon's source:** The M'Naghten-type test is reflected in section 84 of the Pakistan Penal Code. The statutory wording includes inability to know the nature of the act, or that the act is wrong **or contrary to law**. Haroon's summary is a revision shorthand; learn the current statutory wording and local case-law interpretation for legal context. [Pakistan Code — Pakistan Penal Code, section 84](https://pakistancode.gov.pk/pdffiles/administratord5622ea3f15bfa00b17d2cf7770a8434.pdf).
+> **Pakistan legal context — separate from Haroon's source:** Pakistan Code's consolidated Pakistan Penal Code text (last amended 16 February 2017) states that a person is exempt if, at the time, because of unsoundness of mind, they were incapable of knowing the nature of the act or that they were doing what was either wrong **or contrary to law**. This is a M'Naghten-type cognitive test. Haroon's summary is a revision shorthand; verify later amendments and local case law. [Pakistan Code — Pakistan Penal Code, section 84](https://pakistancode.gov.pk/pdffiles/administratoracbdabf2b79c8956d6ea4804fcceb92d.pdf).
 
 ### High-Yield MCQ Review
 1. **Mental Health:** Balance between a person and their surroundings, with healthy relationships and the ability to manage daily life. It is more than the absence of illness. 🔥 **KIMS - 2023**
