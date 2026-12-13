@@ -1658,6 +1658,58 @@ body.drawer-open{overflow:hidden}
 </ul>
 <p class="source-note">Source alignment: Haroon, Block J Pharmacology, Section 8 “Alcohols and Drugs of Abuse” (pp. 28–31; LOs 124–133 and 151–159). Drug-specific management is summarised for revision; acute intoxication and withdrawal require current local protocols.</p>
 
+
+<h2 id="cns-stimulants-block-j">12. CNS stimulants and respiratory analeptics · Block J topic 9</h2>
+<p><strong>KMU learning objectives (Block J LOs 28–31):</strong> Classify CNS stimulants and respiratory analeptics; describe methylxanthines, modafinil, sibutramine, strychnine, doxapram and nikethamide.</p>
+
+<h3>1. Classification</h3>
+<table><thead><tr><th>Class</th><th>Examples</th></tr></thead><tbody>
+<tr><td>Methylxanthines</td><td>Caffeine, theophylline, theobromine.</td></tr>
+<tr><td>Psychostimulants</td><td>Amphetamines, cocaine, modafinil.</td></tr>
+<tr><td>Appetite suppressant</td><td>Sibutramine (withdrawn/restricted in many settings because of cardiovascular risk).</td></tr>
+<tr><td>Spinal cord stimulant</td><td>Strychnine (highly toxic; not a therapeutic stimulant).</td></tr>
+<tr><td>Respiratory analeptics</td><td>Doxapram, nikethamide (older agents; limited contemporary use).</td></tr>
+</tbody></table>
+
+<h3>2. Methylxanthines</h3>
+<table><thead><tr><th>Drug</th><th>Natural source</th><th>High-yield point</th></tr></thead><tbody>
+<tr><td>Caffeine</td><td>Coffee</td><td>Strong CNS stimulant within the group.</td></tr>
+<tr><td>Theophylline</td><td>Tea</td><td>Bronchodilator with a narrow therapeutic index.</td></tr>
+<tr><td>Theobromine</td><td>Cocoa</td><td>Less potent CNS stimulant than caffeine.</td></tr>
+</tbody></table>
+<ul>
+<li><strong>Mechanism:</strong> adenosine-receptor antagonism increases CNS activity; phosphodiesterase inhibition raises intracellular cAMP, contributing to bronchodilation and cardiac stimulation.</li>
+<li><strong>Effects:</strong> increased alertness, reduced fatigue, insomnia, mild diuresis, increased gastric acid secretion and cardiac stimulation.</li>
+<li><strong>Relative potency:</strong> CNS stimulation is generally caffeine greater than theophylline greater than theobromine; cardiac stimulation is more prominent with theophylline than caffeine.</li>
+<li><strong>Theophylline toxicity:</strong> nausea, vomiting, tremor, agitation, seizures and potentially serious tachyarrhythmias. It has a narrow therapeutic index and numerous interactions.</li>
+<li><strong>Clinical context:</strong> theophylline is now used less often for asthma because safer, more effective inhaled options are available; monitor levels and interactions when it is prescribed.</li>
+</ul>
+
+<h3>3. Other CNS stimulants</h3>
+<ul>
+<li><strong>Modafinil:</strong> wakefulness-promoting agent used for narcolepsy and selected sleep-related disorders. It is not a substitute for adequate sleep; interactions and serious skin or psychiatric reactions are possible.</li>
+<li><strong>Amphetamines:</strong> increase synaptic noradrenaline and dopamine by promoting release and altering transporter function. Therapeutic uses include ADHD and narcolepsy in selected patients; misuse can cause dependence, psychosis and cardiovascular toxicity.</li>
+<li><strong>Cocaine:</strong> blocks reuptake of dopamine, noradrenaline and serotonin. Toxicity includes hypertension, tachyarrhythmias, seizures, hyperthermia and myocardial ischaemia.</li>
+<li><strong>Sibutramine:</strong> inhibits noradrenaline and serotonin reuptake to suppress appetite. It was withdrawn or restricted in many countries because of increased cardiovascular events; it is not a routine current obesity treatment.</li>
+<li><strong>Strychnine:</strong> blocks inhibitory glycine receptors in the spinal cord, causing severe painful muscle spasms and convulsions. It is a poison, not a therapeutic CNS stimulant.</li>
+</ul>
+
+<h3>4. Respiratory analeptics</h3>
+<table><thead><tr><th>Drug</th><th>Action / distinction</th><th>Clinical note</th></tr></thead><tbody>
+<tr><td><strong>Doxapram</strong></td><td>Stimulates peripheral chemoreceptors and, at higher doses, the respiratory centre.</td><td>Can cause agitation, hypertension, arrhythmias and seizures; it has a limited role and does not replace airway support or ventilation.</td></tr>
+<tr><td><strong>Nikethamide</strong></td><td>Older respiratory stimulant with central and peripheral actions.</td><td>Obsolete or unavailable in many settings because of limited benefit and toxicity, including convulsions.</td></tr>
+</tbody></table>
+
+<h3>High-yield recall</h3>
+<ul>
+<li>Methylxanthines: caffeine, theophylline and theobromine; adenosine antagonism is a key mechanism.</li>
+<li>Theophylline has a narrow therapeutic index; toxicity can cause seizures and arrhythmias.</li>
+<li>Modafinil promotes wakefulness; amphetamines increase monoamine signalling; cocaine blocks monoamine reuptake.</li>
+<li>Strychnine blocks inhibitory glycine receptors and causes convulsions.</li>
+<li>Doxapram and nikethamide are respiratory stimulants, but their clinical role is limited and they do not replace respiratory support.</li>
+</ul>
+<p class="source-note">Source alignment: Haroon, Block J Pharmacology, Section 9 “CNS Stimulants and Respiratory Analeptics” (pp. 32–33; LOs 28–31). Older agents are labelled as such to distinguish examination content from routine contemporary practice.</p>
+
 <h2>1. Block K · GIT and hepatobiliary pharmacology</h2>
 <h3>Chapter map and learning-objective tracker</h3>
 <p>This block contains revision notes on antiemetics, acid-peptic disease, laxatives and antidiarrhoeal drugs, inflammatory bowel disease, hepatobiliary disorders, and supplementary pancreatic pharmacology. Use the chapter map to navigate the current notes; verify exact item-by-item coverage against the official Block K learning objectives.</p>
@@ -3626,7 +3678,7 @@ const blockKSplit=splitChapterMarkup($('chapter2-source').innerHTML,'1. Block K 
 const sourceMarkupByChapter=[sourceMarkup+blockKSplit.before,blockKSplit.after,$('chapter3-source').innerHTML];
 const sectionSets=sourceMarkupByChapter.map(parseSections);
 const lessonSets=sectionSets.map((set,ci)=>set.flatMap((section,si)=>section.lessons.map((lesson,li)=>{
- const movedNeuroscienceTopic=ci===0&&section.number>=6&&section.number<=11;
+ const movedNeuroscienceTopic=ci===0&&section.number>=6&&section.number<=12;
  const stableChapter=movedNeuroscienceTopic?2:ci+1;
  const stableSection=movedNeuroscienceTopic?section.number-5:(ci===1?section.number+4:section.number);
  return {...lesson,chapterIndex:ci,chapter:chapterNames[ci],section:section.title,sectionNumber:section.number,sectionIndex:si,lessonNumber:li+1,id:'pharma-c'+stableChapter+'-'+stableSection+'-'+(li+1)};
