@@ -608,14 +608,16 @@ document.addEventListener("keydown",event=>{
  else if(event.key==="0"||event.code==="Digit0"||event.code==="Numpad0"){event.preventDefault();event.stopPropagation();setReadingFontSize(15);}
 },true);
 setReadingFontSize(readingFontSize);
+const savedCurrentIdRaw=readText("cm-current-id","");
 const savedCurrentRaw=readText("cm-current","");
 const savedCurrent=savedCurrentRaw===""?null:Number(savedCurrentRaw);
-const savedCurrentId=Number.isInteger(savedCurrent)&&lessons[savedCurrent]?lessons[savedCurrent].id:null;
+const savedCurrentId=savedCurrentIdRaw||(Number.isInteger(savedCurrent)&&lessons[savedCurrent]?lessons[savedCurrent].id:null);
 const blockOrder={J:0,K:1,L:2};
 lessons.sort((a,b)=>(blockOrder[a.block]??99)-(blockOrder[b.block]??99));
 const defaultCurrent=Math.max(0,lessons.findIndex(lesson=>lesson.block==="J"&&lesson.title==="Block J · Overview"));
 let current=savedCurrentId?Math.max(0,lessons.findIndex(lesson=>lesson.id===savedCurrentId)):defaultCurrent;
 writeText("cm-current",String(current));
+writeText("cm-current-id",lessons[current]?.id||"");
 let highlightMode=false,penMode=false,eraserMode=false,highlightColor="sun",penColor="#315d49",penWidth=2.5;
 let activeStroke=null,activeEraser=false,penDrawQueued=false,selectedWebText="",navSearchOpenState=null;
 const penColors={ink:"#315d49",blue:"#477cb8",berry:"#a85d73",charcoal:"#4a514d"};
@@ -829,6 +831,7 @@ function render(){
  $("progressLabel").textContent="Block "+d.block+" · heading progress";
  $("progressPct").textContent=blockPosition+" / "+blockLessons.length;
  writeText("cm-current",current);
+ writeText("cm-current-id",lessons[current]?.id||"");
  renderNav();
  requestAnimationFrame(resizePenCanvas);
  window.scrollTo({top:0,behavior:"smooth"});
