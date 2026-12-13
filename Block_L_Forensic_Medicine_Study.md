@@ -4,22 +4,23 @@
 
 Source-preserving, exam-oriented revision notes. The original `Block_L_Forensic_Medicine_copy.md` is retained unchanged. Original section order, KMU learning objectives, topic explanations, tables and MCQ pointers are preserved. Repeated page furniture and the embedded source image payload are omitted.
 
-## Contents
+## Original source contents and page references
 
-1. ETHICS OF ORGAN TRANSPLANTATION AND HOTA
-2. IMPOTENCE AND STERILITY
-3. STERILIZATION
-4. ARTIFICIAL INSEMINATION, TEST-TUBE BABY AND SURROGACY
-5. VIRGINITY AND THE HYMEN
-6. PREGNANCY
-7. DELIVERY
-8. LEGITIMACY, PATERNITY AND DISSOLUTION OF MARRIAGE
-9. RAPE AND INCEST
-10. ZINA (HUDOOD ORDINANCE 1979\)
-11. UNNATURAL SEXUAL OFFENCES
-12. SEXUAL PERVERSIONS
-13. ABORTION
-
+| # | Original section | Source page |
+|---:|---|---:|
+| 1 | Ethics of Organ Transplantation and HOTA | 3 |
+| 2 | Impotence and Sterility | 5 |
+| 3 | Sterilization | 7 |
+| 4 | Artificial Insemination, Test-Tube Baby and Surrogacy | 8 |
+| 5 | Virginity and the Hymen | 9 |
+| 6 | Pregnancy | 11 |
+| 7 | Delivery | 13 |
+| 8 | Legitimacy, Paternity and Dissolution of Marriage | 15 |
+| 9 | Rape and Incest | 17 |
+| 10 | Zina (Hudood Ordinance 1979) | 20 |
+| 11 | Unnatural Sexual Offences | 22 |
+| 12 | Sexual Perversions | 25 |
+| 13 | Abortion | 27 |
 ---
 ## Section 1: ETHICS OF ORGAN TRANSPLANTATION AND HOTA
 
@@ -1088,6 +1089,11 @@ Trapped moisture promotes fungal growth and damages DNA.
 
 
 **F O R E N S I C M E D I C I N E R E N A L \- I I & E N D O C R I N E \- I I**  
+
+
+
+
+### Incest
 
 **Definition:** Sexual intercourse between persons within the prohibited degrees of relationship (father and daughter, brother and sister).  
 
