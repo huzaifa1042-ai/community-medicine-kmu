@@ -442,8 +442,9 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
  background-size:400% 400%;animation:aurora-drift 22s ease-in-out infinite;
  color:var(--ink);font-family:ui-sans-serif,"Segoe UI",system-ui,sans-serif
 }
+:root[data-theme=glass] .app{position:relative;z-index:1}
 :root[data-theme=glass] body:before,:root[data-theme=glass] body:after{
- content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px);
+ content:"";position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(2px);
  opacity:.58;will-change:transform
 }
 :root[data-theme=glass] body:before{
