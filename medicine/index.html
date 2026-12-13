@@ -24,7 +24,7 @@ const blocks=[{"label":"J · Medicine","source":"Block_J_Medicine_copy.md","sect
 const $=id=>document.getElementById(id);
 let blockIndex=0,sectionIndex=0,flat=[],active=-1,viewed=new Set();
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function inline(s){return s.replace(/\\\*\\\*(.+?)\\\*\\\*/g,'<strong>$1</strong>').replace(/\\*(.+?)\\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>');}
+function inline(s){return s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\\*(.+?)\\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>');}
 function md(src){
  const lines=src.replace(/\r/g,'').split('\n'),out=[];let i=0;
  while(i<lines.length){let line=lines[i];
