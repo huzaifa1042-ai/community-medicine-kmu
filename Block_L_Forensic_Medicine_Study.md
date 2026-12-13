@@ -135,6 +135,11 @@ Source-preserving, exam-oriented revision notes. The original `Block_L_Forensic_
 ---
 ## Section 2: IMPOTENCE AND STERILITY
 
+
+> **Visual recall — Donor eligibility and approval pathway**
+>
+> Living donor (age ≥18; voluntary, no coercion) → close blood relative? If yes, proceed through the prescribed safeguards. If no, obtain prior Evaluation Committee approval → transplantation only at a recognised centre.
+
 ### Impotence and Sterility: Definitions and Differences
 
 **KMU LOs:** Define impotence and sterility, explain their causes in males and females, how to examine a case, the difference between them and their medicolegal importance (Endocrine & Reproduction LOs 265–270)
@@ -606,6 +611,11 @@ Signs are grouped as **presumptive, probable or conclusive**.
 
 ## Section 6: PREGNANCY
 
+
+> **Visual recall — Pregnancy evidence hierarchy**
+>
+> Presumptive signs (symptoms) → Probable signs (objective findings/tests) → Conclusive signs (direct evidence of fetus).
+
 ### Signs of Pregnancy in the Deceased
 
 **KMU LOs:** Define pregnancy and describe its presumptive, probable and conclusive signs, the signs in the dead and the medicolegal aspects (Endocrine & Reproduction LOs 283–288)
@@ -718,6 +728,11 @@ Signs are grouped as **presumptive, probable or conclusive**.
 | **Lochia Alba**  | White  | Days 10–15 |
 
 ## Section 7: DELIVERY
+
+
+> **Visual recall — Lochia sequence**
+>
+> Lochia rubra (red) → lochia serosa (pink/brown) → lochia alba (pale/whitish).
 
 ### Uterine Involution After Delivery
 
@@ -999,6 +1014,11 @@ Collect evidence and prevent sexually transmitted infections and pregnancy.
 **Initial assault care:** Psychosocial support, consent-based examination, evidence collection, STI prophylaxis and emergency contraception.
 
 ## Section 9: RAPE AND INCEST
+
+
+> **Visual recall — Forensic examination workflow**
+>
+> Safety and informed consent → history → examination and documentation → appropriate specimen collection → label/seal and maintain chain of custody → treatment and follow-up.
 
 ### Medicolegal Examination of the Accused
 
@@ -1509,6 +1529,11 @@ Elongated glans (*dog-ear penis*) in habitual participants.
 **In advanced pregnancy:** Abdominal injury, strenuous work or straining during defaecation contribute.
 
 ## Section 13: ABORTION
+
+
+> **Visual recall — PPC classification recall**
+>
+> Organs not yet formed → isqat-i-haml (PPC 338/338A). Some limbs or organs formed → isqat-i-janin (PPC 338B/338C). The statutory distinction is organ formation, not a fixed gestational-week cutoff.
 
 ### Therapeutic Abortion
 
