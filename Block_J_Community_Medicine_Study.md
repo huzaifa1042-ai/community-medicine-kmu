@@ -152,7 +152,6 @@ Better sanitation, antibiotics, and vaccination increase life expectancy.
 **Hepatitis D incidence:** Hepatitis B vaccination prevents HDV coinfection by preventing HBV infection. 🔥 **HIV prevention:** Target high-risk groups with education, testing and prevention coverage. 🔥
 
 ### High-Yield MCQ Review
-
 1. **Epidemiology:** Study of how health conditions are distributed in populations, what causes them, and how this knowledge can control health problems. 🔥 **KMU**
 2. **Determinants in the definition of epidemiology** — sources, risk factors, causes and agents (all of the above). 🔥 **KIMS - 2023**
 3. **Not a component of the epidemiological triangle** — disease (agent, host and environment are). 🔥 **RMC - 2023**
@@ -167,8 +166,7 @@ Better sanitation, antibiotics, and vaccination increase life expectancy.
 12. **Disease Occurrence and Trends — endemic:** Constant presence in a specific geography. 🔥 **KMU; KMU**
 13. **Disease Occurrence and Trends — active surveillance:** Staff actively seek cases, improving completeness and accuracy of reporting. 🔥 **NWSM - 2026; NWSM - 2022**
 14. **Fall in malaria frequency over 50 years** — secular trend. 🔥 **WMC - 2025; KMU; KMU**
-15. **Epidemic recurring every 3 years** — cyclical trend.
-🔥 **KGMC - 2023**
+15. **Epidemic recurring every 3 years** — cyclical trend. 🔥 **KGMC - 2023**
 16. **Seasonal variation:** Compare disease incidence across seasons. 🔥 **KMU**
 17. **Disease Occurrence and Trends — dengue outbreaks:** Four viral serotypes permit reinfection and recurrent outbreaks in the same area. 🔥 **KMU**
 18. **Sudden release of radiation (Chernobyl) affecting thousands at once** — point source epidemic. 🔥 **NWSM - 2025; GMC - 2026**
@@ -182,9 +180,7 @@ Better sanitation, antibiotics, and vaccination increase life expectancy.
 26. **Carrier State — primary case:** First case introduced into a population; index case is first detected. 🔥 **KMU**
 27. **Carrier State — healthy (Asymptomatic):** Never develops clinical disease; considered especially important for transmission; Polio, meningococcal meningitis, Salmonella, cholera 🔥 **KMU; KMU**
 28. **Levels of Prevention — secondary:** Early diagnosis and treatment; 🔥 **KMU**
-29. **Levels of Prevention — hepatitis D incidence:** Hepatitis B vaccination prevents HDV coinfection by preventing HBV infection.
-
-🔥 **NWSM - 2026**
+29. **Levels of Prevention — hepatitis D incidence:** Hepatitis B vaccination prevents HDV coinfection by preventing HBV infection. 🔥 **NWSM - 2026**
 30. **HIV prevention:** Target high-risk groups with education, testing and prevention coverage. 🔥 **KMU**
 
 ---
@@ -315,10 +311,7 @@ Drawback: cannot compare populations with different age structures.
 **Key Point:** IPR is the most sensitive indicator of recent malaria transmission in a community. 🔥
 
 ### High-Yield MCQ Review
-
-1. **Measures of Morbidity — incidence:** New cases of a disease in a defined population during a specified period.
-
-🔥 **KMU; KMC - 2024; NWSM - 2023; KIMS - 2023**
+1. **Measures of Morbidity — incidence:** New cases of a disease in a defined population during a specified period. 🔥 **KMU; KMC - 2024; NWSM - 2023; KIMS - 2023**
 2. **Morbidity rate:** Frequency of illness episodes in a population during a stated period. 🔥 **KMU**
 3. **Denominator of incidence** — population at risk. 🔥 **KGMC - 2023**
 4. **Measures of Morbidity — at-risk denominator:** Exclude people lacking the organ susceptible to the disease. 🔥 **NWSM - 2022**
@@ -335,9 +328,7 @@ Drawback: cannot compare populations with different age structures.
 15. **Rate for the magnitude of a health problem for planning** — prevalence. 🔥 **KMC - 2024; KMU**
 16. **Cross-sectional study** — determines the prevalence of disease. 🔥 **KMU**
 17. **Measures of Morbidity — relationship:** P \= I × D (prevalence \= incidence × duration). 🔥 **KMU; KMU**
-18. **New treatment that delays death without cure** — prevalence increases.
-
-🔥 **KMC - 2025; KMU; KMU; WMC - 2025; KMU - 2022; KIMS - 2023; NWSM - 2022; NWSM - 2026**
+18. **New treatment that delays death without cure** — prevalence increases. 🔥 **KMC - 2025; KMU; KMU; WMC - 2025; KMU - 2022; KIMS - 2023; NWSM - 2022; NWSM - 2026**
 19. **Measures of Morbidity:** Disease commoner in children than adults, but prevalence equal — Higher in children; Equal, so the duration is shorter in children 🔥 **KMU; KMU**
 20. **Measures of Morbidity — recovery and death:** Shorten disease duration and lower prevalence. 🔥 **KMU**
 21. **Outbreak case definition** — clinical criteria plus time, place and person. 🔥 **NWSM - 2023**
@@ -346,9 +337,7 @@ Drawback: cannot compare populations with different age structures.
 24. **City of 100,000 with 1,000 deaths** — crude death rate 10 per 1,000. 🔥 **KIMS - 2023; KGMC - 2023**
 25. **Cause-specific mortality:** Deaths from one cause ÷ population × reporting factor. 🔥 **KIMS - 2023**
 26. **Sex-specific mortality:** Deaths among one sex ÷ population of that sex × multiplier. 🔥 **WMC - 2023; NWSM - 2023; WMC - 2024**
-27. **Case fatality rate (CFR):** Killing power or virulence of a disease; (deaths from disease ÷ cases of disease) × 100.
-
-🔥 **KIMS - 2023; KMU; KMC - 2025; WMC - 2024; WMC - 2023; KMC - 2024; WMC - 2025; KMU**
+27. **Case fatality rate (CFR):** Killing power or virulence of a disease; (deaths from disease ÷ cases of disease) × 100. 🔥 **KIMS - 2023; KMU; KMC - 2025; WMC - 2024; WMC - 2023; KMC - 2024; WMC - 2025; KMU**
 28. **Measures of Mortality:** Highest in rabies (100% if symptomatic), tetanus and Congo fever. 🔥 **KMU; KMU**
 29. **Proportional mortality rate (PMR):** Proportion of total deaths due to a specific cause; shows the burden of a specific cause of death. 🔥 **WMC - 2024; KMC - 2025; WMC - 2024; WMC - 2023**
 30. **Comparing death rates of Nepal and Pakistan** — standardised mortality rates. 🔥 **KIMS - 2023**
@@ -513,48 +502,30 @@ Sunscreen footballers; hyperlipidaemia and stroke. 🔥
 **6 Biological gradient:** Greater exposure corresponds to greater disease risk. 🔥
 
 ### High-Yield MCQ Review
-
 1. **Experimental:** Randomised controlled trial (RCT) and non-randomised trials. 🔥 **KMU; KMU**
 2. **Snack study showing weight gain** — lack of a control group. 🔥 **KMC - 2025; KMU - 2022; KMU**
 3. **Recording all COVID-19 symptoms for a case definition** — case series. 🔥 **KMC - 2025**
 4. **Other name of a cross-sectional study** — prevalence study. 🔥 **KGMC - 2023; RMC - 2023; KIMS - 2023**
-5. **Hypertension load, cholera carriers, kabaddi oral lesions, genotype and carotid thickness** — cross-sectional study.
-
-🔥 **NWSM - 2025; KMC - 2023; WMC - 2025; NWSM - 2026; KMU**
-6. **Case-Control Study — direction:** Start with disease status, then look back for possible exposures.
-
-🔥 **KGMC - 2023; KMC - 2025; NWSM - 2025; GMC - 2026; NWSM - 2022; NWSM - 2022; NWSM - 2026; KMU; KMU**
+5. **Hypertension load, cholera carriers, kabaddi oral lesions, genotype and carotid thickness** — cross-sectional study. 🔥 **NWSM - 2025; KMC - 2023; WMC - 2025; NWSM - 2026; KMU**
+6. **Case-Control Study — direction:** Start with disease status, then look back for possible exposures. 🔥 **KGMC - 2023; KMC - 2025; NWSM - 2025; GMC - 2026; NWSM - 2022; NWSM - 2022; NWSM - 2026; KMU; KMU**
 7. **Breast cancer and OCP, gastritis and smoking, Parkinson's and pesticides, autism and MMR, lung cancer and smoking, thalidomide** — case-control study. 🔥 **NWSM - 2023; GMC - 2026**
 8. **Controls for hospital ALL cases** — outpatient-clinic children without ALL. 🔥 **NWSM - 2025**
-9. **Case-Control Study — odds ratio:** OR \= ad/bc (cross-product), the measure of a case-control study.
-
-🔥 **KGMC - 2023; KMC - 2024; NWSM - 2022; NWSM - 2022**
+9. **Case-Control Study — odds ratio:** OR \= ad/bc (cross-product), the measure of a case-control study. 🔥 **KGMC - 2023; KMC - 2024; NWSM - 2022; NWSM - 2022**
 10. **Case-Control Study — oR vs RR:** OR estimates RR in rare disease; incidence exposed ÷ non-exposed is RR, exact only in a cohort. 🔥 **RMC - 2023; NWSM - 2022**
 11. **Maize storage OR** — 12.0. 🔥 **NWSM - 2023**
 12. **Smoking and Parkinson's OR** — 0.35. 🔥 **KGMC - 2023**
 13. **Smoking and pancreatic cancer OR** — 1.67. 🔥 **KGMC - 2023**
 14. **OR of 4** — 4 times greater chance in users. 🔥 **WMC - 2025**
-15. **Example of case-control use** — environmental exposures such as electromagnetic fields.
-
-🔥 **WMC - 2025; RMC - 2023; NWSM - 2022; KMU**
+15. **Example of case-control use** — environmental exposures such as electromagnetic fields. 🔥 **WMC - 2025; RMC - 2023; NWSM - 2022; KMU**
 16. **Main disadvantage is recall bias** — case-control. 🔥 **KMC - 2024**
-17. **Cohort Study — direction:** Begin with exposed and unexposed people who are initially disease-free, then assess outcomes.
-
-🔥 **NWSM - 2023; RMC - 2023; NWSM - 2026; KIMS - 2023; NWSM - 2022**
+17. **Cohort Study — direction:** Begin with exposed and unexposed people who are initially disease-free, then assess outcomes. 🔥 **NWSM - 2023; RMC - 2023; NWSM - 2026; KIMS - 2023; NWSM - 2022**
 18. **Framingham, Women's Health Study, Gulf War troops, diet, vegetarians, sunscreen, hyperlipidaemia** — (prospective) cohort. 🔥 **KGMC - 2023; KMC - 2024; NWSM - 2023**
 19. **2003 records used in 2023; 1935 records examined in 1980** — historical (retrospective) cohort. 🔥 **NWSM - 2023; WMC - 2023**
-20. **Meaning of relative risk; measure for traffic police and COPD** — ratio of risk in exposed vs not exposed; RR.
-
-🔥 **KMU; KMC - 2025; KMC - 2024; KIMS - 2023**
+20. **Meaning of relative risk; measure for traffic police and COPD** — ratio of risk in exposed vs not exposed; RR. 🔥 **KMU; KMC - 2025; KMC - 2024; KIMS - 2023**
 21. **Oestrogen and MI** — RR 0.66. 🔥 **NWSM - 2025**
-22. **Cohort Study — advantages:** Establishes the time sequence between exposure and disease (e.g., obesity before diabetes; acetaminophen exposure and neural tube defects).
-
-🔥 **KMC - 2023; KGMC - 2023; KMU**
-23. **Gold standard for comparing drugs; random allocation of drugs or vaccines** — RCT (clinical trial).
-
-🔥 **KMC - 2024; KMC - 2025; GMC - 2026; KMU**
-24. **Similar disease severity at entry** — randomisation.
-🔥 **WMC - 2025; RMC - 2023; KMU**
+22. **Cohort Study — advantages:** Establishes the time sequence between exposure and disease (e.g., obesity before diabetes; acetaminophen exposure and neural tube defects). 🔥 **KMC - 2023; KGMC - 2023; KMU**
+23. **Gold standard for comparing drugs; random allocation of drugs or vaccines** — RCT (clinical trial). 🔥 **KMC - 2024; KMC - 2025; GMC - 2026; KMU**
+24. **Similar disease severity at entry** — randomisation. 🔥 **WMC - 2025; RMC - 2023; KMU**
 25. **Double-blind** — neither observer nor participant knows. 🔥 **KMU; WMC - 2025; WMC - 2024; WMC - 2023; KGMC - 2023**
 26. **20 ward patients randomised to groups** — concurrent parallel. 🔥 **WMC - 2024**
 27. **Typhoid vaccine (100 vs 600 cases of 2,500 each)** — efficacy 83.3%. 🔥 **WMC - 2024**
@@ -661,7 +632,6 @@ effect. 🔥
 **Statement:** "2% of autopsies showed disease X" is a numerator without a proper denominator. 🔥 **Reason:** Autopsy series are biased: they include only the dead, and only those autopsied, so the population at risk is unknown and the rate in the living cannot be calculated.
 
 ### High-Yield MCQ Review
-
 1. **Berkson's (Hospital Admission) Bias:** Hospital patients differ from people in the community. Using hospital controls makes some risk factors appear more common. 🔥 **KMU; NWSM - 2022**
 2. **Long cohort, subjects stop participating** — attrition (loss to follow-up) bias. 🔥 **KMC - 2025**
 3. **40% vs 36% lost to follow-up in a cohort** — selection bias. 🔥 **NWSM - 2026**
@@ -673,9 +643,7 @@ effect. 🔥
 9. **Purpose of double-blinding** — avoid observer and subject bias. 🔥 **KMU; NWSM - 2026**
 10. **Women on oral contraceptives examined more often (phlebitis)** — surveillance bias. 🔥 **KMU - 2022**
 11. **Screening test that adds survival time but not life (stomach, colon cancer)** — lead-time bias.
-12. **Lead-Time Bias:** Earlier diagnosis makes survival *from diagnosis* appear longer, even when the time of death is unchanged.
-
-🔥 **NWSM - 2026**
+12. **Lead-Time Bias:** Earlier diagnosis makes survival *from diagnosis* appear longer, even when the time of death is unchanged. 🔥 **NWSM - 2026**
 13. **Confounding:** A third variable (the confounder) distorts the association between an exposure and an outcome. 🔥 **NWSM - 2023; KMU**
 14. **When factor X confounds** — associated with both the exposure and the disease. 🔥 **NWSM - 2023**
 15. **Coffee linked to smoking and oesophageal cancer** — confounding. 🔥 **NWSM - 2022**
@@ -843,10 +811,7 @@ Continuous tests (blood sugar) need a cut-off to call a result positive or negat
 **PPV:** 200 test positives, one-fourth true positives (a \= 50): 50 ÷ 200 × 100 \= 25%.
 
 ### High-Yield MCQ Review
-
-1. **Mass screening:** Screening a whole population or subgroup, e.g. all applicants in a mandatory pre-employment chest X-ray.
-
-🔥 **KMC - 2025**
+1. **Mass screening:** Screening a whole population or subgroup, e.g. all applicants in a mandatory pre-employment chest X-ray. 🔥 **KMC - 2025**
 2. **Most economical screening for CHD and diabetes** — high-risk screening. 🔥 **KMC - 2024**
 3. **Chest X-ray before going abroad for employment** — high-risk screening.
 4. **Validity:** A test measures the characteristic it was designed to assess. 🔥 **KIMS - 2023**
@@ -868,9 +833,7 @@ Continuous tests (blood sugar) need a cut-off to call a result positive or negat
 20. **PPV is directly proportional to prevalence:** High prevalence → high PPV; low prevalence → low PPV (more false positives). 🔥 **KMU**
 21. **Low-prevalence screening:** High specificity limits false positives; negative predictive value is high. 🔥 **KMU**
 22. **Cut-off lowered from 100 to 90 mg/dL** — true and false positives increase. 🔥 **WMC - 2023; KMU - 2023**
-23. **Raise the cut-off** (strict criteria, 100 to 110 mg/dL) — Decreases; Increases; True and false negatives increase
-
-🔥 **KMC - 2023; WMC - 2024**
+23. **Raise the cut-off** (strict criteria, 100 to 110 mg/dL) — Decreases; Increases; True and false negatives increase 🔥 **KMC - 2023; WMC - 2024**
 24. **27 TP, 10 FN** — sensitivity 72.9%. 🔥 **WMC - 2024**
 25. **1,800 of 2,500 cancers detected** — sensitivity 72%. 🔥 **NWSM - 2025**
 26. **Strep throat specificity** — 77/112. 🔥 **RMC - 2023**
@@ -1042,50 +1005,33 @@ flowchart TD
 ```
 
 ### High-Yield MCQ Review
-
 1. **Age, height, weight, BMI, study time** — continuous variable. 🔥 **WMC - 2025; GMC - 2024; GMC - 2023; GMC - 2022; WMC - 2024; WMC - 2025**
 2. **Number of children, attacks of angina** — discrete variable. 🔥 **GMC - 2024; KMC - 2024**
 3. **Blood group, gender, favourite sport** — nominal data. 🔥 **GMC - 2024; GMC - 2023; GMC - 2026; KIMS - 2022; KMU; KMU; KIMS - 2023**
 4. **Cancer stage, mild/moderate/severe, rating scales** — ordinal data. 🔥 **KGMC - 2023; WMC - 2023; GMC - 2024; WMC - 2025; KMC - 2025**
-5. **Equidistant values with a true zero** — ratio data.
-🔥 **GMC - 2024; GMC - 2026**
-6. **Best graph for continuous data (height, birth weight, IQ, BMI)** — histogram.
-
-🔥 **GMC - 2023; GMC - 2023; KMC - 2025; WMC - 2025; GMC - 2022; KIMS - 2023**
-7. **Best graph for proportions of race** — pie chart.
-🔥 **WMC - 2024; KMC - 2023; WMC - 2023; GMC - 2026**
+5. **Equidistant values with a true zero** — ratio data. 🔥 **GMC - 2024; GMC - 2026**
+6. **Best graph for continuous data (height, birth weight, IQ, BMI)** — histogram. 🔥 **GMC - 2023; GMC - 2023; KMC - 2025; WMC - 2025; GMC - 2022; KIMS - 2023**
+7. **Best graph for proportions of race** — pie chart. 🔥 **WMC - 2024; KMC - 2023; WMC - 2023; GMC - 2026**
 8. **Relationship between two continuous variables** — scatter diagram. 🔥 **GMC - 2026; KMU**
 9. **Average of a series** — sum of values divided by their number. 🔥 **KGMC - 2023; GMC - 2024; GMC - 2024; KIMS - 2022; KIMS - 2023**
-10. **Best average for height of students** — mean.
-🔥 **KGMC - 2023; GMC - 2024; GMC - 2024; KIMS - 2022; KIMS - 2023**
+10. **Best average for height of students** — mean. 🔥 **KGMC - 2023; GMC - 2024; GMC - 2024; KIMS - 2022; KIMS - 2023**
 11. **Measure most affected by extreme values** — mean. 🔥 **KGMC - 2023; GMC - 2024; GMC - 2024; KIMS - 2022; KIMS - 2023**
 12. **Middle observation of ordered data** — median, a single number. 🔥 **KGMC - 2023; GMC - 2023; GMC - 2024**
 13. **Best measure for skewed data resistant to outliers** — median. 🔥 **KGMC - 2023; GMC - 2023; GMC - 2024**
-14. **Median of 5, 10, 15, 20, 25, 30, 35, 40** — 22.5.
-🔥 **GMC - 2026; KMU**
-15. **Measure of spread** — range.
-🔥 **GMC - 2024; GMC - 2024; WMC - 2023**
-16. **Coefficient of variation** — SD ÷ mean × 100.
-🔥 **GMC - 2024; GMC - 2024; WMC - 2023**
-17. **Identical values in a population** — SD is 0.
-🔥 **WMC - 2025; KIMS - 2023**
+14. **Median of 5, 10, 15, 20, 25, 30, 35, 40** — 22.5. 🔥 **GMC - 2026; KMU**
+15. **Measure of spread** — range. 🔥 **GMC - 2024; GMC - 2024; WMC - 2023**
+16. **Coefficient of variation** — SD ÷ mean × 100. 🔥 **GMC - 2024; GMC - 2024; WMC - 2023**
+17. **Identical values in a population** — SD is 0. 🔥 **WMC - 2025; KIMS - 2023**
 18. **Same mean, different SD** — larger SD means greater dispersion. 🔥 **GMC - 2024; KMU**
-19. **Parameters of the normal curve** — mean and SD.
-🔥 **KGMC - 2023; WMC - 2024; GMC - 2026; KMU**
+19. **Parameters of the normal curve** — mean and SD. 🔥 **KGMC - 2023; WMC - 2024; GMC - 2026; KMU**
 20. **Mean and SD of the standard normal distribution** — 0 and 1. 🔥 **GMC - 2024; RMC - 2023; GMC - 2024**
 21. **What SD measures** — spread of data around the mean. 🔥 **KMC - 2024; GMC - 2024; WMC - 2024**
 22. **Needed to compute a Z-score; (value − population mean) ÷ SD** — mean and SD; Z score. 🔥 **KMC - 2024; GMC - 2024; WMC - 2024**
-23. **Area within ±2 SD of the mean** — 95% (95.4%).
-
-🔥 **KMC - 2024; GMC - 2024; WMC - 2024**
-24. **Mean 20, SD 5, range 10–30** — 0.95.
-🔥 **KMC - 2024; GMC - 2024; WMC - 2024**
-25. **Mean 20, SD 10, range 0–40** — 0.95.
-🔥 **KMC - 2024; GMC - 2024; WMC - 2024**
-26. **Mean 230, SD 10: 95% of values** — 210 to 250.
-🔥 **KMC - 2024; GMC - 2024; WMC - 2024**
-27. **Mean 130, SD 10: SBP 110–150** — 95%.
-🔥 **KMC - 2024; GMC - 2024; WMC - 2024**
+23. **Area within ±2 SD of the mean** — 95% (95.4%). 🔥 **KMC - 2024; GMC - 2024; WMC - 2024**
+24. **Mean 20, SD 5, range 10–30** — 0.95. 🔥 **KMC - 2024; GMC - 2024; WMC - 2024**
+25. **Mean 20, SD 10, range 0–40** — 0.95. 🔥 **KMC - 2024; GMC - 2024; WMC - 2024**
+26. **Mean 230, SD 10: 95% of values** — 210 to 250. 🔥 **KMC - 2024; GMC - 2024; WMC - 2024**
+27. **Mean 130, SD 10: SBP 110–150** — 95%. 🔥 **KMC - 2024; GMC - 2024; WMC - 2024**
 28. **Proportion beyond 1 SD (SBP above 132 or below 112)** — 16%. 🔥 **WMC - 2025; GMC - 2026**
 29. **Mean and median both about 115 (or 100)** — nearly symmetrical. 🔥 **WMC - 2025; WMC - 2024; KMU**
 30. **Leptokurtic** — higher peak; values cluster around the mean. 🔥 **GMC - 2024; GMC - 2026**
@@ -1157,29 +1103,18 @@ flowchart TD
 **Effect of sample size:** SE is inversely proportional to the square root of n; increase the sample size to reduce SE. 🔥**2** Made by Haroon
 
 ### High-Yield MCQ Review
-
 1. **List of all members from which a sample is drawn** — sampling frame (study population). 🔥 **WMC - 2023**
 2. **Randomly selecting 100 employees from the whole workforce** — simple random sampling.
-3. **Probability Sampling — simple random:** Lottery method or table of random numbers; each unit has an equal chance.
-
-🔥 **KMU; KIMS - 2023; GMC - 2024**
+3. **Probability Sampling — simple random:** Lottery method or table of random numbers; each unit has an equal chance. 🔥 **KMU; KIMS - 2023; GMC - 2024**
 4. **Probability Sampling — stratified random:** Population divided into subgroups (strata) first, then a random sample is drawn from each. 🔥 **KMC - 2025; NWSM - 2026; KMU; KMC - 2024; GMC - 2026**
-5. **Heterogeneous population (religions, socioeconomic groups) needing representation** — stratified random sampling.
-
-🔥 **WMC - 2023**
+5. **Heterogeneous population (religions, socioeconomic groups) needing representation** — stratified random sampling. 🔥 **WMC - 2023**
 6. **Subjects chosen within each stratum** — simple random. 🔥 **KMC - 2023**
-7. **Probability Sampling — systematic random:** Select every kᵗʰ individual (e.g., every 10th patient); a random starting point is chosen between 1 and k.
-
-🔥 **WMC - 2025; WMC - 2023; GMC - 2023; GMC - 2026; GMC - 2026**
+7. **Probability Sampling — systematic random:** Select every kᵗʰ individual (e.g., every 10th patient); a random starting point is chosen between 1 and k. 🔥 **WMC - 2025; WMC - 2023; GMC - 2023; GMC - 2026; GMC - 2026**
 8. **Starting at the 4th with k \= 5** — next is the 9th (systematic). 🔥 **KMC - 2025**
 9. **Every 10th admitted patient or every 100th chart** — systematic sampling.
 10. **Sampling technique that can introduce bias in a smoking prevalence study** — systematic sampling.
-11. **Probability Sampling — possible samples:** Greatly reduced compared with simple random sampling, which can bias results.
-
-🔥 **KMC - 2023**
-12. **Randomly chosen union councils, societies or districts, all subjects studied** — cluster sampling.
-
-🔥 **KMU; GMC - 2023; GMC - 2024; GMC - 2023; GMC - 2026**
+11. **Probability Sampling — possible samples:** Greatly reduced compared with simple random sampling, which can bias results. 🔥 **KMC - 2023**
+12. **Randomly chosen union councils, societies or districts, all subjects studied** — cluster sampling. 🔥 **KMU; GMC - 2023; GMC - 2024; GMC - 2023; GMC - 2026**
 13. **Probability Sampling — use:** Large geographic areas, EPI surveys. 🔥 **KMU**
 14. **Probability proportional to size:** Select clusters proportionately when their populations differ in size. 🔥 **KMU**
 15. **Schools chosen, then classrooms within them** — multistage sampling. 🔥 **GMC - 2024**
@@ -1315,18 +1250,13 @@ flowchart TD
 **Regression:** Predicts the value of one variable (dependent) from another (independent). 🔥**3 Power of the test:** Increase sample size to increase power.
 
 ### High-Yield MCQ Review
-
 1. **Two main branches of statistical methods** — descriptive and inferential. 🔥 **RMC - 2023; WMC - 2023**
 2. **Hypothesis Testing and Statistical Significance — descriptive statistics:** Numerical summaries include counts, measures of centre and dispersion. 🔥 **WMC - 2023**
 3. **A hypothesis** — an assumption made before research starts. 🔥 **KMC - 2024**
 4. **Hypothesis Testing and Statistical Significance — research objectives:** Specific, measurable, achievable, relevant and time-bound (SMART). 🔥 **KMC - 2024**
 5. **Hypothesis Testing and Statistical Significance — research topic selection:** Prioritise relevance to the population’s health needs. 🔥 **KMU**
-6. **Hypothesis being tested in a standard test; null hypothesis in a teaching study** — null hypothesis (no difference).
-
-🔥 **WMC - 2024; NWSM - 2025; KMC - 2023; KMU**
-7. **Definition** — Rejecting a true null hypothesis; Accepting a false null hypothesis; Ability to detect a difference if it exists
-
-🔥 **KMU; KMU; WMC - 2023; KMC - 2024**
+6. **Hypothesis being tested in a standard test; null hypothesis in a teaching study** — null hypothesis (no difference). 🔥 **WMC - 2024; NWSM - 2025; KMC - 2023; KMU**
+7. **Definition** — Rejecting a true null hypothesis; Accepting a false null hypothesis; Ability to detect a difference if it exists 🔥 **KMU; KMU; WMC - 2023; KMC - 2024**
 8. **P less than α (0.02, 0.0256, 0.01)** — reject H₀, significant difference. 🔥 **KMC - 2024; KMC - 2025; GMC - 2026; NWSM - 2023; KMC - 2023; KMU; KGMC - 2023; KGMC - 2023; KMU - 2022**
 9. **Null hypothesis most strongly rejected** — P close to zero. 🔥 **KMC - 2025**
 10. **Hypothesis Testing and Statistical Significance — p > 0.05:** Not significant; the data cannot show that one treatment is better than the other (e.g., P \= 0.4). 🔥 **RMC - 2023**
@@ -1348,8 +1278,7 @@ B has the small sample (CI crosses 1). 🔥 **NWSM - 2026**
 25. **Chi-square table:** Observed and expected frequencies have equal grand totals. 🔥 **KMC - 2023; KMU**
 26. **Correlation coefficient (r):** Strength and direction of the linear relationship between two quantitative variables; ranges from −1 to +1. 🔥 **RMC - 2023; KMU**
 27. **Pearson correlation** — strength of relationship between two numerical variables. 🔥 **KGMC - 2023**
-28. **r \= 0.829** — directly correlated, strong, close to +1.
-🔥 **KGMC - 2023; KMC - 2023; KMU - 2022**
+28. **r \= 0.829** — directly correlated, strong, close to +1. 🔥 **KGMC - 2023; KMC - 2023; KMU - 2022**
 29. **r \= −0.45 (calcium vs valve diameter)** — as calcium rises, diameter falls. 🔥 **NWSM - 2025**
 30. **Simple linear regression** — predict one variable from another. 🔥 **NWSM - 2023; GMC - 2022; KMC - 2025**
 
@@ -1451,7 +1380,6 @@ flowchart TD
 **Booster:** Only if the neutralising antibody titre falls below 0.5 IU/ml; those at continual risk are checked every 2 years.
 
 ### High-Yield MCQ Review
-
 1. **Dog-mediated rabies control:** Vaccinate domestic dogs and manage stray-dog populations. 🔥 **KIMS - 2023**
 2. **Most common mode of rabies transmission** — saliva from an infected animal through a bite or scratch. 🔥 **NWSM - 2023**
 3. **Incubation period of rabies** — 30–90 days. 🔥 **WMC - 2024**
@@ -1459,9 +1387,7 @@ flowchart TD
 5. **Rabies exposure with transdermal bite or lick on broken skin** — Category III: vaccine + RIG + wound care.
 6. **First emergency step after a rabid dog bite** — wash the wound with soap and water for 15 minutes. 🔥 **WMC - 2023**
 7. **Rabies Post-Exposure Prophylaxis (PEP) — iI:** Nibbling of uncovered skin; minor scratches or abrasions without bleeding; Vaccine + wound care 🔥 **NWSM - 2026**
-8. **Rabies Post-Exposure Prophylaxis (PEP) — iII:** Transdermal bites or scratches (bleeding); licks on broken skin or mucous membranes; bat bites; Vaccine + immunoglobulin (RIG) + wound care
-
-🔥 **NWSM - 2026; NWSM - 2026; NWSM - 2023; NWSM - 2025**
+8. **Rabies Post-Exposure Prophylaxis (PEP) — iII:** Transdermal bites or scratches (bleeding); licks on broken skin or mucous membranes; bat bites; Vaccine + immunoglobulin (RIG) + wound care 🔥 **NWSM - 2026; NWSM - 2026; NWSM - 2023; NWSM - 2025**
 9. **IM schedule for a Category III bite (Essen regimen)** — days 0, 3, 7, 14, 28. 🔥 **KMC - 2025; WMC - 2025**
 10. **Four-dose IM schedule (with RIG, immunocompetent)** — days 0, 3, 7, 14. 🔥 **WMC - 2024**
 11. **Immediate protection with pre-formed antibodies** — rabies immunoglobulin (passive immunisation).
@@ -1546,7 +1472,6 @@ prevent further attacks.
 **4 Tertiary:** Rehabilitation (physiotherapy, speech therapy). Made by Haroon
 
 ### High-Yield MCQ Review
-
 1. **Age:** Incidence rises steeply with age. 🔥 **KIMS - 2023**
 2. **Blood pressure tracking:** Begins in childhood to identify persistent hypertension risk. 🔥 **KIMS - 2023**
 3. **Primary prevention of stroke in a community with high hypertension** — education on blood pressure and lifestyle changes. 🔥 **NWSM - 2026**
@@ -1717,7 +1642,6 @@ Recognise that the act was wrong.
 > **Pakistan legal context — separate from Haroon's source:** The M'Naghten-type test is reflected in section 84 of the Pakistan Penal Code. The statutory wording includes inability to know the nature of the act, or that the act is wrong **or contrary to law**. Haroon's summary is a revision shorthand; learn the current statutory wording and local case-law interpretation for legal context. [Pakistan Code — Pakistan Penal Code, section 84](https://pakistancode.gov.pk/pdffiles/administratord5622ea3f15bfa00b17d2cf7770a8434.pdf).
 
 ### High-Yield MCQ Review
-
 1. **Mental Health:** Balance between a person and their surroundings, with healthy relationships and the ability to manage daily life. It is more than the absence of illness. 🔥 **KIMS - 2023**
 2. **Five emotional intelligence domains:** Self-awareness, self-regulation, motivation, empathy and social skills. 🔥 **GMC - 2022; GMC - 2026**
 3. **Mental Health: Definitions and Epidemiology — emotional intelligence:** Perceiving and regulating emotions improves empathy and interpersonal skills. 🔥 **GMC - 2024; KMC - 2024**
