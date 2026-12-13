@@ -46,7 +46,7 @@ Each topic is divided into individual headings, with a separate high-yield MCQ r
 - Mark individual content headings complete; placeholder blocks are excluded from progress
 - Reading progress saved on the current device
 - Light and dark themes
-- Three appearance themes: Light, Dark, and Luxe (white paper, deep teal and champagne accents, larger reading typography)
+- Four appearance themes: Light, Dark, Luxe (white paper, deep teal and champagne accents, larger reading typography), and Neon
 - Keyboard navigation with arrow keys (disabled while typing)
 - Responsive desktop and mobile layout
 - Icon-only Home control returns to the first page of the study room
