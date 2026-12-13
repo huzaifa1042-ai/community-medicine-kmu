@@ -7,6 +7,27 @@ A lightweight, responsive, offline-friendly study website for KMU Community Medi
 - Block K → chapters/sections → individual heading pages
 - Block L → chapters/sections → individual heading pages
 
+## Block J content added
+
+1. Epidemiology: concepts, disease control and transition
+2. Measures of morbidity and mortality
+3. Epidemiological study designs, association and causation
+4. Bias, confounding and errors
+5. Screening for disease
+6. Biostatistics: data, presentation, central tendency and dispersion
+7. Sampling
+8. Inferential statistics and tests of significance
+9. Rabies and post-exposure prophylaxis
+10. Stroke as a non-communicable disease
+11. Mental health
+
+- Built from Haroon's 36-page, 2026 Block J source notes.
+- 45 individual topic headings plus 11 separate high-yield MCQ review pages.
+- KMU learning objectives and the original topic sequence are retained.
+- Visual aids are embedded in relevant headings; the original source copy remains unchanged.
+- Source-specific facts are preserved. Verified updates and terminology notes are clearly labelled separately.
+- Clean reading copy: [Block J Community Medicine Study Notes](Block_J_Community_Medicine_Study.md).
+
 ## Block K content added
 1. Health Care System of Pakistan
 2. Primary Health Care
