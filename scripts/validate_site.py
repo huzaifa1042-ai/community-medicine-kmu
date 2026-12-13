@@ -27,6 +27,7 @@ class PageParser(HTMLParser):
         self.page = page
         self.ids: set[str] = set()
         self.hrefs: list[str] = []
+        self.script_srcs: list[str] = []
         self.scripts: list[tuple[str, str]] = []
         self._script_attrs: dict[str, str] | None = None
         self._script_parts: list[str] = []
@@ -41,6 +42,8 @@ class PageParser(HTMLParser):
         if tag in {"a", "area", "link"} and values.get("href"):
             self.hrefs.append(values["href"])
         if tag == "script":
+            if values.get("src"):
+                self.script_srcs.append(values["src"])
             self._script_attrs = values
             self._script_parts = []
 
@@ -83,6 +86,26 @@ for page in pages:
     except Exception as exc:
         errors.append(f"{rel}: HTML parsing failed: {exc}")
         continue
+
+    for src in parser.script_srcs:
+        parsed_src = urlsplit(src.strip())
+        if parsed_src.scheme or parsed_src.netloc or src.strip().startswith("data:"):
+            continue
+        target_text = unquote(parsed_src.path)
+        if target_text:
+            target = (ROOT / target_text.lstrip("/")) if target_text.startswith("/") else (page.parent / target_text)
+            if not target.is_file():
+                errors.append(f"{rel}: missing local script source {src!r}")
+                continue
+            if target.suffix.lower() in {".js", ".mjs"}:
+                checked_scripts += 1
+                result = subprocess.run(
+                    ["node", "--check", str(target)],
+                    text=True, capture_output=True, check=False,
+                )
+                if result.returncode:
+                    detail = (result.stderr or result.stdout).strip()
+                    errors.append(f"{rel}: external script {src!r} has a syntax error:\\n{detail}")
 
     for index, (kind, source) in enumerate(parser.scripts, start=1):
         if not source.strip():
