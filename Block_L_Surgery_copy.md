@@ -31,7 +31,7 @@ Made by Haroon
 **B L O C K L** ▸  
 **S U R G E R Y R E N A L \- I I & E N D O C R I N E \- I I** Page 2 of 25 
 
-�� **KMU Paper L (120 MCQs):** this book carries **9 MCQs** (Surgery 9). 
+🔥 **KMU Paper L (120 MCQs):** this book carries **9 MCQs** (Surgery 9). 
 
 **TABLE OF CONTENTS** 
 
@@ -60,7 +60,7 @@ Made by Haroon
 
 **1\. Renal Trauma** 
 
-**Causes:** Blunt injury (most common) or penetrating trauma. Injuries range from a subcapsular haematoma or laceration to pole or renal pedicle avulsion. **Suspected spinal trauma:** Maintain spinal immobilisation during primary assessment and transfer. �� 
+**Causes:** Blunt injury (most common) or penetrating trauma. Injuries range from a subcapsular haematoma or laceration to pole or renal pedicle avulsion. **Suspected spinal trauma:** Maintain spinal immobilisation during primary assessment and transfer. 🔥 
 
 **Clinical Features** 
 
@@ -70,57 +70,57 @@ Loin pain and tenderness; bruising variable.
 
 **Immediate Assessment and Investigations** 
 
-**1 Shock:** Resuscitate with IV fluids and blood transfusion first; do not proceed automatically to surgery. �� **2 Urine:** Check for haematuria.   
-**3 Contrast CT:** Defines the injury and assesses the opposite kidney; IV urography is an older alternative. �� 
+**1 Shock:** Resuscitate with IV fluids and blood transfusion first; do not proceed automatically to surgery. 🔥 **2 Urine:** Check for haematuria.   
+**3 Contrast CT:** Defines the injury and assesses the opposite kidney; IV urography is an older alternative. 🔥 
 
 **Injury Grading and Treatment** 
 
 | INJURY  | TREATMENT |
 | :---- | :---- |
-| **Grade III:** Parenchymal laceration without collecting-system injury | Observation, analgesia and conservative care �� |
-| **Grade IV:** Laceration into the collecting system, with contrast extravasation on CT. | Needs ureteric stenting or repair �� |
+| **Grade III:** Parenchymal laceration without collecting-system injury | Observation, analgesia and conservative care 🔥 |
+| **Grade IV:** Laceration into the collecting system, with contrast extravasation on CT. | Needs ureteric stenting or repair 🔥 |
 | **Bleeding vessel**  | Angioembolisation |
 | **Progressive blood loss or expanding loin mass**  | Surgical exploration |
 | **Irreparable kidney or pedicle avulsion**  | Nephrectomy |
 
-**Surgical principle:** Most closed renal injuries are managed without exploration. �� 
+**Surgical principle:** Most closed renal injuries are managed without exploration. 🔥 
 
 **Complications:** Clot retention, delayed bleeding and post-traumatic hypertension. 
 
 **2\. Acute Urinary Retention** 
 
-**Definition:** Sudden inability to pass urine; common causes include BPH, urethral stricture or injury, bladder stones and acute prostatitis. ��**2** 
+**Definition:** Sudden inability to pass urine; common causes include BPH, urethral stricture or injury, bladder stones and acute prostatitis. 🔥**2** 
 
 **Management** 
 
 **1 No suspected urethral injury:** Urethral catheterisation first. 
 
-**2 Failed or contraindicated urethral catheterisation:** Suprapubic catheterisation, when appropriate. �� **3** Treat the underlying cause. 
+**2 Failed or contraindicated urethral catheterisation:** Suprapubic catheterisation, when appropriate. 🔥 **3** Treat the underlying cause. 
 
 Made by Haroon 
 
 **B L O C K L** ▸  
 **S U R G E R Y R E N A L \- I I & E N D O C R I N E \- I I** Page 4 of 25 
 
-�� **TOP MCQ POINTERS** 
+🔥 **TOP MCQ POINTERS** 
 
-1\. **Suspected spinal trauma:** Maintain spinal immobilisation during primary assessment and transfer. �� **KMC \- 2024** 
+1\. **Suspected spinal trauma:** Maintain spinal immobilisation during primary assessment and transfer. 🔥 **KMC \- 2024** 
 
-2\. **Renal trauma with shock; first step** — IV fluids and blood transfusion, rather than immediate surgery. �� **KMC \- 2025** 
+2\. **Renal trauma with shock; first step** — IV fluids and blood transfusion, rather than immediate surgery. 🔥 **KMC \- 2025** 
 
 3\. **Renal Trauma — contrast CT:** Defines the injury and assesses the opposite kidney; IV urography is an older alternative. 
 
-�� **WMC \- 2023** 
+🔥 **WMC \- 2023** 
 
-4\. **Renal Trauma — grade III:** Parenchymal laceration without collecting system injury — Observation, analgesia and conservative care �� **KGMC \- 2025** 
+4\. **Renal Trauma — grade III:** Parenchymal laceration without collecting system injury — Observation, analgesia and conservative care 🔥 **KGMC \- 2025** 
 
-5\. **Renal laceration with contrast extravasation** — Grade IV renal injury. �� **NWSM \- 2025** 
+5\. **Renal laceration with contrast extravasation** — Grade IV renal injury. 🔥 **NWSM \- 2025** 
 
-6\. **Surgical principle:** Most closed renal injuries are managed without exploration. �� **KMC \- 2026** 
+6\. **Surgical principle:** Most closed renal injuries are managed without exploration. 🔥 **KMC \- 2026** 
 
-7\. **Acute Urinary Retention — definition:** Sudden inability to pass urine; common causes include BPH, urethral stricture or injury, bladder stones and acute prostatitis. �� **SMC \- 2024; GMC \- 2023** 
+7\. **Acute Urinary Retention — definition:** Sudden inability to pass urine; common causes include BPH, urethral stricture or injury, bladder stones and acute prostatitis. 🔥 **SMC \- 2024; GMC \- 2023** 
 
-8\. **Acute Urinary Retention: Failed or contraindicated urethral catheterisation:** Suprapubic catheterisation, when appropriate. �� **WMC \- 2025** 
+8\. **Acute Urinary Retention: Failed or contraindicated urethral catheterisation:** Suprapubic catheterisation, when appropriate. 🔥 **WMC \- 2025** 
 
 Made by Haroon 
 
@@ -135,29 +135,29 @@ Made by Haroon
 
 Urinary salts crystallise into stones. **Ureteric obstruction causes renal colic.** 
 
-**Ureteric calculi:** Most form in kidneys and descend into the ureter. �� 
+**Ureteric calculi:** Most form in kidneys and descend into the ureter. 🔥 
 
-**Commonest impaction site:** Vesico-ureteric junction (VUJ). �� 
+**Commonest impaction site:** Vesico-ureteric junction (VUJ). 🔥 
 
-**Ureteric narrowings:** Pelviureteric junction, iliac-vessel crossing at pelvic brim, and vesicoureteric junction. �� **Citrate:** Inhibits stone formation by binding calcium. ��   
-**Cystine stones:** Alkalinise urine to pH ≥7 to increase cystine solubility. �� 
+**Ureteric narrowings:** Pelviureteric junction, iliac-vessel crossing at pelvic brim, and vesicoureteric junction. 🔥 **Citrate:** Inhibits stone formation by binding calcium. 🔥   
+**Cystine stones:** Alkalinise urine to pH ≥7 to increase cystine solubility. 🔥 
 
-**Risk factors:** Dehydration, low urinary citrate, urinary stasis, infection, hyperparathyroidism, gout and cystinuria. **Stone chemistry:** Gout favours uric acid, hyperparathyroidism favours calcium, and struvite favours alkaline urine. �� 
+**Risk factors:** Dehydration, low urinary citrate, urinary stasis, infection, hyperparathyroidism, gout and cystinuria. **Stone chemistry:** Gout favours uric acid, hyperparathyroidism favours calcium, and struvite favours alkaline urine. 🔥 
 
 | STONE  | CHARACTERISTIC FEATURES |
 | :---- | :---- |
-| **Calcium oxalate**  | Most common; radio-opaque. ��**2** |
+| **Calcium oxalate**  | Most common; radio-opaque. 🔥**2** |
 | **Struvite (magnesium ammonium phosphate)** | Associated with *Proteus* infection and staghorn stones. |
-| **Uric acid** | Gout, acidic urine; radiolucent on plain X-ray; accounts for 5–10% of urinary stones. ��**2** |
+| **Uric acid** | Gout, acidic urine; radiolucent on plain X-ray; accounts for 5–10% of urinary stones. 🔥**2** |
 | **Cystine**  | Inherited cystinuria; very hard stones. |
 
-**Radiopacity:** Approximately 80–90% of urinary calculi are radiopaque. �� 
+**Radiopacity:** Approximately 80–90% of urinary calculi are radiopaque. 🔥 
 
 **2\. Clinical Assessment and Investigations** 
 
-**Renal colic:** Sudden severe loin-to-groin pain; patient cannot lie still. ��**3** 
+**Renal colic:** Sudden severe loin-to-groin pain; patient cannot lie still. 🔥**3** 
 
-**Renal colic pain:** Referred through T10–L2 segments, classically beginning at T10. �� 
+**Renal colic pain:** Referred through T10–L2 segments, classically beginning at T10. 🔥 
 
 **Haematuria:** Common. 
 
@@ -167,17 +167,17 @@ Urinary salts crystallise into stones. **Ureteric obstruction causes renal colic
 
 **1 Urine dipstick:** Blood; nitrites suggest infection. 
 
-**2 Ultrasound:** Shows hydronephrosis; preferred initial imaging in children and pregnancy. �� **Non-contrast CT KUB: Investigation of choice** for renal colic; detects radiolucent stones too. ��**6 3** 
+**2 Ultrasound:** Shows hydronephrosis; preferred initial imaging in children and pregnancy. 🔥 **Non-contrast CT KUB: Investigation of choice** for renal colic; detects radiolucent stones too. 🔥**6 3** 
 
 **3\. Management** 
 
-**Initial Treatment:** NSAID analgesia; assess infection and obstruction. �� 
+**Initial Treatment:** NSAID analgesia; assess infection and obstruction. 🔥 
 
 | CLINICAL SITUATION  | MANAGEMENT |
 | :---- | :---- |
-| **Stone ≤5 mm**  | Passes spontaneously; conservative care and tamsulosin when appropriate ��**2** |
+| **Stone ≤5 mm**  | Passes spontaneously; conservative care and tamsulosin when appropriate 🔥**2** |
 | **Ureteric stone around 10 mm**  | Ureteroscopy |
-| **Renal stone \<2 cm**  | Shock-wave lithotripsy (ESWL); avoid in pregnancy �� |
+| **Renal stone \<2 cm**  | Shock-wave lithotripsy (ESWL); avoid in pregnancy 🔥 |
 
 Made by Haroon 
 
@@ -186,46 +186,46 @@ Made by Haroon
 
 | CLINICAL SITUATION  | MANAGEMENT |
 | ----- | :---- |
-| **Stone \>2 cm or staghorn calculus**  | Percutaneous nephrolithotomy (PCNL) ��**2** |
+| **Stone \>2 cm or staghorn calculus**  | Percutaneous nephrolithotomy (PCNL) 🔥**2** |
 | **Infected obstructed kidney**  | **Urgent nephrostomy or JJ stent**, with antibiotics |
 
 **Complications:** Hydronephrosis, pyonephrosis, sepsis, renal failure and recurrence. 
 
-�� **TOP MCQ POINTERS** 
+🔥 **TOP MCQ POINTERS** 
 
-1\. **Stone Types and Risk Factors — ureteric calculi:** Most form in kidneys and descend into the ureter. �� **GMC \- 2024** 
+1\. **Stone Types and Risk Factors — ureteric calculi:** Most form in kidneys and descend into the ureter. 🔥 **GMC \- 2024** 
 
-2\. **Commonest site of ureteric stone impaction** — Vesico-ureteric junction. �� **KMC \- 2025** 
+2\. **Commonest site of ureteric stone impaction** — Vesico-ureteric junction. 🔥 **KMC \- 2025** 
 
-3\. **Stone Types and Risk Factors — ureteric narrowings:** Pelviureteric junction, iliac-vessel crossing at pelvic brim, and vesicoureteric junction. �� **KGMC \- 2023** 
+3\. **Stone Types and Risk Factors — ureteric narrowings:** Pelviureteric junction, iliac-vessel crossing at pelvic brim, and vesicoureteric junction. 🔥 **KGMC \- 2023** 
 
-4\. **Commonest urinary stone** — Calcium oxalate. �� **PIMC \- 2023** 5\. **Inhibitor of stone formation** — Citrate. �� **PIMC \- 2023** 6\. **Stone Types and Risk Factors — cystine stones:** Alkalinise urine to pH ≥7 to increase cystine solubility. �� **RMC \- 2023** 
+4\. **Commonest urinary stone** — Calcium oxalate. 🔥 **PIMC \- 2023** 5\. **Inhibitor of stone formation** — Citrate. 🔥 **PIMC \- 2023** 6\. **Stone Types and Risk Factors — cystine stones:** Alkalinise urine to pH ≥7 to increase cystine solubility. 🔥 **RMC \- 2023** 
 
-7\. **Radiolucent stone** — Uric acid. �� **GMC \- 2024**   
-8\. **Stone Types and Risk Factors — calcium oxalate:** Most common; radio-opaque. �� **KMC \- 2025; KMC \- 2026** 
+7\. **Radiolucent stone** — Uric acid. 🔥 **GMC \- 2024**   
+8\. **Stone Types and Risk Factors — calcium oxalate:** Most common; radio-opaque. 🔥 **KMC \- 2025; KMC \- 2026** 
 
 9\. **Staghorn calculus with Proteus infection** — Struvite (magnesium ammonium phosphate). 
 
-10\. **Stone due to an inherited metabolic defect** — Cystine. 11\. **Stone Types and Risk Factors — uric acid:** Gout, acidic urine; radiolucent on plain X-ray; accounts for 5–10% of urinary stones. �� **KMC \- 2024; KMC \- 2025**   
-12\. **Stone Types and Risk Factors — radiopacity:** Approximately 80–90% of urinary calculi are radiopaque. �� **GMC \- 2024** 
+10\. **Stone due to an inherited metabolic defect** — Cystine. 11\. **Stone Types and Risk Factors — uric acid:** Gout, acidic urine; radiolucent on plain X-ray; accounts for 5–10% of urinary stones. 🔥 **KMC \- 2024; KMC \- 2025**   
+12\. **Stone Types and Risk Factors — radiopacity:** Approximately 80–90% of urinary calculi are radiopaque. 🔥 **GMC \- 2024** 
 
 13\. **Clinical Assessment and Investigations — renal colic:** Sudden severe loin-to-groin pain; patient cannot lie still. 
 
-�� **NWSM \- 2023; KGMC \- 2025; KMC \- 2024** 
+🔥 **NWSM \- 2023; KGMC \- 2025; KMC \- 2024** 
 
 14\. **Clinical Assessment and Investigations — renal colic pain:** Referred through T10–L2 segments, classically beginning at T10. 
 
-�� **NWSM \- 2023** 
+🔥 **NWSM \- 2023** 
 
-15\. **Clinical Assessment and Investigations — ultrasound:** Shows hydronephrosis; preferred initial imaging in children and pregnancy. �� **KMC \- 2022** 
+15\. **Clinical Assessment and Investigations — ultrasound:** Shows hydronephrosis; preferred initial imaging in children and pregnancy. 🔥 **KMC \- 2022** 
 
-16\. **Best imaging for renal colic** — Non-contrast CT KUB. �� **KIMS \- 2022; KMC \- 2024; KMC \- 2023; KMC \- 2026; PIMC \- 2025; GMC \- 2026** 
+16\. **Best imaging for renal colic** — Non-contrast CT KUB. 🔥 **KIMS \- 2022; KMC \- 2024; KMC \- 2023; KMC \- 2026; PIMC \- 2025; GMC \- 2026** 
 
-17\. **Initial Treatment:** NSAID analgesia; assess infection and obstruction. �� **GMC \- 2023** 
+17\. **Initial Treatment:** NSAID analgesia; assess infection and obstruction. 🔥 **GMC \- 2023** 
 
-18\. **Stone ≤5 mm** — Passes spontaneously; conservative care and tamsulosin when appropriate �� **KMC \- 2022; GMC \- 2024** 19\. **Renal stone \<2 cm** — Shock-wave lithotripsy (ESWL); avoid in pregnancy �� **KMU \- 2022** 
+18\. **Stone ≤5 mm** — Passes spontaneously; conservative care and tamsulosin when appropriate 🔥 **KMC \- 2022; GMC \- 2024** 19\. **Renal stone \<2 cm** — Shock-wave lithotripsy (ESWL); avoid in pregnancy 🔥 **KMU \- 2022** 
 
-20\. **Stone \>2 cm or staghorn calculus** — Percutaneous nephrolithotomy (PCNL) �� **NWSM \- 2023; WMC \- 2025** 
+20\. **Stone \>2 cm or staghorn calculus** — Percutaneous nephrolithotomy (PCNL) 🔥 **NWSM \- 2023; WMC \- 2025** 
 
 Made by Haroon 
 
@@ -250,7 +250,7 @@ Made by Haroon
 
 **Clinical Features** 
 
-**Classic triad:** Haematuria, loin pain and mass; all three are uncommon together. ��**4** 
+**Classic triad:** Haematuria, loin pain and mass; all three are uncommon together. 🔥**4** 
 
 **Typical presentation:** Older patient with haematuria, weight loss, anaemia or incidental renal mass. **Venous spread:** Renal vein → IVC; new left varicocele signals renal vein obstruction. 
 
@@ -262,15 +262,15 @@ Made by Haroon
 
 **Contrast CT abdomen:** Next investigation after a renal mass on ultrasound; defines extent, renal vein invasion and hilar   
 **2**   
-nodes. �� 
+nodes. 🔥 
 
 **3 Chest imaging/bone scan when indicated:** Evaluate metastatic spread. 
 
-**Simple renal cyst:** Asymptomatic, clearly benign cysts require no treatment or routine follow-up. �� **RCC T1a N0M0:** Tumour ≤4 cm confined to kidney, without nodal or distant spread. �� 
+**Simple renal cyst:** Asymptomatic, clearly benign cysts require no treatment or routine follow-up. 🔥 **RCC T1a N0M0:** Tumour ≤4 cm confined to kidney, without nodal or distant spread. 🔥 
 
 **Surgical Management** 
 
-**Localised disease:** Radical nephrectomy; **ligate the renal artery first**. ��**3** 
+**Localised disease:** Radical nephrectomy; **ligate the renal artery first**. 🔥**3** 
 
 **Small tumour (\<4 cm) or solitary kidney:** Partial nephrectomy where feasible. 
 
@@ -293,18 +293,18 @@ Made by Haroon
 **B L O C K L** ▸  
 **S U R G E R Y R E N A L \- I I & E N D O C R I N E \- I I** Page 8 of 25 
 
-�� **TOP MCQ POINTERS** 
+🔥 **TOP MCQ POINTERS** 
 
 1\. **Commonest malignant renal tumour in adults** — Renal cell carcinoma. 
 
 2\. **Renal epithelial tumour with clear or granular cells** — RCC. 3\. **Chromosome 3p deletion** — Clear cell RCC.   
-4\. **RCC subtype with favourable prognosis** — Chromophobe RCC. 5\. **Haematuria, loin pain, mass and weight loss** — RCC. �� **NWSM \- 2025; PIMC \- 2025; KGMC \- 2025; KMC \- 2026** 6\. **RCC with polycythaemia** — Ectopic erythropoietin. 7\. **Mass on renal ultrasound; next investigation** — Contrast CT abdomen. �� **KMC \- 2022** 
+4\. **RCC subtype with favourable prognosis** — Chromophobe RCC. 5\. **Haematuria, loin pain, mass and weight loss** — RCC. 🔥 **NWSM \- 2025; PIMC \- 2025; KGMC \- 2025; KMC \- 2026** 6\. **RCC with polycythaemia** — Ectopic erythropoietin. 7\. **Mass on renal ultrasound; next investigation** — Contrast CT abdomen. 🔥 **KMC \- 2022** 
 
-8\. **Simple renal cyst:** Asymptomatic, clearly benign cysts require no treatment or routine follow-up. �� **KMC \- 2026** 
+8\. **Simple renal cyst:** Asymptomatic, clearly benign cysts require no treatment or routine follow-up. 🔥 **KMC \- 2026** 
 
-9\. **RCC T1a N0M0:** Tumour ≤4 cm confined to kidney, without nodal or distant spread. �� **WMC \- 2025** 
+9\. **RCC T1a N0M0:** Tumour ≤4 cm confined to kidney, without nodal or distant spread. 🔥 **WMC \- 2025** 
 
-10\. **Surgical treatment of localised hypernephroma** — Radical nephrectomy. �� **NWSM \- 2025; GMC \- 2023; KMU \- 2022** 11\. **Renal pelvis tumour** — Urothelial (transitional cell) carcinoma. 12\. **Embryonic renal tumour in a child** — Wilms tumour (nephroblastoma). 
+10\. **Surgical treatment of localised hypernephroma** — Radical nephrectomy. 🔥 **NWSM \- 2025; GMC \- 2023; KMU \- 2022** 11\. **Renal pelvis tumour** — Urothelial (transitional cell) carcinoma. 12\. **Embryonic renal tumour in a child** — Wilms tumour (nephroblastoma). 
 
 Made by Haroon 
 
@@ -321,32 +321,32 @@ Made by Haroon
 
 **Mechanism:** DHT promotes enlargement and bladder outlet obstruction. 
 
-**Median lobe:** Intravesical enlargement causes marked bladder outlet obstruction. �� 
+**Median lobe:** Intravesical enlargement causes marked bladder outlet obstruction. 🔥 
 
 **Clinical Features** 
 
 | SYMPTOM GROUP  | TYPICAL FEATURES |
 | :---- | :---- |
 | **Voiding**  | Hesitancy, weak stream, dribbling |
-| **Storage**  | Frequency, urgency, nocturia from detrusor overactivity. ��**3** |
+| **Storage**  | Frequency, urgency, nocturia from detrusor overactivity. 🔥**3** |
 
-**DRE:** Smooth, firm, rubbery gland with preserved median sulcus. �� 
+**DRE:** Smooth, firm, rubbery gland with preserved median sulcus. 🔥 
 
-**PSA interpretation:** Elevated values occur with BPH, prostatitis and prostate cancer. �� 
+**PSA interpretation:** Elevated values occur with BPH, prostatitis and prostate cancer. 🔥 
 
 **Investigations** 
 
 **1 IPSS:** Grades symptom severity. 
 
-**DRE and PSA:** Assess enlargement and possible cancer. ��**2 2** 
+**DRE and PSA:** Assess enlargement and possible cancer. 🔥**2 2** 
 
 **Uroflowmetry and ultrasound:** Assess low flow and residual urine; reserve abdominal CT for complicated or atypical   
 **3**   
-BPH. ��**2** 
+BPH. 🔥**2** 
 
 **4 Source progression clue:** PSA \>1.3 ng/mL. 
 
-**Progression risk:** Prostate volume \>40 mL predicts BPH progression. �� 
+**Progression risk:** Prostate volume \>40 mL predicts BPH progression. 🔥 
 
 **Management** 
 
@@ -354,11 +354,11 @@ BPH. ��**2**
 | :---- | :---- |
 | **Acute retention**  | Catheterise the bladder |
 | **Mild symptoms**  | Watchful waiting |
-| **Symptomatic BPH**  | **First-line** α₁-blocker, e.g. tamsulosin. ��**3** |
+| **Symptomatic BPH**  | **First-line** α₁-blocker, e.g. tamsulosin. 🔥**3** |
 | **Large prostate**  | Add 5α-reductase inhibitor |
 | **BPH with erectile dysfunction**  | Tadalafil. |
 | **Selected procedural treatment**  | Laser enucleation; stenting if unfit |
-| **Failed drugs, recurrent retention or renal impairment**  | TURP �� |
+| **Failed drugs, recurrent retention or renal impairment**  | TURP 🔥 |
 | **Very large gland**  | Open/simple prostatectomy |
 
 Made by Haroon 
@@ -370,71 +370,71 @@ Made by Haroon
 
 **BPH:** Retention, infection and renal impairment. 
 
-**BPH-associated UTI:** Residual urine promotes ascending infection; recurrent infections require urine culture and sensitivity. ��**2** 
+**BPH-associated UTI:** Residual urine promotes ascending infection; recurrent infections require urine culture and sensitivity. 🔥**2** 
 
-**TURP:** TUR syndrome (dilutional hyponatraemia/water intoxication) and retrograde ejaculation. �� 
+**TURP:** TUR syndrome (dilutional hyponatraemia/water intoxication) and retrograde ejaculation. 🔥 
 
 **2\. Acute Prostatitis** 
 
-**Clinical clue:** Fever, perineal pain, retention and a tender, boggy prostate. �� 
+**Clinical clue:** Fever, perineal pain, retention and a tender, boggy prostate. 🔥 
 
 **Management:** Antibiotics; source example: prolonged ciprofloxacin. 
 
 **3\. Prostate Cancer** 
 
-**Origin:** Peripheral-zone adenocarcinoma. �� 
+**Origin:** Peripheral-zone adenocarcinoma. 🔥 
 
-**DRE:** Stony-hard, nodular prostate with markedly raised PSA (e.g. \>100 ng/mL). �� 
+**DRE:** Stony-hard, nodular prostate with markedly raised PSA (e.g. \>100 ng/mL). 🔥 
 
-**Investigations:** PSA/DRE, biopsy with Gleason grading; bone scan for suspected metastases. ��**2 Prostate cancer follow-up:** Monitor serial PSA after treatment. �� 
+**Investigations:** PSA/DRE, biopsy with Gleason grading; bone scan for suspected metastases. 🔥**2 Prostate cancer follow-up:** Monitor serial PSA after treatment. 🔥 
 
 **Management** 
 
-**Localised T1–T2:** Radical prostatectomy, radiotherapy or selected active surveillance. �� 
+**Localised T1–T2:** Radical prostatectomy, radiotherapy or selected active surveillance. 🔥 
 
 **Advanced/metastatic:** Androgen deprivation, including LHRH agonists or **bilateral subcapsular orchidectomy** (surgical castration).   
-**Painful bone metastases:** Palliative external-beam radiotherapy relieves localised pain. �� 
+**Painful bone metastases:** Palliative external-beam radiotherapy relieves localised pain. 🔥 
 
-�� **TOP MCQ POINTERS** 
+🔥 **TOP MCQ POINTERS** 
 
 1\. **Zone of BPH** — Transitional zone.   
-2\. **Benign Prostatic Hyperplasia (BPH) — median lobe:** Intravesical enlargement causes marked bladder outlet obstruction. �� **KIMS \- 2022** 
+2\. **Benign Prostatic Hyperplasia (BPH) — median lobe:** Intravesical enlargement causes marked bladder outlet obstruction. 🔥 **KIMS \- 2022** 
 
-3\. **Storage symptoms in BPH** — Detrusor overactivity caused by obstruction. �� **NWSM \- 2025; KIMS \- 2022; GMC \- 2024** 4\. **Benign Prostatic Hyperplasia (BPH) — dRE:** Smooth, firm, rubbery gland with preserved median sulcus. �� **KMC \- 2026** 5\. **PSA interpretation:** Elevated values occur with BPH, prostatitis and prostate cancer. �� **GMC \- 2026** 
+3\. **Storage symptoms in BPH** — Detrusor overactivity caused by obstruction. 🔥 **NWSM \- 2025; KIMS \- 2022; GMC \- 2024** 4\. **Benign Prostatic Hyperplasia (BPH) — dRE:** Smooth, firm, rubbery gland with preserved median sulcus. 🔥 **KMC \- 2026** 5\. **PSA interpretation:** Elevated values occur with BPH, prostatitis and prostate cancer. 🔥 **GMC \- 2026** 
 
 6\. **Examination for prostatic enlargement** — DRE.   
-�� **PIMC \- 2023; KMC \- 2023**   
-7\. **Benign Prostatic Hyperplasia (BPH) — uroflowmetry and ultrasound:** Assess low flow and residual urine; reserve abdominal CT for complicated or atypical BPH. �� **KGMC \- 2023; KIMS \- 2022** 
+🔥 **PIMC \- 2023; KMC \- 2023**   
+7\. **Benign Prostatic Hyperplasia (BPH) — uroflowmetry and ultrasound:** Assess low flow and residual urine; reserve abdominal CT for complicated or atypical BPH. 🔥 **KGMC \- 2023; KIMS \- 2022** 
 
 8\. **PSA associated with BPH progression** — \>1.3 ng/mL. 9\. **Blood test in LUTS assessment** — PSA.   
 10\. **Drug class for BPH** — α₁-blockers.   
-11\. **Progression risk:** Prostate volume \>40 mL predicts BPH progression. �� **PIMC \- 2023** 
+11\. **Progression risk:** Prostate volume \>40 mL predicts BPH progression. 🔥 **PIMC \- 2023** 
 
-12\. **Symptomatic BPH** — **First-line** α₁-blocker, e.g. tamsulosin. �� **GMC \- 2023; KIMS \- 2024; WMC \- 2023** 
+12\. **Symptomatic BPH** — **First-line** α₁-blocker, e.g. tamsulosin. 🔥 **GMC \- 2023; KIMS \- 2024; WMC \- 2023** 
 
 13\. **BPH with erectile dysfunction** — Tadalafil.   
-14\. **Benign Prostatic Hyperplasia (BPH): Failed drugs, recurrent retention or renal impairment** — TURP �� **AMC \- 2023**   
+14\. **Benign Prostatic Hyperplasia (BPH): Failed drugs, recurrent retention or renal impairment** — TURP 🔥 **AMC \- 2023**   
 15\. **BPH-associated UTI:** Residual urine promotes ascending infection; recurrent infections require urine culture and sensitivity. 
 
-�� **SMC \- 2024; SMC \- 2024** 
+🔥 **SMC \- 2024; SMC \- 2024** 
 
-16\. **Benign Prostatic Hyperplasia (BPH) — tURP:** TUR syndrome (dilutional hyponatraemia/water intoxication) and retrograde ejaculation. �� **KGMC \- 2025** 
+16\. **Benign Prostatic Hyperplasia (BPH) — tURP:** TUR syndrome (dilutional hyponatraemia/water intoxication) and retrograde ejaculation. 🔥 **KGMC \- 2025** 
 
-17\. **Fever, perineal pain, retention and boggy tender prostate** — Acute bacterial prostatitis. �� **KMU \- 2022** 
+17\. **Fever, perineal pain, retention and boggy tender prostate** — Acute bacterial prostatitis. 🔥 **KMU \- 2022** 
 
-18\. **Prostate Cancer — origin:** Peripheral-zone adenocarcinoma. �� **KIMS \- 2022** 
+18\. **Prostate Cancer — origin:** Peripheral-zone adenocarcinoma. 🔥 **KIMS \- 2022** 
 
-19\. **Stony-hard prostate and PSA \>100** — Prostate cancer. �� **PIMC \- 2025** 
+19\. **Stony-hard prostate and PSA \>100** — Prostate cancer. 🔥 **PIMC \- 2025** 
 
 20\. **Prostate Cancer — investigations:** PSA/DRE, biopsy with Gleason grading; bone scan for suspected metastases. 
 
-�� **GMC \- 2024; AMC \- 2023** 
+🔥 **GMC \- 2024; AMC \- 2023** 
 
-21\. **Prostate cancer follow-up:** Monitor serial PSA after treatment. �� **KIMS \- 2022** 
+21\. **Prostate cancer follow-up:** Monitor serial PSA after treatment. 🔥 **KIMS \- 2022** 
 
-22\. **Prostate Cancer — localised T1–T2:** Radical prostatectomy, radiotherapy or selected active surveillance. �� **KMU \- 2022** 23\. **Metastatic prostate cancer with backache; surgical androgen ablation** — Subcapsular orchidectomy. 
+22\. **Prostate Cancer — localised T1–T2:** Radical prostatectomy, radiotherapy or selected active surveillance. 🔥 **KMU \- 2022** 23\. **Metastatic prostate cancer with backache; surgical androgen ablation** — Subcapsular orchidectomy. 
 
-24\. **Prostate Cancer — painful bone metastases:** Palliative external-beam radiotherapy relieves localised pain. �� **KMC \- 2022** 
+24\. **Prostate Cancer — painful bone metastases:** Palliative external-beam radiotherapy relieves localised pain. 🔥 **KMC \- 2022** 
 
 Made by Haroon 
 
@@ -451,7 +451,7 @@ Made by Haroon
 
 **Urothelial (transitional cell) carcinoma:** Commonest type (\~90%). 
 
-**Ureterosigmoidostomy complications:** Ascending infection, hydronephrosis and hyperchloraemic metabolic acidosis. �� 
+**Ureterosigmoidostomy complications:** Ascending infection, hydronephrosis and hyperchloraemic metabolic acidosis. 🔥 
 
 **Squamous cell carcinoma:** Associated with *Schistosoma haematobium*. 
 
@@ -459,13 +459,13 @@ Made by Haroon
 
 **Clinical Features** 
 
-**Haematuria:** Commonest initial symptom. �� 
+**Haematuria:** Commonest initial symptom. 🔥 
 
-**Typical patient:** Older smoker with painless haematuria and clots. ��**3** 
+**Typical patient:** Older smoker with painless haematuria and clots. 🔥**3** 
 
 **Investigations** 
 
-**Painless haematuria in an older smoker:** Urine culture, cytology, CT urogram and cystoscopy. ��**2 1** 
+**Painless haematuria in an older smoker:** Urine culture, cytology, CT urogram and cystoscopy. 🔥**2 1** 
 
 **Cystoscopy with biopsy / transurethral resection of bladder tumour (TURBT):** Confirms diagnosis and assesses   
 **2**   
@@ -505,19 +505,19 @@ Made by Haroon
 **S U R G E R Y R E N A L \- I I & E N D O C R I N E \- I I** Page 12 of 25   
 **B L O C K L** ▸
 
-�� **TOP MCQ POINTERS** 
+🔥 **TOP MCQ POINTERS** 
 
-1\. **Bladder Cancer — ureterosigmoidostomy complications:** Ascending infection, hydronephrosis and hyperchloraemic metabolic acidosis. �� **KMU** 
+1\. **Bladder Cancer — ureterosigmoidostomy complications:** Ascending infection, hydronephrosis and hyperchloraemic metabolic acidosis. 🔥 **KMU** 
 
 2\. **Bladder squamous cell carcinoma** — Associated with *Schistosoma haematobium*. 
 
 3\. **Most important bladder cancer risk factor** — Smoking. 
 
-4\. **Commonest first symptom of bladder cancer** — Haematuria. �� **PIMC \- 2023** 
+4\. **Commonest first symptom of bladder cancer** — Haematuria. 🔥 **PIMC \- 2023** 
 
-5\. **Painless haematuria with clots in an older smoker** — Suspect bladder tumour. �� **PIMC \- 2025; GMC \- 2023; SMC \- 2024** 
+5\. **Painless haematuria with clots in an older smoker** — Suspect bladder tumour. 🔥 **PIMC \- 2025; GMC \- 2023; SMC \- 2024** 
 
-6\. **Work-up of painless haematuria** — Urine culture, cytology, CT urogram and cystoscopy. �� **KMC \- 2026; NWSM \- 2025** 7\. **Key prognostic factor in bladder cancer** — Muscle invasion. 
+6\. **Work-up of painless haematuria** — Urine culture, cytology, CT urogram and cystoscopy. 🔥 **KMC \- 2026; NWSM \- 2025** 7\. **Key prognostic factor in bladder cancer** — Muscle invasion. 
 
 Made by Haroon 
 
@@ -532,19 +532,19 @@ Made by Haroon
 
 **Indication:** End-stage renal disease; preferred over dialysis when suitable. 
 
-**Allograft:** Donor of the same species but different genotype, including a living relative. �� 
+**Allograft:** Donor of the same species but different genotype, including a living relative. 🔥 
 
 **Site:** Iliac fossa graft; native kidneys stay in place. 
 
 **Donor–Recipient Assessment** 
 
-**1 HLA typing:** Improves matching and graft survival. �� 
+**1 HLA typing:** Improves matching and graft survival. 🔥 
 
 **2 ABO compatibility and negative crossmatch:** Prevent hyperacute rejection. 
 
-**Contraindications:** Poor adherence, active infection or malignancy. �� **3** 
+**Contraindications:** Poor adherence, active infection or malignancy. 🔥 **3** 
 
-**Living donor assessment:** ABO/HLA matching, kidney function and renal-tract imaging. �� 
+**Living donor assessment:** ABO/HLA matching, kidney function and renal-tract imaging. 🔥 
 
 **2\. Postoperative Care** 
 
@@ -567,32 +567,32 @@ Made by Haroon
 | TYPE  | TIMING  | SURGICAL/CLINICAL SIGNIFICANCE |
 | ----- | ----- | :---- |
 | **Hyperacute** | At  transplantation | Prevent with ABO matching and negative crossmatch |
-| **Acute**  | Early | Pulse IV methylprednisolone first; antithymocyte globulin for steroid-resistant rejection. �� |
+| **Acute**  | Early | Pulse IV methylprednisolone first; antithymocyte globulin for steroid-resistant rejection. 🔥 |
 | **Chronic**  | After six months  | Major cause of late graft failure |
 
 **4\. Postoperative Complications** 
 
-**Delayed graft function:** Dialysis needed within seven days. �� 
+**Delayed graft function:** Dialysis needed within seven days. 🔥 
 
 **Surgical complications:** Renal vein thrombosis, ureteric leak or obstruction, and lymphocoele. 
 
-**Urinary leak:** Creatinine-rich wound drainage indicates collecting-system leakage after transplantation. �� Made by Haroon 
+**Urinary leak:** Creatinine-rich wound drainage indicates collecting-system leakage after transplantation. 🔥 Made by Haroon 
 
 **B L O C K L** ▸  
 **S U R G E R Y R E N A L \- I I & E N D O C R I N E \- I I** Page 14 of 25 
 
-�� **TOP MCQ POINTERS** 
+🔥 **TOP MCQ POINTERS** 
 
 1\. **Transplant from a living related donor** — Allograft.   
-�� **KMC \- 2024** 
+🔥 **KMC \- 2024** 
 
-2\. **Transplant Principles and Preoperative Assessment — hLA typing:** Improves matching and graft survival. �� **KMC \- 2022** 3\. **Transplant Principles and Preoperative Assessment — contraindications:** Poor adherence, active infection or malignancy. �� **KGMC \- 2023** 
+2\. **Transplant Principles and Preoperative Assessment — hLA typing:** Improves matching and graft survival. 🔥 **KMC \- 2022** 3\. **Transplant Principles and Preoperative Assessment — contraindications:** Poor adherence, active infection or malignancy. 🔥 **KGMC \- 2023** 
 
-4\. **Genetic locus used for kidney matching** — HLA. �� **GMC \- 2023** 5\. **Initial treatment of acute renal allograft rejection** — Pulse IV methylprednisolone. �� **PIMC \- 2025** 
+4\. **Genetic locus used for kidney matching** — HLA. 🔥 **GMC \- 2023** 5\. **Initial treatment of acute renal allograft rejection** — Pulse IV methylprednisolone. 🔥 **PIMC \- 2025** 
 
-6\. **Delayed graft function** — Dialysis within seven days. �� **PIMC \- 2023** 
+6\. **Delayed graft function** — Dialysis within seven days. 🔥 **PIMC \- 2023** 
 
-7\. **Postoperative Complications — urinary leak:** Creatinine-rich wound drainage indicates collecting-system leakage after transplantation. �� **KIMS \- 2024** 
+7\. **Postoperative Complications — urinary leak:** Creatinine-rich wound drainage indicates collecting-system leakage after transplantation. 🔥 **KIMS \- 2024** 
 
 Made by Haroon 
 
@@ -611,7 +611,7 @@ Made by Haroon
 
 First detected as **antenatal hydronephrosis**. 
 
-**Child with flank mass and marked hydronephrosis:** PUJO is the commonest cause of congenital hydronephrosis. �� **PUJ obstruction imaging:** Diuretic DTPA renography assesses drainage and relative renal function. �� Loin pain worsens after increased fluid intake. 
+**Child with flank mass and marked hydronephrosis:** PUJO is the commonest cause of congenital hydronephrosis. 🔥 **PUJ obstruction imaging:** Diuretic DTPA renography assesses drainage and relative renal function. 🔥 Loin pain worsens after increased fluid intake. 
 
 **Investigations** 
 
@@ -639,7 +639,7 @@ First detected as **antenatal hydronephrosis**.
 | **Renal agenesis**  | Kidney absent; other kidney enlarges |
 | **Renal hypoplasia**  | Small kidney with fewer nephrons. |
 | **Ectopic kidney**  | Pelvic |
-| **Crossed fused renal ectopia**  | Both kidneys fused on one side of midline �� |
+| **Crossed fused renal ectopia**  | Both kidneys fused on one side of midline 🔥 |
 | **Horseshoe kidney**  | Fusion of lower renal poles |
 | **Duplex system**  | Two ureters; causes reflux |
 
@@ -656,7 +656,7 @@ Made by Haroon
 
 **Newborn:** Palpable bladder and a weak, dribbling urine stream. 
 
-**Posterior urethral valves:** Boys present with weak stream, obstruction and recurrent urinary tract infections. �� **Investigations:** Ultrasound (thick bladder wall, hydronephrosis); **MCUG confirms PUV** by showing a dilated posterior urethra. **Management** 
+**Posterior urethral valves:** Boys present with weak stream, obstruction and recurrent urinary tract infections. 🔥 **Investigations:** Ultrasound (thick bladder wall, hydronephrosis); **MCUG confirms PUV** by showing a dilated posterior urethra. **Management** 
 
 **1 Immediate drainage:** Small catheter or feeding tube. 
 
@@ -668,18 +668,18 @@ Made by Haroon
 
 **Hypospadias:** Ventral urethral opening. **Do not circumcise**; foreskin is needed for repair. 
 
-**Patent urachus:** Urine leaking from the umbilicus; treat with excision. ��**2** 
+**Patent urachus:** Urine leaking from the umbilicus; treat with excision. 🔥**2** 
 
-�� **TOP MCQ POINTERS** 
+🔥 **TOP MCQ POINTERS** 
 
-1\. **Child with flank mass, severe hydronephrosis and normal bladder** — PUJO. �� **NWSM \- 2025** 
+1\. **Child with flank mass, severe hydronephrosis and normal bladder** — PUJO. 🔥 **NWSM \- 2025** 
 
-2\. **PUJ obstruction imaging:** Diuretic DTPA renography assesses drainage and relative renal function. �� **NWSM \- 2023** 
+2\. **PUJ obstruction imaging:** Diuretic DTPA renography assesses drainage and relative renal function. 🔥 **NWSM \- 2023** 
 
 3\. **One small, poorly functioning kidney with the opposite kidney normal** — Renal hypoplasia.   
-4\. **Crossed fused renal ectopia** — Both kidneys fused on one side of midline �� **NWSM \- 2026** 
+4\. **Crossed fused renal ectopia** — Both kidneys fused on one side of midline 🔥 **NWSM \- 2026** 
 
-5\. **Posterior urethral valves:** Boys present with weak stream, obstruction and recurrent urinary tract infections. �� **WMC \- 2025** 6\. **Other Congenital Conditions — patent urachus:** Urine leaking from the umbilicus; treat with excision. �� **KMC \- 2025; KMC \- 2024** 
+5\. **Posterior urethral valves:** Boys present with weak stream, obstruction and recurrent urinary tract infections. 🔥 **WMC \- 2025** 6\. **Other Congenital Conditions — patent urachus:** Urine leaking from the umbilicus; treat with excision. 🔥 **KMC \- 2025; KMC \- 2024** 
 
 Made by Haroon 
 
@@ -723,7 +723,7 @@ Made by Haroon
 
 **Clinical clue:** Continuous leakage after pelvic surgery. 
 
-**Management:** Ureteric stent; nephrostomy if stenting fails. �� 
+**Management:** Ureteric stent; nephrostomy if stenting fails. 🔥 
 
 **3\. Nocturnal Enuresis** 
 
@@ -738,9 +738,9 @@ Made by Haroon
 **S U R G E R Y R E N A L \- I I & E N D O C R I N E \- I I** Page 18 of 25   
 **B L O C K L** ▸
 
-�� **TOP MCQ POINTERS** 
+🔥 **TOP MCQ POINTERS** 
 
-1\. **Ureterovaginal Fistula After Hysterectomy — management:** Ureteric stent; nephrostomy if stenting fails. �� **KMC \- 2023** 
+1\. **Ureterovaginal Fistula After Hysterectomy — management:** Ureteric stent; nephrostomy if stenting fails. 🔥 **KMC \- 2023** 
 
 Made by Haroon 
 
@@ -755,41 +755,41 @@ Made by Haroon
 
 | CONDITION  | TRANSILLUMINATES?  | CHARACTERISTIC CLUE |
 | :---- | :---- | :---- |
-| **Hydrocele**  | Yes  | Smooth, tense, painless; testis impalpable separately �� |
+| **Hydrocele**  | Yes  | Smooth, tense, painless; testis impalpable separately 🔥 |
 | **Epididymal cyst**  | Yes  | Testis felt separately |
-| **Varicocele**  | No  | Left-sided **bag of worms**; empties supine. ��**2** |
+| **Varicocele**  | No  | Left-sided **bag of worms**; empties supine. 🔥**2** |
 
-**Secondary hydrocele:** Testicular disease increases fluid production within the tunica vaginalis. �� **Management** 
+**Secondary hydrocele:** Testicular disease increases fluid production within the tunica vaginalis. 🔥 **Management** 
 
-**Hydrocele:** Observe infants; hydrocelectomy treats symptomatic or recurrent adult hydroceles. �� **Varicocele:** Embolisation for pain or infertility. 
+**Hydrocele:** Observe infants; hydrocelectomy treats symptomatic or recurrent adult hydroceles. 🔥 **Varicocele:** Embolisation for pain or infertility. 
 
 **2\. Testicular Torsion — Surgical Emergency** 
 
 **Mechanism:** Bell-clapper deformity permits cord torsion. 
 
-**Clinical clues:** Age 10–25: sudden severe scrotal pain, vomiting, high-riding testis and absent cremasteric reflex. �� **Diagnosis:** Clinical diagnosis. **Do not delay exploration for imaging**; Doppler confirms absent flow if uncertain. **Operation:** Urgent exploration, detorsion and **bilateral orchidopexy**; orchidectomy if non-viable. 
+**Clinical clues:** Age 10–25: sudden severe scrotal pain, vomiting, high-riding testis and absent cremasteric reflex. 🔥 **Diagnosis:** Clinical diagnosis. **Do not delay exploration for imaging**; Doppler confirms absent flow if uncertain. **Operation:** Urgent exploration, detorsion and **bilateral orchidopexy**; orchidectomy if non-viable. 
 
 **3\. Cryptorchidism** 
 
-**Definition:** Undescended testis. ��**3** 
+**Definition:** Undescended testis. 🔥**3** 
 
 **Investigations** 
 
-**First assessment:** Palpate the inguinal region. �� 
+**First assessment:** Palpate the inguinal region. 🔥 
 
 **Non-palpable testis:** Laparoscopy when indicated. 
 
 **Management** 
 
-**Child:** Orchidopexy at 6–18 months; ideally 6–9 months, within the preferred 6–12-month window. ��**3 Adult intra-abdominal testis:** Orchidectomy. 
+**Child:** Orchidopexy at 6–18 months; ideally 6–9 months, within the preferred 6–12-month window. 🔥**3 Adult intra-abdominal testis:** Orchidectomy. 
 
 **Complications:** Infertility, seminoma, inguinal hernia and torsion. 
 
-**Cancer risk:** Cryptorchidism increases germ-cell tumour risk approximately 5–10-fold. �� 
+**Cancer risk:** Cryptorchidism increases germ-cell tumour risk approximately 5–10-fold. 🔥 
 
 **4\. Testicular Tumours** 
 
-**Red flag:** Young man with solid, painless testicular mass: cancer until excluded. �� 
+**Red flag:** Young man with solid, painless testicular mass: cancer until excluded. 🔥 
 
 **Major risk factor:** Cryptorchidism. 
 
@@ -815,7 +815,7 @@ Made by Haroon
 
 **3 CT:** Staging. 
 
-**4 Radical inguinal orchidectomy:** Initial operation and tissue diagnosis. **Never biopsy through the scrotum. 5 Stage I seminoma:** Surveillance, carboplatin or selected para-aortic radiotherapy; **advanced:** BEP. **6 Stage I paediatric yolk-sac tumour:** Normalised AFP permits surveillance without adjuvant chemotherapy. �� 
+**4 Radical inguinal orchidectomy:** Initial operation and tissue diagnosis. **Never biopsy through the scrotum. 5 Stage I seminoma:** Surveillance, carboplatin or selected para-aortic radiotherapy; **advanced:** BEP. **6 Stage I paediatric yolk-sac tumour:** Normalised AFP permits surveillance without adjuvant chemotherapy. 🔥 
 
 **5\. Male Infertility** 
 
@@ -833,34 +833,34 @@ Made by Haroon
 
 **Management:** Treat cause; IUI, IVF or ICSI. 
 
-�� **TOP MCQ POINTERS** 
+🔥 **TOP MCQ POINTERS** 
 
-1\. **Common Scrotal Swellings — hydrocele:** Yes; Smooth, tense, painless; testis impalpable separately �� **AMC \- 2023** 
+1\. **Common Scrotal Swellings — hydrocele:** Yes; Smooth, tense, painless; testis impalpable separately 🔥 **AMC \- 2023** 
 
 2\. **Bag-of-worms scrotal swelling** — Varicocele.   
-�� **KGMC \- 2025; KMC \- 2023** 
+🔥 **KGMC \- 2025; KMC \- 2023** 
 
 3\. **Common Scrotal Swellings — secondary hydrocele:** Testicular disease increases fluid production within the tunica vaginalis. 
 
-�� **KIMS \- 2022** 
+🔥 **KIMS \- 2022** 
 
-4\. **Common Scrotal Swellings — hydrocele:** Observe infants; hydrocelectomy treats symptomatic or recurrent adult hydroceles. �� **KIMS \- 2024** 
+4\. **Common Scrotal Swellings — hydrocele:** Observe infants; hydrocelectomy treats symptomatic or recurrent adult hydroceles. 🔥 **KIMS \- 2024** 
 
-5\. **Testicular Torsion — Surgical Emergency — clinical clues:** Age 10–25: sudden severe scrotal pain, vomiting, high-riding testis and absent cremasteric reflex. �� **KGMC \- 2025** 
+5\. **Testicular Torsion — Surgical Emergency — clinical clues:** Age 10–25: sudden severe scrotal pain, vomiting, high-riding testis and absent cremasteric reflex. 🔥 **KGMC \- 2025** 
 
-6\. **Initial assessment of an undescended testis** — Palpation of the inguinal region. �� **WMC \- 2025; GMC \- 2023; KGMC \- 2023**   
+6\. **Initial assessment of an undescended testis** — Palpation of the inguinal region. 🔥 **WMC \- 2025; GMC \- 2023; KGMC \- 2023**   
 7\. **Viral cause of male sterility** — Mumps orchitis.   
-8\. **Cryptorchidism — first assessment:** Palpate the inguinal region. �� **NWSM \- 2025** 
+8\. **Cryptorchidism — first assessment:** Palpate the inguinal region. 🔥 **NWSM \- 2025** 
 
 9\. **Cryptorchidism — child:** Orchidopexy at 6–18 months; ideally 6–9 months, within the preferred 6–12-month window. 
 
-�� **KIMS \- 2022; AMC \- 2023; NWSM \- 2023** 
+🔥 **KIMS \- 2022; AMC \- 2023; NWSM \- 2023** 
 
-10\. **Cancer risk:** Cryptorchidism increases germ-cell tumour risk approximately 5–10-fold. �� **KIMS \- 2022** 
+10\. **Cancer risk:** Cryptorchidism increases germ-cell tumour risk approximately 5–10-fold. 🔥 **KIMS \- 2022** 
 
-11\. **Solid testicular mass found during infertility assessment** — Suspect testicular cancer. �� **KMC \- 2022** 
+11\. **Solid testicular mass found during infertility assessment** — Suspect testicular cancer. 🔥 **KMC \- 2022** 
 
-12\. **Stage I paediatric yolk-sac tumour:** Normalised AFP permits surveillance without adjuvant chemotherapy. �� **KGMC \- 2023** 13\. **Infectious cause of male sterility** — Genital tuberculosis. 
+12\. **Stage I paediatric yolk-sac tumour:** Normalised AFP permits surveillance without adjuvant chemotherapy. 🔥 **KGMC \- 2023** 13\. **Infectious cause of male sterility** — Genital tuberculosis. 
 
 Made by Haroon 
 
@@ -879,13 +879,13 @@ Made by Haroon
 
 **Symptomatic non-functioning tumour or failed medical treatment:** Surgery. 
 
-**Procedure of choice :** Transsphenoidal resection; craniotomy for a very large tumour. �� 
+**Procedure of choice :** Transsphenoidal resection; craniotomy for a very large tumour. 🔥 
 
 **Pituitary apoplexy:** IV steroids and urgent decompression when indicated. 
 
 **Complications:** Diabetes insipidus (monitor urine output; treat with desmopressin), CSF leak and pituitary insufficiency. **2\. Thyroid Surgery** 
 
-**Indications:** Malignancy, compressive goitre or Graves disease unsuitable for medical treatment. **Thyroid surgery:** Historically the oldest established **definitive** treatment for thyroid disorders. �� 
+**Indications:** Malignancy, compressive goitre or Graves disease unsuitable for medical treatment. **Thyroid surgery:** Historically the oldest established **definitive** treatment for thyroid disorders. 🔥 
 
 **Preoperative Preparation: Potassium iodide (Lugol iodine)** reduces the size and vascularity of a toxic goitre. **Complications After Thyroidectomy** 
 
@@ -894,12 +894,12 @@ Made by Haroon
 | **Reactionary  haemorrhage** | First 24 hours; neck swelling or stridor | Open wound immediately if airway threatened, then return to theatre |
 | **Recurrent laryngeal  nerve injury** | Hoarseness; bilateral injury causes stridor | Laryngoscopy; tracheostomy if needed |
 | **Superior laryngeal nerve injury** | Loss of high-pitched voice  | Speech therapy |
-| **Hypocalcaemia** | Days 2–5; tingling, tetany or Trousseau sign | IV calcium gluconate when indicated ��**2** |
+| **Hypocalcaemia** | Days 2–5; tingling, tetany or Trousseau sign | IV calcium gluconate when indicated 🔥**2** |
 | **Thyroid storm** | Fever and marked  tachycardia | Propranolol controls cardiovascular effects; add carbimazole, iodine and hydrocortisone. |
 
 **After total thyroidectomy:** Lifelong levothyroxine for hypothyroidism. 
 
-**Post-thyroidectomy monitoring:** Check calcium; parathyroid injury causes low PTH, hypocalcaemia and hyperphosphataemia. ��**2** 
+**Post-thyroidectomy monitoring:** Check calcium; parathyroid injury causes low PTH, hypocalcaemia and hyperphosphataemia. 🔥**2** 
 
 **3\. Parathyroid Surgery** 
 
@@ -914,21 +914,21 @@ Made by Haroon
 **B L O C K L** ▸  
 **S U R G E R Y R E N A L \- I I & E N D O C R I N E \- I I** Page 22 of 25 
 
-**2 Beta-blocker second:** Only after adequate alpha-blockade. **Danger:** Giving a beta-blocker first can precipitate a hypertensive crisis. �� **TOP MCQ POINTERS**   
-1\. **Pituitary Surgery — procedure of choice :** Transsphenoidal resection; craniotomy for a very large tumour. �� **KMC \- 2026** 
+**2 Beta-blocker second:** Only after adequate alpha-blockade. **Danger:** Giving a beta-blocker first can precipitate a hypertensive crisis. 🔥 **TOP MCQ POINTERS**   
+1\. **Pituitary Surgery — procedure of choice :** Transsphenoidal resection; craniotomy for a very large tumour. 🔥 **KMC \- 2026** 
 
-2\. **Thyroid surgery:** Historically the oldest established **definitive** treatment for thyroid disorders. �� **KIMS \- 2022** 
+2\. **Thyroid surgery:** Historically the oldest established **definitive** treatment for thyroid disorders. 🔥 **KIMS \- 2022** 
 
 3\. **Drug used before thyroidectomy to reduce toxic goitre size and vascularity** — Potassium iodide (Lugol iodine).   
 4\. **Thyroid Surgery — hypocalcaemia:** Days 2–5; tingling, tetany or Trousseau sign; IV calcium gluconate when indicated 
 
-�� **GMC \- 2023; KGMC \- 2025** 
+🔥 **GMC \- 2023; KGMC \- 2025** 
 
 5\. **Role of propranolol in thyroid storm** — Reduces dangerous cardiovascular effects of excess thyroid hormone. 
 
 6\. **Thyroid Surgery — post-thyroidectomy monitoring:** Check calcium; parathyroid injury causes low PTH, hypocalcaemia and 
 
-hyperphosphataemia. �� **KIMS \- 2024; WMC \- 2025** 
+hyperphosphataemia. 🔥 **KIMS \- 2024; WMC \- 2025** 
 
 Made by Haroon   
 **S U R G E R Y R E N A L \- I I & E N D O C R I N E \- I I** Page 23 of 25   
@@ -944,36 +944,36 @@ Made by Haroon
 
 **4 × 5 cm lump with a mobile axillary node:** Triple assessment. 
 
-**Irregular lump with axillary nodes:** Triple assessment. �� 
+**Irregular lump with axillary nodes:** Triple assessment. 🔥 
 
-**Tissue sampling:** Core biopsy preferred; FNAC for cysts/nodes. �� 
+**Tissue sampling:** Core biopsy preferred; FNAC for cysts/nodes. 🔥 
 
-**Suspected local breast recurrence:** Biopsy any new nodule at a previous surgical scar. �� 
+**Suspected local breast recurrence:** Biopsy any new nodule at a previous surgical scar. 🔥 
 
 **Initial Imaging by Presentation** 
 
 | PATIENT / PRESENTATION  | INITIAL TEST |
 | :---- | :---- |
-| **Under 35:** Distinguish cystic from solid  | **Ultrasound.** �� |
-| **18-year-old:** Mobile lump  | Ultrasound. �� |
-| **23-year-old:** Mobile lump  | Ultrasound. ��**2** |
-| **32-year-old:** Cyclical nodularity  | Ultrasound. �� |
+| **Under 35:** Distinguish cystic from solid  | **Ultrasound.** 🔥 |
+| **18-year-old:** Mobile lump  | Ultrasound. 🔥 |
+| **23-year-old:** Mobile lump  | Ultrasound. 🔥**2** |
+| **32-year-old:** Cyclical nodularity  | Ultrasound. 🔥 |
 | **Age ≥35**  | Mammography plus ultrasound |
-| **40-year-old:** New lump  | Mammography. ��**3** |
-| **45-year-old:** Non-cyclical pain  | Mammogram before reassurance. �� |
+| **40-year-old:** New lump  | Mammography. 🔥**3** |
+| **45-year-old:** Non-cyclical pain  | Mammogram before reassurance. 🔥 |
 
 **2\. Benign Breast Disease** 
 
 | CONDITION  | CHARACTERISTIC CLINICAL CLUE  | MANAGEMENT |
 | ----- | :---- | :---- |
-| **Fibroadenoma** | Age 15–30: rubbery, mobile *breast mouse* (e.g. 2 cm at 16). | Observe if confirmed; excise if large or growing ��**3** |
+| **Fibroadenoma** | Age 15–30: rubbery, mobile *breast mouse* (e.g. 2 cm at 16). | Observe if confirmed; excise if large or growing 🔥**3** |
 | **Phyllodes tumour**  | Rapid bosselated mass, after 30  | Wide excision |
 | **Fibrocystic  change** | Cyclical nodularity, age 30–50  | Reassurance, supportive bra |
-| **Cyclical mastalgia**  | Premenstrual breast pain | Danazol, bromocriptine or GnRH; avoid oestrogen �� |
+| **Cyclical mastalgia**  | Premenstrual breast pain | Danazol, bromocriptine or GnRH; avoid oestrogen 🔥 |
 | **Breast cyst**  | Smooth, tense swelling  | Aspirate when indicated |
 | **Fat necrosis**  | Hard post-traumatic lump; mimics cancer  | Assess to exclude malignancy |
 | **Breast abscess**  | Hot, red, painful breast during lactation  | Aspiration or drainage, plus antibiotics |
-| **Lactational  mastitis** | Tender, febrile, erythematous breast during breastfeeding | Antibiotics; exclude abscess �� |
+| **Lactational  mastitis** | Tender, febrile, erythematous breast during breastfeeding | Antibiotics; exclude abscess 🔥 |
 
 **Key Treatment Decisions** 
 
@@ -984,11 +984,11 @@ Made by Haroon
 **B L O C K L** ▸  
 **S U R G E R Y R E N A L \- I I & E N D O C R I N E \- I I** Page 24 of 25 
 
-**Fibroadenoma excision:** Simple lumpectomy for symptomatic lesions or patient preference after confirmation. �� **Straw-coloured aspirate; lump disappears:** Reassure if otherwise benign. �� 
+**Fibroadenoma excision:** Simple lumpectomy for symptomatic lesions or patient preference after confirmation. 🔥 **Straw-coloured aspirate; lump disappears:** Reassure if otherwise benign. 🔥 
 
 **3\. Breast Cancer** 
 
-**Invasive ductal carcinoma:** Commonest; hard, irregular upper-outer-quadrant lump. �� 
+**Invasive ductal carcinoma:** Commonest; hard, irregular upper-outer-quadrant lump. 🔥 
 
 **Paget disease:** Itchy, scaly nipple lesion over ductal carcinoma. 
 
@@ -1000,13 +1000,13 @@ Made by Haroon
 
 **Investigations and Staging** 
 
-**Triple assessment:** Establish the diagnosis. ��**2 1** 
+**Triple assessment:** Establish the diagnosis. 🔥**2 1** 
 
 **2 ER, PR and HER2:** Guide treatment. 
 
-**3 Axillary levels I–III:** Defined by **pectoralis minor**. �� 
+**3 Axillary levels I–III:** Defined by **pectoralis minor**. 🔥 
 
-**Large tumour with peau d'orange:** CT chest/abdomen/pelvis and bone scan when indicated. �� **4 5 Axillary node status:** Major prognostic factor. �� 
+**Large tumour with peau d'orange:** CT chest/abdomen/pelvis and bone scan when indicated. 🔥 **4 5 Axillary node status:** Major prognostic factor. 🔥 
 
 **4\. Surgical and Systemic Treatment** 
 
@@ -1014,7 +1014,7 @@ Made by Haroon
 
 **Breast-conserving treatment:** Wide excision plus radiotherapy. 
 
-**Node-positive operable breast cancer:** Wide local excision with appropriate axillary clearance. �� **Mastectomy:** If conservation is unsuitable. 
+**Node-positive operable breast cancer:** Wide local excision with appropriate axillary clearance. 🔥 **Mastectomy:** If conservation is unsuitable. 
 
 **Axillary assessment:** Sentinel node biopsy or axillary clearance. 
 
@@ -1023,80 +1023,80 @@ Made by Haroon
 | SITUATION  | TREATMENT |
 | :---- | :---- |
 | **ER/PR positive, premenopausal**  | Tamoxifen; risk of endometrial hyperplasia |
-| **Tamoxifen counselling**  | Exercise, healthy weight; investigate abnormal uterine bleeding �� |
+| **Tamoxifen counselling**  | Exercise, healthy weight; investigate abnormal uterine bleeding 🔥 |
 | **ER/PR positive, postmenopausal**  | Aromatase inhibitor; **anastrozole is non-steroidal**. |
 | **HER2 positive**  | Trastuzumab |
-| **Liver metastases (stage IV)**  | Palliative systemic treatment. �� |
+| **Liver metastases (stage IV)**  | Palliative systemic treatment. 🔥 |
 
 **Postoperative Complications:** Seroma, arm lymphoedema and intercostobrachial nerve numbness. 
 
 **5\. Screening and Prevention** 
 
-**Screening:** Mammography. �� 
+**Screening:** Mammography. 🔥 
 
 **High-risk women:** Tamoxifen for selected high-risk patients. 
 
-**Gynaecomastia:** Increased oestrogen-to-androgen activity stimulates male breast tissue growth. �� Made by Haroon 
+**Gynaecomastia:** Increased oestrogen-to-androgen activity stimulates male breast tissue growth. 🔥 Made by Haroon 
 
 **B L O C K L** ▸  
 **S U R G E R Y R E N A L \- I I & E N D O C R I N E \- I I** Page 25 of 25 
 
-�� **TOP MCQ POINTERS** 
+🔥 **TOP MCQ POINTERS** 
 
-1\. **54-year-old, 4 × 5 cm lump and axillary node** — Triple assessment. 2\. **Irregular breast lump with axillary nodes** — Triple assessment. �� **KMC \- 2022** 
+1\. **54-year-old, 4 × 5 cm lump and axillary node** — Triple assessment. 2\. **Irregular breast lump with axillary nodes** — Triple assessment. 🔥 **KMC \- 2022** 
 
-3\. **Breast Lump — Triple Assessment — tissue sampling:** Core biopsy preferred; FNAC for cysts/nodes. �� **AMC \- 2023** 
+3\. **Breast Lump — Triple Assessment — tissue sampling:** Core biopsy preferred; FNAC for cysts/nodes. 🔥 **AMC \- 2023** 
 
-4\. **Suspected local breast recurrence:** Biopsy any new nodule at a previous surgical scar. �� **GMC \- 2024** 
+4\. **Suspected local breast recurrence:** Biopsy any new nodule at a previous surgical scar. 🔥 **GMC \- 2024** 
 
-5\. **Cystic versus solid lump in a young woman** — Ultrasound. �� **PIMC \- 2025** 
+5\. **Cystic versus solid lump in a young woman** — Ultrasound. 🔥 **PIMC \- 2025** 
 
-6\. **18-year-old with a mobile lump** — Ultrasound. �� **KMC \- 2025** 7\. **23-year-old with a mobile lump** — Ultrasound. 
+6\. **18-year-old with a mobile lump** — Ultrasound. 🔥 **KMC \- 2025** 7\. **23-year-old with a mobile lump** — Ultrasound. 
 
-�� **KMC \- 2022; NWSM \- 2025** 
+🔥 **KMC \- 2022; NWSM \- 2025** 
 
-8\. **32-year-old with cyclical mastalgia and nodularity** — Ultrasound. �� **PIMC \- 2025** 
+8\. **32-year-old with cyclical mastalgia and nodularity** — Ultrasound. 🔥 **PIMC \- 2025** 
 
 9\. **40-year-old with a breast lump** — Mammography.   
-�� **KMC \- 2026; GMC \- 2023; WMC \- 2025** 
+🔥 **KMC \- 2026; GMC \- 2023; WMC \- 2025** 
 
-10\. **45-year-old with non-cyclical mastalgia** — Mammography before reassurance. �� **KMC \- 2024** 
+10\. **45-year-old with non-cyclical mastalgia** — Mammography before reassurance. 🔥 **KMC \- 2024** 
 
-11\. **Discrete, freely mobile breast nodule** — Fibroadenoma. �� **WMC \- 2024; PIMC \- 2023; KGMC \- 2025** 
+11\. **Discrete, freely mobile breast nodule** — Fibroadenoma. 🔥 **WMC \- 2024; PIMC \- 2023; KGMC \- 2025** 
 
 12\. **Mobile breast lump at 16** — Fibroadenoma.   
-�� **WMC \- 2024; PIMC \- 2023; KGMC \- 2025** 
+🔥 **WMC \- 2024; PIMC \- 2023; KGMC \- 2025** 
 
-13\. **Cyclical mastalgia** — Premenstrual breast pain; Danazol, bromocriptine or GnRH; avoid oestrogen �� **KMU** 
+13\. **Cyclical mastalgia** — Premenstrual breast pain; Danazol, bromocriptine or GnRH; avoid oestrogen 🔥 **KMU** 
 
-14\. **Benign Breast Disease — lactational mastitis:** Tender, febrile, erythematous breast during breastfeeding; Antibiotics; exclude abscess �� **KMU \- 2023** 
+14\. **Benign Breast Disease — lactational mastitis:** Tender, febrile, erythematous breast during breastfeeding; Antibiotics; exclude abscess 🔥 **KMU \- 2023** 
 
 15\. **Confirmed 2 cm fibroadenoma at age 24** — Observe after assessment. 
 
-16\. **Benign Breast Disease — fibroadenoma excision:** Simple lumpectomy for symptomatic lesions or patient preference after confirmation. �� **NWSM \- 2026** 
+16\. **Benign Breast Disease — fibroadenoma excision:** Simple lumpectomy for symptomatic lesions or patient preference after confirmation. 🔥 **NWSM \- 2026** 
 
-17\. **Straw-coloured cyst aspirate and disappearance of lump** — Reassure. �� **PIMC \- 2025** 
+17\. **Straw-coloured cyst aspirate and disappearance of lump** — Reassure. 🔥 **PIMC \- 2025** 
 
-18\. **Breast Cancer — invasive ductal carcinoma:** Commonest; hard, irregular upper-outer-quadrant lump. �� **WMC \- 2025** 19\. **Paget disease of nipple** — Underlying ductal carcinoma, including invasive disease. 
+18\. **Breast Cancer — invasive ductal carcinoma:** Commonest; hard, irregular upper-outer-quadrant lump. 🔥 **WMC \- 2025** 19\. **Paget disease of nipple** — Underlying ductal carcinoma, including invasive disease. 
 
-20\. **Breast Cancer — triple assessment:** Establish the diagnosis. �� **GMC \- 2024; NWSM \- 2025** 
+20\. **Breast Cancer — triple assessment:** Establish the diagnosis. 🔥 **GMC \- 2024; NWSM \- 2025** 
 
-21\. **Axillary nodal levels used at surgery** — Levels I, II and III. �� **PIMC \- 2023** 
+21\. **Axillary nodal levels used at surgery** — Levels I, II and III. 🔥 **PIMC \- 2023** 
 
-22\. **5 cm tumour with peau d'orange; staging** — CT chest, abdomen and pelvis plus bone scan. �� **KMC \- 2022** 
+22\. **5 cm tumour with peau d'orange; staging** — CT chest, abdomen and pelvis plus bone scan. 🔥 **KMC \- 2022** 
 
-23\. **Breast Cancer — axillary node status:** Major prognostic factor. �� **WMC \- 2025** 
+23\. **Breast Cancer — axillary node status:** Major prognostic factor. 🔥 **WMC \- 2025** 
 
-24\. **Node-positive operable breast cancer:** Wide local excision with appropriate axillary clearance. �� **AMC \- 2023** 
+24\. **Node-positive operable breast cancer:** Wide local excision with appropriate axillary clearance. 🔥 **AMC \- 2023** 
 
 25\. **Surgical and Systemic Treatment — tamoxifen counselling:** Exercise, healthy weight; investigate abnormal uterine bleeding 
 
-�� **KGMC \- 2023** 
+🔥 **KGMC \- 2023** 
 
 26\. **Non-steroidal aromatase inhibitor** — Anastrozole.   
-27\. **Invasive ductal cancer with liver metastases** — Palliative treatment. �� **NWSM \- 2025** 
+27\. **Invasive ductal cancer with liver metastases** — Palliative treatment. 🔥 **NWSM \- 2025** 
 
-28\. **Breast cancer screening test** — Mammography. �� **WMC \- 2025** 29\. **Gynaecomastia:** Increased oestrogen-to-androgen activity stimulates male breast tissue growth. �� **KMU** 
+28\. **Breast cancer screening test** — Mammography. 🔥 **WMC \- 2025** 29\. **Gynaecomastia:** Increased oestrogen-to-androgen activity stimulates male breast tissue growth. 🔥 **KMU** 
 
 Made by Haroon 
 
