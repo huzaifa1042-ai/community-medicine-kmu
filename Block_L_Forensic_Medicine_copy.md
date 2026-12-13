@@ -31,7 +31,7 @@ Made by Haroon
 **B L O C K L** ▸  
 **F O R E N S I C M E D I C I N E R E N A L \- I I & E N D O C R I N E \- I I** Page 2 of 29 
 
-�� **KMU Paper L (120 MCQs):** this book carries **7 MCQs** (Forensic Medicine 7). 
+🔥 **KMU Paper L (120 MCQs):** this book carries **7 MCQs** (Forensic Medicine 7). 
 
 **TABLE OF CONTENTS** 
 
@@ -72,16 +72,16 @@ Made by Haroon
 
 **Ethical Principles and Medicolegal Considerations** 
 
-**Autonomy:** Living donation must be voluntary, free and informed. �� 
+**Autonomy:** Living donation must be voluntary, free and informed. 🔥 
 
-**Justice:** Fair distribution of scarce organs among eligible recipients. �� 
+**Justice:** Fair distribution of scarce organs among eligible recipients. 🔥 
 
-**Heart transplant eligibility:** Irreversible end-stage heart failure; controlled HIV permits suitable candidates. �� **Organ allocation:** Prioritises recipients according to medical urgency, compatibility and clinical benefit. �� **Exploitation:** Financial incentives pressure vulnerable people to sell organs; forced harvesting and commercial organ trade constitute trafficking. ��   
-**Arguments supporting organ sales:** Advocates cite voluntary autonomy and potential altruistic motives. �� 
+**Heart transplant eligibility:** Irreversible end-stage heart failure; controlled HIV permits suitable candidates. 🔥 **Organ allocation:** Prioritises recipients according to medical urgency, compatibility and clinical benefit. 🔥 **Exploitation:** Financial incentives pressure vulnerable people to sell organs; forced harvesting and commercial organ trade constitute trafficking. 🔥   
+**Arguments supporting organ sales:** Advocates cite voluntary autonomy and potential altruistic motives. 🔥 
 
 **Medical and Legal Safeguards** 
 
-**Brain death:** Must be confirmed by the Evaluation Committee of medical experts at a recognised hospital, not by relatives. �� 
+**Brain death:** Must be confirmed by the Evaluation Committee of medical experts at a recognised hospital, not by relatives. 🔥 
 
 **Recipient non-compliance:** Refusal to take immunosuppressants is an absolute contraindication to renal transplantation. 
 
@@ -95,17 +95,17 @@ Made by Haroon
 
 **2\. Transplantation of Human Organs and Tissues Act (HOTA) 2010** 
 
-**Commercial trade:** Selling or buying human organs is strictly prohibited and is a criminal offence. �� **Federal transplantation legislation:** Pakistan enacted the Transplantation of Human Organs and Tissues Act in 2010\. �� 
+**Commercial trade:** Selling or buying human organs is strictly prohibited and is a criminal offence. 🔥 **Federal transplantation legislation:** Pakistan enacted the Transplantation of Human Organs and Tissues Act in 2010\. 🔥 
 
 **Consent Requirements** 
 
-**Minimum age for consent:** 18 years; a minor cannot consent to organ donation. �� 
+**Minimum age for consent:** 18 years; a minor cannot consent to organ donation. 🔥 
 
-**Regenerative tissue between siblings:** Age unrestricted under safeguards for donor safety. �� 
+**Regenerative tissue between siblings:** Age unrestricted under safeguards for donor safety. 🔥 
 
 **Consent for transplantation:** Required from both the donor and recipient. 
 
-**Unrelated living donors:** The Evaluation Committee approves voluntary, non-commercial donation before transplantation. ��**2** 
+**Unrelated living donors:** The Evaluation Committee approves voluntary, non-commercial donation before transplantation. 🔥**2** 
 
 Made by Haroon 
 
@@ -120,37 +120,37 @@ Made by Haroon
 
 **Professional penalty:** Removal from the PMDC register for 3 years for a first offence. 
 
-**First illegal transplant offence:** Up to 10 years’ imprisonment and three years’ professional deregistration. �� **Repeat unlawful transplantation:** Up to 10 years’ imprisonment, Rs 1 million fine and permanent medical deregistration. ��   
-**Unauthorised removal of a human organ:** Imprisonment for up to 10 years. �� 
+**First illegal transplant offence:** Up to 10 years’ imprisonment and three years’ professional deregistration. 🔥 **Repeat unlawful transplantation:** Up to 10 years’ imprisonment, Rs 1 million fine and permanent medical deregistration. 🔥   
+**Unauthorised removal of a human organ:** Imprisonment for up to 10 years. 🔥 
 
-�� **TOP MCQ POINTERS** 
+🔥 **TOP MCQ POINTERS** 
 
-1\. **Ethical concern in living organ donation** — donor's autonomy. �� **GMC \- 2026** 
+1\. **Ethical concern in living organ donation** — donor's autonomy. 🔥 **GMC \- 2026** 
 
-2\. **Principle behind fair distribution of organs** — justice. �� **PIMC \- 2023** 
+2\. **Principle behind fair distribution of organs** — justice. 🔥 **PIMC \- 2023** 
 
-3\. **Ethical Principles and Medicolegal Considerations — heart transplant eligibility:** Irreversible end-stage heart failure; controlled HIV permits suitable candidates. �� **PIMC \- 2023** 
+3\. **Ethical Principles and Medicolegal Considerations — heart transplant eligibility:** Irreversible end-stage heart failure; controlled HIV permits suitable candidates. 🔥 **PIMC \- 2023** 
 
-4\. **Ethical Principles and Medicolegal Considerations — organ allocation:** Prioritises recipients according to medical urgency, compatibility and clinical benefit. �� **PIMC \- 2023** 
+4\. **Ethical Principles and Medicolegal Considerations — organ allocation:** Prioritises recipients according to medical urgency, compatibility and clinical benefit. 🔥 **PIMC \- 2023** 
 
-5\. **Ethical Principles and Medicolegal Considerations — exploitation:** Financial incentives pressure vulnerable people to sell organs; forced harvesting and commercial organ trade constitute trafficking. �� **PIMC \- 2023** 
+5\. **Ethical Principles and Medicolegal Considerations — exploitation:** Financial incentives pressure vulnerable people to sell organs; forced harvesting and commercial organ trade constitute trafficking. 🔥 **PIMC \- 2023** 
 
-6\. **Arguments supporting organ sales:** Advocates cite voluntary autonomy and potential altruistic motives. �� **PIMC \- 2023** 7\. **Medical and Legal Safeguards — brain death:** Must be confirmed by the Evaluation Committee of medical experts at a recognised hospital, not by relatives. �� **KGMC \- 2023** 
+6\. **Arguments supporting organ sales:** Advocates cite voluntary autonomy and potential altruistic motives. 🔥 **PIMC \- 2023** 7\. **Medical and Legal Safeguards — brain death:** Must be confirmed by the Evaluation Committee of medical experts at a recognised hospital, not by relatives. 🔥 **KGMC \- 2023** 
 
-8\. **Commercial trading of human organs under HOTA** — strictly prohibited and a criminal offence. �� **KGMC \- 2025**   
-9\. **Federal transplantation legislation:** Pakistan enacted the Transplantation of Human Organs and Tissues Act in 2010\. �� **WMC \- 2024** 
+8\. **Commercial trading of human organs under HOTA** — strictly prohibited and a criminal offence. 🔥 **KGMC \- 2025**   
+9\. **Federal transplantation legislation:** Pakistan enacted the Transplantation of Human Organs and Tissues Act in 2010\. 🔥 **WMC \- 2024** 
 
-10\. **Minimum age for consent:** 18 years; a minor cannot consent to organ donation. �� **WMC \- 2023** 
+10\. **Minimum age for consent:** 18 years; a minor cannot consent to organ donation. 🔥 **WMC \- 2023** 
 
-11\. **Regenerative tissue between siblings:** Age unrestricted under safeguards for donor safety. �� **AMC \- 2023** 
+11\. **Regenerative tissue between siblings:** Age unrestricted under safeguards for donor safety. 🔥 **AMC \- 2023** 
 
-12\. **Consent Requirements — unrelated living donors:** The Evaluation Committee approves voluntary, non-commercial donation before transplantation. �� **SMC \- 2024; GMC \- 2024** 
+12\. **Consent Requirements — unrelated living donors:** The Evaluation Committee approves voluntary, non-commercial donation before transplantation. 🔥 **SMC \- 2024; GMC \- 2024** 
 
 13\. **Penalty for a surgeon doing illegal renal transplants** — imprisonment up to 10 years and PMDC removal for 3 years initially. 14\. **Removal of an organ without authority (HOTA 2010\)** — imprisonment up to 10 years. 
 
-15\. **First illegal transplant offence:** Up to 10 years’ imprisonment and three years’ professional deregistration. �� **KMC \- 2025** 16\. **Offences and Punishments — repeat unlawful transplantation:** Up to 10 years’ imprisonment, Rs 1 million fine and permanent medical deregistration. �� **SMC \- 2024** 
+15\. **First illegal transplant offence:** Up to 10 years’ imprisonment and three years’ professional deregistration. 🔥 **KMC \- 2025** 16\. **Offences and Punishments — repeat unlawful transplantation:** Up to 10 years’ imprisonment, Rs 1 million fine and permanent medical deregistration. 🔥 **SMC \- 2024** 
 
-17\. **Unauthorised removal of a human organ:** Imprisonment for up to 10 years. �� **RMC \- 2023** 
+17\. **Unauthorised removal of a human organ:** Imprisonment for up to 10 years. 🔥 **RMC \- 2023** 
 
 Made by Haroon 
 
@@ -165,13 +165,13 @@ Made by Haroon
 
 **Definitions** 
 
-**Impotence:** Physical inability to perform the sexual act (erection and penetration); mainly a male term. ��**3 Sterility:** Inability to reproduce; in males, inability to impregnate a woman. Occurs in either sex. ��**2 Potent but sterile:** Normal intercourse occurs despite azoospermia. �� 
+**Impotence:** Physical inability to perform the sexual act (erection and penetration); mainly a male term. 🔥**3 Sterility:** Inability to reproduce; in males, inability to impregnate a woman. Occurs in either sex. 🔥**2 Potent but sterile:** Normal intercourse occurs despite azoospermia. 🔥 
 
 **Impotence vs Sterility** 
 
 | FEATURE  | IMPOTENCE  | STERILITY |
 | ----- | ----- | ----- |
-| **Male**  | Erectile dysfunction (psychogenic or organic)  | Azoospermia, necrospermia �� |
+| **Male**  | Erectile dysfunction (psychogenic or organic)  | Azoospermia, necrospermia 🔥 |
 | **Female**  | Vaginismus, adherent labia, narrow introitus  | Tubal obstruction, anovulation, hysterectomy |
 | **Marriage**  | Ground for nullity or dissolution  | Not a ground for nullity or divorce; no bar to marriage |
 | **Examination**  | Erection, reflexes, anatomy  | Semen analysis |
@@ -180,12 +180,12 @@ Made by Haroon
 
 **Causes of Impotence in Males** 
 
-**Psychological:** Fear, emotional upset or dislike of the partner; described in 99% of cases. �� 
+**Psychological:** Fear, emotional upset or dislike of the partner; described in 99% of cases. 🔥 
 
-**Impotence quoad hanc:** Partner-specific erectile difficulty with preserved function with other partners. �� **Impotence quoad hoc:** Situational erectile difficulty with otherwise preserved sexual function. �� **Age and congenital:** Before puberty, in very old age, or with an absent or underdeveloped penis or an intersex condition. 
+**Impotence quoad hanc:** Partner-specific erectile difficulty with preserved function with other partners. 🔥 **Impotence quoad hoc:** Situational erectile difficulty with otherwise preserved sexual function. 🔥 **Age and congenital:** Before puberty, in very old age, or with an absent or underdeveloped penis or an intersex condition. 
 
 **Local disease:** Large hydrocoele, scrotal hernia, gonorrhoea, syphilis, genital tuberculosis or cancer. **General disease:** Acute fever, tabes dorsalis, cauda equina tumour.   
-**Common organic erectile dysfunction:** Vascular and endothelial disease impairs penile blood flow. �� **Substances:** Alcohol, narcotics, bromides, cocaine. 
+**Common organic erectile dysfunction:** Vascular and endothelial disease impairs penile blood flow. 🔥 **Substances:** Alcohol, narcotics, bromides, cocaine. 
 
 **Trauma:** Head, spinal cord or cauda equina injury; penile amputation. 
 
@@ -195,9 +195,9 @@ Imperforate hymen, vaginismus, gonorrhoea, emotional disturbance.
 
 **Causes of Sterility** 
 
-**Male:** Azoospermia, necrospermia, testicular atrophy, testicular or epididymal disease, and mumps orchitis. �� **Genital tuberculosis:** Epididymal or vasal obstruction causes male sterility. �� 
+**Male:** Azoospermia, necrospermia, testicular atrophy, testicular or epididymal disease, and mumps orchitis. 🔥 **Genital tuberculosis:** Epididymal or vasal obstruction causes male sterility. 🔥 
 
-**Severe hypospadias or epispadias:** Impaired semen deposition causes functional sterility. �� 
+**Severe hypospadias or epispadias:** Impaired semen deposition causes functional sterility. 🔥 
 
 **Female:** Anovulation, menstrual abnormalities, and tubal obstruction (chronic salpingitis). Other causes include absent uterus or ovaries, prepubertal age and menopause. 
 
@@ -214,29 +214,29 @@ Made by Haroon
 
 **4 Male sterility:** Abstain for one week. Collect semen by masturbation and examine it within 2 hours. **5 Female sterility:** Assess ovulation, uterus and fallopian tube patency. 
 
-**Opinion when findings are normal:** *"There is nothing to suggest that the person is impotent."* �� 
+**Opinion when findings are normal:** *"There is nothing to suggest that the person is impotent."* 🔥 
 
 **4\. Medicolegal Importance** 
 
 **Civil:** Disputed paternity or legitimacy; nullity or dissolution of marriage for impotence that was present at marriage, permanent and incurable. 
 
-**Criminal:** Adultery, rape, offences described as unnatural sexual offences, and loss of sexual capacity after injury. �� **TOP MCQ POINTERS**   
-1\. **Impotence** — inability to perform sexual intercourse (erection and penetration). �� **GMC \- 2026; PIMC \- 2025; WMC \- 2025** 2\. **Definitions — sterility:** Inability to reproduce; in males, inability to impregnate a woman. Occurs in either sex. 
+**Criminal:** Adultery, rape, offences described as unnatural sexual offences, and loss of sexual capacity after injury. 🔥 **TOP MCQ POINTERS**   
+1\. **Impotence** — inability to perform sexual intercourse (erection and penetration). 🔥 **GMC \- 2026; PIMC \- 2025; WMC \- 2025** 2\. **Definitions — sterility:** Inability to reproduce; in males, inability to impregnate a woman. Occurs in either sex. 
 
-�� **WMC \- 2024; KIMS \- 2022** 
+🔥 **WMC \- 2024; KIMS \- 2022** 
 
-3\. **Definitions — potent but sterile:** Normal intercourse occurs despite azoospermia. �� **GMC \- 2026** 
+3\. **Definitions — potent but sterile:** Normal intercourse occurs despite azoospermia. 🔥 **GMC \- 2026** 
 
-4\. **Impotence vs Sterility — male:** Erectile dysfunction (psychogenic or organic); Azoospermia, necrospermia �� **KIMS \- 2022** 5\. **Cause of impotence (99%)** — psychological. �� **KIMS \- 2022** 6\. **Impotence quoad hanc:** Partner-specific erectile difficulty with preserved function with other partners. �� **KIMS \- 2024** 7\. **Impotence quoad hoc:** Situational erectile difficulty with otherwise preserved sexual function. �� **KIMS \- 2022**   
-8\. **Common organic erectile dysfunction:** Vascular and endothelial disease impairs penile blood flow. �� **WMC \- 2025** 9\. **Mumps** — cause of male sterility (testicular atrophy). �� **WMC \- 2025** 
+4\. **Impotence vs Sterility — male:** Erectile dysfunction (psychogenic or organic); Azoospermia, necrospermia 🔥 **KIMS \- 2022** 5\. **Cause of impotence (99%)** — psychological. 🔥 **KIMS \- 2022** 6\. **Impotence quoad hanc:** Partner-specific erectile difficulty with preserved function with other partners. 🔥 **KIMS \- 2024** 7\. **Impotence quoad hoc:** Situational erectile difficulty with otherwise preserved sexual function. 🔥 **KIMS \- 2022**   
+8\. **Common organic erectile dysfunction:** Vascular and endothelial disease impairs penile blood flow. 🔥 **WMC \- 2025** 9\. **Mumps** — cause of male sterility (testicular atrophy). 🔥 **WMC \- 2025** 
 
 10\. **Normal male genitalia on medicolegal examination** — "nothing to suggest that he is incapable of sexual intercourse". 11\. **Causes of Impotence and Sterility — genital tuberculosis:** Epididymal or vasal obstruction causes male sterility. 
 
-�� **RMC \- 2023** 
+🔥 **RMC \- 2023** 
 
-12\. **Severe hypospadias or epispadias:** Impaired semen deposition causes functional sterility. �� **KGMC \- 2023** 
+12\. **Severe hypospadias or epispadias:** Impaired semen deposition causes functional sterility. 🔥 **KGMC \- 2023** 
 
-13\. **Opinion when findings are normal:** *"There is nothing to suggest that the person is impotent."* �� **RMC \- 2023** 
+13\. **Opinion when findings are normal:** *"There is nothing to suggest that the person is impotent."* 🔥 **RMC \- 2023** 
 
 Made by Haroon 
 
@@ -256,7 +256,7 @@ Made by Haroon
 | **Male**  | Vasectomy  | Cutting or occluding the vas deferens |
 | **Female**  | Tubectomy (tubal ligation)  | Ligation or occlusion of the fallopian tubes |
 
-**Sterilisation examples:** Vasectomy in males and tubal ligation in females. �� 
+**Sterilisation examples:** Vasectomy in males and tubal ligation in females. 🔥 
 
 **2\. Confirmation of Sterility After the Procedure** 
 
@@ -270,10 +270,10 @@ Made by Haroon
 
 **2** For family planning, the person must be over 30 years of age. 
 
-�� **TOP MCQ POINTERS** 
+🔥 **TOP MCQ POINTERS** 
 
 1\. **Definition and Techniques — sterilisation examples:** Vasectomy in   
-males and tubal ligation in females. �� **KIMS \- 2022** 
+males and tubal ligation in females. 🔥 **KIMS \- 2022** 
 
 Made by Haroon 
 
@@ -286,11 +286,11 @@ Made by Haroon
 
 **1\. Artificial Insemination (AI)** 
 
-**Definition:** Inserting semen into the female reproductive tract by mechanical means, without sexual intercourse. **Types:** Two — homologous (AIH) and heterologous or donor insemination (AID). �� 
+**Definition:** Inserting semen into the female reproductive tract by mechanical means, without sexual intercourse. **Types:** Two — homologous (AIH) and heterologous or donor insemination (AID). 🔥 
 
 | TYPE | SOURCE OF  SEMEN | LEGAL POSITION |
 | :---- | :---- | :---- |
-| **AIH (homologous)**  | Husband's  | Permitted; the child is legitimate �� |
+| **AIH (homologous)**  | Husband's  | Permitted; the child is legitimate 🔥 |
 | **AID (heterologous,  donor)** | Donor's | Raises issues of legitimacy and adultery; prohibited under Islamic law |
 
 **Medicolegal and Consent Issues** 
@@ -301,7 +301,7 @@ Made by Haroon
 
 **Consent:** Required from the donor and his wife, and the recipient and her husband. 
 
-**Specific donor consent:** Insemination with donor semen requires informed agreement about its source. �� 
+**Specific donor consent:** Insemination with donor semen requires informed agreement about its source. 🔥 
 
 **2\. In Vitro Fertilization (IVF / Test-Tube Baby)** 
 
@@ -309,26 +309,26 @@ Made by Haroon
 
 **Legal status:** Permissible when sperm and ovum belong to a legally married couple. 
 
-**Embryo selection:** Choosing non-severe genetic traits raises concerns about discrimination and eugenics. �� 
+**Embryo selection:** Choosing non-severe genetic traits raises concerns about discrimination and eugenics. 🔥 
 
 **3\. Surrogacy (Surrogate Motherhood)** 
 
-**Definition:** A woman carries a pregnancy on behalf of another couple. �� 
+**Definition:** A woman carries a pregnancy on behalf of another couple. 🔥 
 
-**Contract disputes:** If the surrogate refuses to hand over the child, the agreement is disputed and hard to enforce. **Surrogacy contract breach:** Refusal to hand over the child raises a breach-of-contract dispute. �� **Commercial arrangements:** Raise further questions about contract enforceability. 
+**Contract disputes:** If the surrogate refuses to hand over the child, the agreement is disputed and hard to enforce. **Surrogacy contract breach:** Refusal to hand over the child raises a breach-of-contract dispute. 🔥 **Commercial arrangements:** Raise further questions about contract enforceability. 
 
-�� **TOP MCQ POINTERS** 
+🔥 **TOP MCQ POINTERS** 
 
-1\. **Artificial insemination has** — two types (AIH and AID). �� **WMC \- 2025** 
+1\. **Artificial insemination has** — two types (AIH and AID). 🔥 **WMC \- 2025** 
 
-2\. **Artificial Insemination (AI) — aIH (homologous):** Husband's; Permitted; the child is legitimate �� **WMC \- 2024** 3\. **Specific donor consent:** Insemination with donor semen requires informed agreement about its source. �� **KMC \- 2026**   
-4\. **In Vitro Fertilization (IVF / Test-Tube Baby) — embryo selection:** Choosing non-severe genetic traits raises concerns about discrimination and eugenics. �� **KMC \- 2026** 
+2\. **Artificial Insemination (AI) — aIH (homologous):** Husband's; Permitted; the child is legitimate 🔥 **WMC \- 2024** 3\. **Specific donor consent:** Insemination with donor semen requires informed agreement about its source. 🔥 **KMC \- 2026**   
+4\. **In Vitro Fertilization (IVF / Test-Tube Baby) — embryo selection:** Choosing non-severe genetic traits raises concerns about discrimination and eugenics. 🔥 **KMC \- 2026** 
 
 5\. **Surrogacy (Surrogate Motherhood) — definition:** A woman carries a pregnancy on behalf of another couple. 
 
-�� **KIMS \- 2022** 
+🔥 **KIMS \- 2022** 
 
-6\. **Surrogacy contract breach:** Refusal to hand over the child raises a breach-of-contract dispute. �� **KMC \- 2022** 
+6\. **Surrogacy contract breach:** Refusal to hand over the child raises a breach-of-contract dispute. 🔥 **KMC \- 2022** 
 
 Made by Haroon 
 
@@ -343,13 +343,13 @@ Made by Haroon
 
 **Virginity:** The state of a woman who has never had sexual intercourse. 
 
-**Defloration:** Rupture of the hymen associated with sexual intercourse. Tears extend to the vaginal wall. ��**2 Medicolegal importance:** Arises in divorce proceedings involving alleged impotence, defamation cases and rape investigations. 
+**Defloration:** Rupture of the hymen associated with sexual intercourse. Tears extend to the vaginal wall. 🔥**2 Medicolegal importance:** Arises in divorce proceedings involving alleged impotence, defamation cases and rape investigations. 
 
 **2\. Hymen: Anatomy and Examination Findings** 
 
 **Anatomy** 
 
-**Hymen:** A membranous fold partly or fully covering the vaginal opening, approximately 1 mm thick. Traditionally regarded as an indicator of virginity, but unreliable. �� 
+**Hymen:** A membranous fold partly or fully covering the vaginal opening, approximately 1 mm thick. Traditionally regarded as an indicator of virginity, but unreliable. 🔥 
 
 **Position:** Deep in children, superficial in adults. 
 
@@ -387,7 +387,7 @@ Diphtheritic infection and constant scratching.
 
 **Limitations of Hymenal Examination** 
 
-The hymen tears without sexual intercourse and stays intact after intercourse in some women. ��**2 Hymenal findings are inconclusive or misleading and do not alone establish sexual history.** ��**4** 
+The hymen tears without sexual intercourse and stays intact after intercourse in some women. 🔥**2 Hymenal findings are inconclusive or misleading and do not alone establish sexual history.** 🔥**4** 
 
 **3\. Types of Hymen** 
 
@@ -404,24 +404,24 @@ Made by Haroon
 
 | TYPE  | FEATURE |
 | :---- | :---- |
-| **Fimbriated**  | Fringed margins; most often mistaken for a torn hymen �� |
+| **Fimbriated**  | Fringed margins; most often mistaken for a torn hymen 🔥 |
 
 **Hymenal Remnants** 
 
 | REMNANT  | SEEN AFTER |
 | :---- | :---- |
-| **Carunculae myrtiformes**  | Childbirth (multiparous women) �� |
-| **Carunculae hymenales**  | Simple defloration or intercourse (less distinct) �� |
+| **Carunculae myrtiformes**  | Childbirth (multiparous women) 🔥 |
+| **Carunculae hymenales**  | Simple defloration or intercourse (less distinct) 🔥 |
 
 **4\. Traditional Classification: True and False Virgin** 
 
 | FEATURE  | TRUE VIRGIN  | FALSE VIRGIN (ELASTIC HYMEN) |
 | :---- | :---- | :---- |
 | **History**  | No intercourse  | Previous intercourse |
-| **Hymen**  | Intact  | Intact but elastic and distensible �� |
+| **Hymen**  | Intact  | Intact but elastic and distensible 🔥 |
 | **Opening**  | Small; tip of the little finger  | Wider; admits two fingers |
 | **Vagina**  | Rugose  | Less rugose, smooth |
-| **Mechanism**  | Natural state  | Elastic hymen stretches without tearing ��**2** |
+| **Mechanism**  | Natural state  | Elastic hymen stretches without tearing 🔥**2** |
 
 **False non-virgin:** Hymenal tear without sexual intercourse, such as after accidental trauma. 
 
@@ -431,34 +431,34 @@ Made by Haroon
 
 **Case law:** *Sadaf Aziz v. Federation of Pakistan*. 
 
-**Reason:** Violates the protection of dignity under Article 14\. It cannot establish consent or previous sexual activity. **Virginity testing harms:** Scientific invalidity, psychological harm, social stigma and rights violations. �� 
+**Reason:** Violates the protection of dignity under Article 14\. It cannot establish consent or previous sexual activity. **Virginity testing harms:** Scientific invalidity, psychological harm, social stigma and rights violations. 🔥 
 
-�� **TOP MCQ POINTERS** 
+🔥 **TOP MCQ POINTERS** 
 
 1\. **Defloration:** Rupture of the hymen associated with sexual intercourse. Tears extend to the vaginal wall. 
 
-�� **AMC \- 2023; KMU** 
+🔥 **AMC \- 2023; KMU** 
 
-2\. **Anatomy — hymen:** A membranous fold partly or fully covering the vaginal opening, approximately 1 mm thick. Traditionally regarded as an indicator of virginity, but unreliable. �� **GMC \- 2024** 
+2\. **Anatomy — hymen:** A membranous fold partly or fully covering the vaginal opening, approximately 1 mm thick. Traditionally regarded as an indicator of virginity, but unreliable. 🔥 **GMC \- 2024** 
 
-3\. **Virginity with an intact hymen** — true virgin: hymen intact and no intercourse. �� **WMC \- 2024; NWSM \- 2026** 
+3\. **Virginity with an intact hymen** — true virgin: hymen intact and no intercourse. 🔥 **WMC \- 2024; NWSM \- 2026** 
 
 4\. **Primary limitation of hymenal examination** — findings are inconclusive or misleading. 
 
-�� **WMC \- 2025; PIMC \- 2025; SMC \- 2024; KMU** 
+🔥 **WMC \- 2025; PIMC \- 2025; SMC \- 2024; KMU** 
 
-5\. **Types of Hymen — fimbriated:** Fringed margins; most often mistaken for a torn hymen �� **KMU**   
-6\. **Hymenal Remnants — carunculae myrtiformes:** Childbirth (multiparous women) �� **GMC \- 2023** 
+5\. **Types of Hymen — fimbriated:** Fringed margins; most often mistaken for a torn hymen 🔥 **KMU**   
+6\. **Hymenal Remnants — carunculae myrtiformes:** Childbirth (multiparous women) 🔥 **GMC \- 2023** 
 
-7\. **Hymenal Remnants — carunculae hymenales:** Simple defloration or intercourse (less distinct) �� **GMC \- 2023** 
+7\. **Hymenal Remnants — carunculae hymenales:** Simple defloration or intercourse (less distinct) 🔥 **GMC \- 2023** 
 
-8\. **False virgin** — intercourse with an intact (elastic) hymen. 9\. **Traditional Classification: True and False Virgin — hymen:** Intact; Intact but elastic and distensible �� **PIMC \- 2025** 
+8\. **False virgin** — intercourse with an intact (elastic) hymen. 9\. **Traditional Classification: True and False Virgin — hymen:** Intact; Intact but elastic and distensible 🔥 **PIMC \- 2025** 
 
 10\. **Traditional Classification: True and False Virgin — mechanism:** Natural state; Elastic hymen stretches without tearing 
 
-�� **KMU \- 2022; GMC \- 2023** 
+🔥 **KMU \- 2022; GMC \- 2023** 
 
-11\. **Virginity testing harms:** Scientific invalidity, psychological harm, social stigma and rights violations. �� **GMC \- 2024** 
+11\. **Virginity testing harms:** Scientific invalidity, psychological harm, social stigma and rights violations. 🔥 **GMC \- 2024** 
 
 Made by Haroon 
 
@@ -481,7 +481,7 @@ Made by Haroon
 
 Signs are grouped as **presumptive, probable or conclusive**. 
 
-**Medicolegal Principle:** Medical proof of pregnancy rests on **conclusive signs** only. �� 
+**Medicolegal Principle:** Medical proof of pregnancy rests on **conclusive signs** only. 🔥 
 
 **A. Presumptive Signs** 
 
@@ -493,17 +493,17 @@ Signs are grouped as **presumptive, probable or conclusive**.
 
 **Quickening:** Fetal movements felt by the mother. 
 
-**Pica:** Perverted appetite. �� 
+**Pica:** Perverted appetite. 🔥 
 
 **B. Probable Signs** 
 
-**Hegar's sign (6th week):** Softening of the lower uterine segment. ��**4** 
+**Hegar's sign (6th week):** Softening of the lower uterine segment. 🔥**4** 
 
-**Ladin’s sign:** Anterior midline uterine softening at the junction with the cervix. �� 
+**Ladin’s sign:** Anterior midline uterine softening at the junction with the cervix. 🔥 
 
 **Goodell's sign:** Soft cervix, resembling the lips rather than the firm tip of the nose. 
 
-**Chadwick's (Jacquemier's) sign:** Bluish discoloration and softening of the vagina and cervix. ��**2 Braxton Hicks contractions:** Intermittent uterine contractions during pregnancy. 
+**Chadwick's (Jacquemier's) sign:** Bluish discoloration and softening of the vagina and cervix. 🔥**2 Braxton Hicks contractions:** Intermittent uterine contractions during pregnancy. 
 
 **Skin pigmentation:** Axillae, abdomen, linea nigra. 
 
@@ -527,7 +527,7 @@ Made by Haroon
 **B L O C K L** ▸  
 **F O R E N S I C M E D I C I N E R E N A L \- I I & E N D O C R I N E \- I I** Page 12 of 29 
 
-**Fetal parts and movements:** Palpable by the examiner. ��**2 2** 
+**Fetal parts and movements:** Palpable by the examiner. 🔥**2 2** 
 
 **3 Ultrasonography:** Direct visualisation of the embryo or fetus. 
 
@@ -546,11 +546,11 @@ Made by Haroon
 | **First 5 Months**  | Age in months \= √fetal length (cm) |
 | **After 5 Months**  | Age in months \= fetal length (cm) ÷ 5 |
 
-**Example:** 40 cm ÷ 5 \= **8 months**. �� 
+**Example:** 40 cm ÷ 5 \= **8 months**. 🔥 
 
 **5\. Medicolegal Importance of Pregnancy** 
 
-**1 Court attendance:** Advanced pregnancy justifies a witness’s absence from court. �� 
+**1 Court attendance:** Advanced pregnancy justifies a witness’s absence from court. 🔥 
 
 **2 Inheritance:** A pregnant widow claims inheritance for the prospective heir. 
 
@@ -560,25 +560,25 @@ Made by Haroon
 
 **6 Divorce:** Claims for financial support. 
 
-�� **TOP MCQ POINTERS** 
+🔥 **TOP MCQ POINTERS** 
 
-1\. **Medical proof of pregnancy must be based on** — conclusive signs. �� **PIMC \- 2025** 
+1\. **Medical proof of pregnancy must be based on** — conclusive signs. 🔥 **PIMC \- 2025** 
 
 2\. **Presumptive Signs — pica:** Perverted appetite.   
-�� **KGMC \- 2023** 
+🔥 **KGMC \- 2023** 
 
-3\. **Hegar's sign (6th week):** Softening of the lower uterine segment. �� **WMC \- 2024; AMC \- 2023; KIMS \- 2022; KMU** 
+3\. **Hegar's sign (6th week):** Softening of the lower uterine segment. 🔥 **WMC \- 2024; AMC \- 2023; KIMS \- 2022; KMU** 
 
-4\. **Probable Signs — ladin’s sign:** Anterior midline uterine softening at the junction with the cervix. �� **KIMS \- 2022**   
+4\. **Probable Signs — ladin’s sign:** Anterior midline uterine softening at the junction with the cervix. 🔥 **KIMS \- 2022**   
 5\. **Probable Signs — chadwick's (Jacquemier's) sign:** Bluish discoloration and softening of the vagina and cervix. 
 
-�� **KMU; KMU** 
+🔥 **KMU; KMU** 
 
-6\. **Fetal parts and movements:** Palpable by the examiner. �� **SMC \- 2024; KMU** 
+6\. **Fetal parts and movements:** Palpable by the examiner. 🔥 **SMC \- 2024; KMU** 
 
-7\. **Estimation of Fetal Age: Hess's Rule — example:** 40 cm ÷ 5 \= **8 months**. �� **NWSM \- 2023** 
+7\. **Estimation of Fetal Age: Hess's Rule — example:** 40 cm ÷ 5 \= **8 months**. 🔥 **NWSM \- 2023** 
 
-8\. **Court attendance:** Advanced pregnancy justifies a witness’s absence from court. �� **NWSM \- 2026** 
+8\. **Court attendance:** Advanced pregnancy justifies a witness’s absence from court. 🔥 **NWSM \- 2026** 
 
 Made by Haroon 
 
@@ -603,7 +603,7 @@ Made by Haroon
 
 **Colostrum, lochia rubra and a flabby uterus at the umbilicus:** Delivery **2–3 days earlier**. 
 
-**Umbilical cord stump:** Separation typically occurs after 9–10 days. �� 
+**Umbilical cord stump:** Separation typically occurs after 9–10 days. 🔥 
 
 **2\. Postpartum Lochia** 
 
@@ -611,7 +611,7 @@ Made by Haroon
 
 | TYPE  | COLOUR  | POSTPARTUM DAYS |
 | :---- | :---- | :---- |
-| **Lochia Rubra**  | Red  | Days 1–4 ��**2** |
+| **Lochia Rubra**  | Red  | Days 1–4 🔥**2** |
 | **Lochia Serosa**  | Pale / Yellow  | Days 5–9 |
 | **Lochia Alba**  | White  | Days 10–15 |
 
@@ -621,10 +621,10 @@ Made by Haroon
 
 | TIME AFTER DELIVERY  | UTERINE FINDINGS |
 | :---- | :---- |
-| **Immediately After Birth**  | Fundus palpable at the umbilicus �� |
+| **Immediately After Birth**  | Fundus palpable at the umbilicus 🔥 |
 | **1 Week**  | Fundus midway between the umbilicus and pubic symphysis |
-| **2 Weeks**  | Uterus not palpable abdominally; external cervical os closes �� |
-| **6 Weeks**  | Normal non-pregnant size �� |
+| **2 Weeks**  | Uterus not palpable abdominally; external cervical os closes 🔥 |
+| **6 Weeks**  | Normal non-pregnant size 🔥 |
 
 **4\. Signs of Recent Delivery in a Deceased Woman** 
 
@@ -647,34 +647,34 @@ Made by Haroon
 
 | FEATURE  | NULLIPAROUS WOMAN  | MULTIPAROUS WOMAN |
 | :---- | :---- | :---- |
-| **Cervical Canal**  | *Arbor vitae* (tree-like folds) present  | *Arbor vitae* lost; canal smooth �� |
+| **Cervical Canal**  | *Arbor vitae* (tree-like folds) present  | *Arbor vitae* lost; canal smooth 🔥 |
 | **Perineum**  | Intact fourchette  | Ruptured fourchette or old perineal scars |
 | **Vaginal Mucosa**  | Rugose  | Smooth, less rugose |
 
 **6\. Medicolegal Importance of Delivery** 
 
-**Concealment of birth and infanticide:** Look for recent delivery through breast secretions, lochia, uterine involution, and genital or perineal changes. �� 
+**Concealment of birth and infanticide:** Look for recent delivery through breast secretions, lochia, uterine involution, and genital or perineal changes. 🔥 
 
-**Spalding’s sign:** Overlapping fetal skull bones indicate maceration after intrauterine death. �� 
+**Spalding’s sign:** Overlapping fetal skull bones indicate maceration after intrauterine death. 🔥 
 
-**Stillbirth:** Birth after 28 weeks without any sign of life after complete delivery. ��**2** 
+**Stillbirth:** Birth after 28 weeks without any sign of life after complete delivery. 🔥**2** 
 
-�� **TOP MCQ POINTERS** 
+🔥 **TOP MCQ POINTERS** 
 
 1\. **Colostrum, lochia rubra, flabby uterus at the umbilicus (concealment of birth)** — delivery 2–3 days ago. 
 
-2\. **Signs of Recent Delivery in a Living Woman — umbilical cord stump:** Separation typically occurs after 9–10 days. �� **KMU** 3\. **Lochia Rubra** — Red; Days 1–4 �� **KMC \- 2024; KMU** 4\. **Uterine Involution After Delivery — immediately After Birth:** Fundus palpable at the umbilicus �� **KMC \- 2025** 
+2\. **Signs of Recent Delivery in a Living Woman — umbilical cord stump:** Separation typically occurs after 9–10 days. 🔥 **KMU** 3\. **Lochia Rubra** — Red; Days 1–4 🔥 **KMC \- 2024; KMU** 4\. **Uterine Involution After Delivery — immediately After Birth:** Fundus palpable at the umbilicus 🔥 **KMC \- 2025** 
 
-5\. **Uterine Involution After Delivery — 2 Weeks:** Uterus not palpable abdominally; external cervical os closes �� **KMU** 
+5\. **Uterine Involution After Delivery — 2 Weeks:** Uterus not palpable abdominally; external cervical os closes 🔥 **KMU** 
 
-6\. **Uterine Involution After Delivery — 6 Weeks:** Normal non pregnant size �� **KMU**   
-7\. **Signs of Remote (Previous) Delivery — cervical Canal:** *Arbor vitae* (tree-like folds) present; *Arbor vitae* lost; canal smooth �� **KMU** 8\. **Concealment of birth and infanticide:** Look for recent delivery through breast secretions, lochia, uterine involution, and genital or perineal changes. �� **KMC \- 2026** 
+6\. **Uterine Involution After Delivery — 6 Weeks:** Normal non pregnant size 🔥 **KMU**   
+7\. **Signs of Remote (Previous) Delivery — cervical Canal:** *Arbor vitae* (tree-like folds) present; *Arbor vitae* lost; canal smooth 🔥 **KMU** 8\. **Concealment of birth and infanticide:** Look for recent delivery through breast secretions, lochia, uterine involution, and genital or perineal changes. 🔥 **KMC \- 2026** 
 
-9\. **Medicolegal Importance of Delivery — spalding’s sign:** Overlapping fetal skull bones indicate maceration after intrauterine death. �� **AMC \- 2023** 
+9\. **Medicolegal Importance of Delivery — spalding’s sign:** Overlapping fetal skull bones indicate maceration after intrauterine death. 🔥 **AMC \- 2023** 
 
 10\. **Medicolegal Importance of Delivery — stillbirth:** Birth after 28 weeks without any sign of life after complete delivery. 
 
-�� **AMC \- 2023; KMU** 
+🔥 **AMC \- 2023; KMU** 
 
 Made by Haroon 
 
@@ -691,7 +691,7 @@ Made by Haroon
 
 **Illegitimate child:** Born outside these conditions. 
 
-**Article 128, Qanun-e-Shahadat Order 1984:** Presumes legitimacy during marriage and for two years after dissolution, provided the mother remains unmarried. ��**2** 
+**Article 128, Qanun-e-Shahadat Order 1984:** Presumes legitimacy during marriage and for two years after dissolution, provided the mother remains unmarried. 🔥**2** 
 
 **Normal gestation:** 280 days; relevant when assessing paternity. 
 
@@ -699,15 +699,15 @@ Made by Haroon
 
 **2\. Paternity and Identification** 
 
-**DNA profiling:** Produces an individual genetic profile (except in identical twins) and can establish biological paternity. �� 
+**DNA profiling:** Produces an individual genetic profile (except in identical twins) and can establish biological paternity. 🔥 
 
-**Blood grouping:** An **exclusionary** test. It can exclude a man as the father but cannot prove paternity. **Atavism:** Child resembles a grandparent or remote ancestor rather than the parents. ��**2** 
+**Blood grouping:** An **exclusionary** test. It can exclude a man as the father but cannot prove paternity. **Atavism:** Child resembles a grandparent or remote ancestor rather than the parents. 🔥**2** 
 
 **3\. Superfecundation and Superfetation** 
 
 | FEATURE  | SUPERFECUNDATION  | SUPERFETATION |
 | ----- | :---- | :---- |
-| **Definition** | Fertilization of two ova of the same cycle by separate acts of intercourse | Fertilization of a second ovum during an existing pregnancy (different cycles) ��**5** |
+| **Definition** | Fertilization of two ova of the same cycle by separate acts of intercourse | Fertilization of a second ovum during an existing pregnancy (different cycles) 🔥**5** |
 | **Result** | Twins of the same gestational age with different fathers | Two fetuses of different gestational ages, such as 3 months and 1 month |
 | **Occurrence**  | Occurs in humans  | Possible during the first 3 months of pregnancy |
 
@@ -717,7 +717,7 @@ Made by Haroon
 
 **Definition:** Another person's child falsely presented by a woman as her own after feigning pregnancy and delivery. **Motives:** Financial deception, inheritance claims, or a wish to satisfy the husband or family. 
 
-**Examination:** Look for signs of previous delivery, such as striae and tissue laxity. Their absence raises suspicion. **Separate offence — child abandonment (PPC 328):** A parent or carer who leaves a child under 12 with intent to abandon faces imprisonment for up to **7 years**. �� 
+**Examination:** Look for signs of previous delivery, such as striae and tissue laxity. Their absence raises suspicion. **Separate offence — child abandonment (PPC 328):** A parent or carer who leaves a child under 12 with intent to abandon faces imprisonment for up to **7 years**. 🔥 
 
 **5\. Nullity and Dissolution of Marriage** 
 
@@ -737,19 +737,19 @@ Made by Haroon
 | **Impotence Must Be** | Present at the time of marriage; permanent and incurable | Present at the time of marriage; permanent and incurable |
 | **Sterility**  | Not a ground  | Not a ground; not a bar to marriage |
 
-**Legal plea for dissolution of marriage:** Impotence. �� 
+**Legal plea for dissolution of marriage:** Impotence. 🔥 
 
-�� **TOP MCQ POINTERS** 
+🔥 **TOP MCQ POINTERS** 
 
-1\. **Legitimacy after dissolution of marriage** — born within two years (Article 128), mother unmarried. �� **WMC \- 2025; KMC \- 2026** 2\. **Double sac on a 12-week scan, single sac early on** — superfetation.   
-3\. **Paternity and Identification — dNA profiling:** Produces an individual genetic profile (except in identical twins) and can establish biological paternity. �� **NWSM \- 2026** 
+1\. **Legitimacy after dissolution of marriage** — born within two years (Article 128), mother unmarried. 🔥 **WMC \- 2025; KMC \- 2026** 2\. **Double sac on a 12-week scan, single sac early on** — superfetation.   
+3\. **Paternity and Identification — dNA profiling:** Produces an individual genetic profile (except in identical twins) and can establish biological paternity. 🔥 **NWSM \- 2026** 
 
-4\. **Paternity and Identification — atavism:** Child resembles a grandparent or remote ancestor rather than the parents. �� **NWSM \- 2023; KMU**   
+4\. **Paternity and Identification — atavism:** Child resembles a grandparent or remote ancestor rather than the parents. 🔥 **NWSM \- 2023; KMU**   
 5\. **Superfecundation and Superfetation — definition:** Fertilization of two ova of the same cycle by separate acts of intercourse; Fertilization of a second ovum during an existing pregnancy (different cycles) 
 
-�� **KMU \- 2022; NWSM \- 2023; AMC \- 2023; KMU; KMU** 6\. **Separate offence — child abandonment (PPC 328):** A parent or carer who leaves a child under 12 with intent to abandon faces imprisonment for up to **7 years**. �� **KMC \- 2026** 
+🔥 **KMU \- 2022; NWSM \- 2023; AMC \- 2023; KMU; KMU** 6\. **Separate offence — child abandonment (PPC 328):** A parent or carer who leaves a child under 12 with intent to abandon faces imprisonment for up to **7 years**. 🔥 **KMC \- 2026** 
 
-7\. **Legal plea for dissolution of marriage** — impotence. �� **RMC \- 2023** 
+7\. **Legal plea for dissolution of marriage** — impotence. 🔥 **RMC \- 2023** 
 
 Made by Haroon 
 
@@ -778,12 +778,12 @@ Five stated circumstances:
 
 **Penetration:** Slight penetration of the distal vagina is enough, with or without ejaculation. 
 
-**Legal penetration threshold:** Penetration of the labia majora satisfies the stated rape definition. �� **Indecent exposure:** Flashing the genitalia is obscenity in public (**PPC 294**), not sexual assault. 
+**Legal penetration threshold:** Penetration of the labia majora satisfies the stated rape definition. 🔥 **Indecent exposure:** Flashing the genitalia is obscenity in public (**PPC 294**), not sexual assault. 
 
 **2\. Medicolegal Importance and Consequences** 
 
 **Consequences:** Injuries during struggle, psychological trauma, asphyxia, and death from severe violence or homicide. **Pregnancy after rape:** Requests for termination arise on humanitarian grounds.   
-**Humanitarian indication:** Evaluate termination requests following rape under the applicable law. �� 
+**Humanitarian indication:** Evaluate termination requests following rape under the applicable law. 🔥 
 
 **3\. Medicolegal Examination of the Complainant** 
 
@@ -802,29 +802,29 @@ afterwards.
 
 **General examination:** Check the forearms, thighs, buttocks and genitalia for injuries. Inspect clothing for damage or   
 **4**   
-signs of struggle. �� 
+signs of struggle. 🔥 
 
 **Local genital examination (lithotomy):** Inspect for injuries and fresh or healed hymenal tears.   
 **5** 
 
 Use bilateral labial traction or a speculum when indicated. **The two-finger test is banned.** 
 
-**Prepubertal assault examination:** Use visual assessment; avoid routine speculum examination. �� **Colposcope:** Magnifies and documents genital injuries. �� 
+**Prepubertal assault examination:** Use visual assessment; avoid routine speculum examination. 🔥 **Colposcope:** Magnifies and documents genital injuries. 🔥 
 
 **Delay:** Genital findings and biological evidence are lost with time or washing. 
 
-**Normal genital findings:** Document objectively; sexual assault remains possible without visible injuries. �� Made by Haroon 
+**Normal genital findings:** Document objectively; sexual assault remains possible without visible injuries. 🔥 Made by Haroon 
 
 **B L O C K L** ▸  
 **F O R E N S I C M E D I C I N E R E N A L \- I I & E N D O C R I N E \- I I** Page 18 of 29 
 
-**Recent sexual contact:** Affirmative physical or biological findings support the occurrence of contact. �� **Initial care (Anti-Rape Crisis Cell, Anti-Rape Act 2021):** 
+**Recent sexual contact:** Affirmative physical or biological findings support the occurrence of contact. 🔥 **Initial care (Anti-Rape Crisis Cell, Anti-Rape Act 2021):** 
 
 Provide psychosocial support and forensic examination. 
 
 Collect evidence and prevent sexually transmitted infections and pregnancy. 
 
-**Initial assault care:** Psychosocial support, consent-based examination, evidence collection, STI prophylaxis and emergency contraception. �� 
+**Initial assault care:** Psychosocial support, consent-based examination, evidence collection, STI prophylaxis and emergency contraception. 🔥 
 
 **4\. Medicolegal Examination of the Accused** 
 
@@ -840,17 +840,17 @@ vaginal epithelial cells.
 
 **5\. Forensic Evidence Collection and Preservation** 
 
-**Locard's principle:** Every contact leaves a trace. **Postmortem wound:** Dry parchment-like edges without tissue haemorrhage indicate injury after death. �� **Contact firearm injury:** Soot and burning at the entrance wound support close-range firing. �� **Antemortem wound:** Adherent clotted blood and inflammatory reaction indicate injury during life. �� **Distant shotgun discharge:** Pellets disperse widely without close-range burning or tattooing. �� 
+**Locard's principle:** Every contact leaves a trace. **Postmortem wound:** Dry parchment-like edges without tissue haemorrhage indicate injury after death. 🔥 **Contact firearm injury:** Soot and burning at the entrance wound support close-range firing. 🔥 **Antemortem wound:** Adherent clotted blood and inflammatory reaction indicate injury during life. 🔥 **Distant shotgun discharge:** Pellets disperse widely without close-range burning or tattooing. 🔥 
 
-**Clothing and personal articles:** Collect as forensic evidence. Inspect for biological stains and signs of struggle. ��**2 Packaging:** Air-dry wet swabs and clothing; use **paper bags or envelopes, not plastic**. �� 
+**Clothing and personal articles:** Collect as forensic evidence. Inspect for biological stains and signs of struggle. 🔥**2 Packaging:** Air-dry wet swabs and clothing; use **paper bags or envelopes, not plastic**. 🔥 
 
 Trapped moisture promotes fungal growth and damages DNA. 
 
-**Genital swabs:** Collect **vulval, low vaginal, high vaginal and endocervical** swabs to detect semen. **No visible seminal stains:** Collect nail scrapings, loose hair, vaginal swabs and saliva for DNA analysis. �� **Dried semen on skin:** Collect using a moistened swab followed by a dry swab. �� 
+**Genital swabs:** Collect **vulval, low vaginal, high vaginal and endocervical** swabs to detect semen. **No visible seminal stains:** Collect nail scrapings, loose hair, vaginal swabs and saliva for DNA analysis. 🔥 **Dried semen on skin:** Collect using a moistened swab followed by a dry swab. 🔥 
 
-**Forensic DNA profiling:** Compare biological traces with reference samples to identify or exclude contributors. �� **Sexual-assault samples:** Loose hairs, nail scrapings, vaginal swabs, urine and clothing. �� 
+**Forensic DNA profiling:** Compare biological traces with reference samples to identify or exclude contributors. 🔥 **Sexual-assault samples:** Loose hairs, nail scrapings, vaginal swabs, urine and clothing. 🔥 
 
-**Takayama test:** Detects blood; seminal-stain tests include Florence, Barberio and acid phosphatase. �� 
+**Takayama test:** Detects blood; seminal-stain tests include Florence, Barberio and acid phosphatase. 🔥 
 
 **6\. Persistence of Spermatozoa** 
 
@@ -860,7 +860,7 @@ Trapped moisture promotes fungal growth and damages DNA.
 | **Non-motile spermatozoa**  | 24–48 hours; occasionally up to 72 hours |
 | **Spermatozoa in a dead body**  | Persist longer |
 
-**Vaginal sperm recovery:** Traditional estimates report spermatozoa for 1–7 days after intercourse. �� 
+**Vaginal sperm recovery:** Traditional estimates report spermatozoa for 1–7 days after intercourse. 🔥 
 
 **7\. Legal Provisions and Punishment (Pakistan)** 
 
@@ -873,63 +873,63 @@ Made by Haroon
 **B L O C K L** ▸**8\. Incest**   
 **F O R E N S I C M E D I C I N E R E N A L \- I I & E N D O C R I N E \- I I** Page 19 of 29 
 
-**Definition:** Sexual intercourse between persons within the prohibited degrees of relationship (father and daughter, brother and sister). �� 
+**Definition:** Sexual intercourse between persons within the prohibited degrees of relationship (father and daughter, brother and sister). 🔥 
 
-**Traditional legal classification:** Incest is a natural sexual offence. �� 
+**Traditional legal classification:** Incest is a natural sexual offence. 🔥 
 
 **Non-consensual:** Punishable as rape (PPC Section 376). 
 
-**Consensual:** Punished as fornication or adultery under Hudood. �� 
+**Consensual:** Punished as fornication or adultery under Hudood. 🔥 
 
 **Chronic abuse:** Fresh genital tears are absent despite repeated assault. 
 
 **Pregnancy:** DNA profiling establishes paternity. 
 
-�� **TOP MCQ POINTERS** 
+🔥 **TOP MCQ POINTERS** 
 
 1\. **Definition of rape, penetration of the vagina** — distal vagina, however slight. 
 
-2\. **Legal penetration threshold:** Penetration of the labia majora satisfies the stated rape definition. �� **PIMC \- 2023** 3\. **Flashing the genitalia** — indecent exposure, not sexual assault. 4\. **Medicolegal Importance and Consequences — humanitarian indication:** Evaluate termination requests following rape under the applicable law. �� **GMC \- 2023** 
+2\. **Legal penetration threshold:** Penetration of the labia majora satisfies the stated rape definition. 🔥 **PIMC \- 2023** 3\. **Flashing the genitalia** — indecent exposure, not sexual assault. 4\. **Medicolegal Importance and Consequences — humanitarian indication:** Evaluate termination requests following rape under the applicable law. 🔥 **GMC \- 2023** 
 
-5\. **General examination:** Check the forearms, thighs, buttocks and genitalia for injuries. Inspect clothing for damage or signs of struggle. �� **PIMC \- 2023** 
+5\. **General examination:** Check the forearms, thighs, buttocks and genitalia for injuries. Inspect clothing for damage or signs of struggle. 🔥 **PIMC \- 2023** 
 
-6\. **Prepubertal assault examination:** Use visual assessment; avoid routine speculum examination. �� **PIMC \- 2023** 
+6\. **Prepubertal assault examination:** Use visual assessment; avoid routine speculum examination. 🔥 **PIMC \- 2023** 
 
-7\. **Colposcope in a rape examination** — visualise and document genital injuries. �� **PIMC \- 2025** 
+7\. **Colposcope in a rape examination** — visualise and document genital injuries. 🔥 **PIMC \- 2025** 
 
-8\. **Medicolegal Examination of the Complainant — normal genital findings:** Document objectively; sexual assault remains possible without visible injuries. �� **GMC \- 2026** 
+8\. **Medicolegal Examination of the Complainant — normal genital findings:** Document objectively; sexual assault remains possible without visible injuries. 🔥 **GMC \- 2026** 
 
-9\. **Medicolegal Examination of the Complainant — recent sexual contact:** Affirmative physical or biological findings support the occurrence of contact. �� **GMC \- 2024** 
+9\. **Medicolegal Examination of the Complainant — recent sexual contact:** Affirmative physical or biological findings support the occurrence of contact. 🔥 **GMC \- 2024** 
 
-10\. **Medicolegal Examination of the Complainant — initial assault care:** Psychosocial support, consent-based examination, evidence collection, STI prophylaxis and emergency contraception. �� **KMC \- 2026** 
+10\. **Medicolegal Examination of the Complainant — initial assault care:** Psychosocial support, consent-based examination, evidence collection, STI prophylaxis and emergency contraception. 🔥 **KMC \- 2026** 
 
-11\. **Forensic Evidence Collection and Preservation — postmortem wound:** Dry parchment-like edges without tissue haemorrhage indicate injury after death. �� **NWSM \- 2025** 
+11\. **Forensic Evidence Collection and Preservation — postmortem wound:** Dry parchment-like edges without tissue haemorrhage indicate injury after death. 🔥 **NWSM \- 2025** 
 
-12\. **Forensic Evidence Collection and Preservation — contact firearm injury:** Soot and burning at the entrance wound support close-range firing. �� **NWSM \- 2025**   
-13\. **Forensic Evidence Collection and Preservation — antemortem wound:** Adherent clotted blood and inflammatory reaction indicate injury during life. �� **NWSM \- 2025** 
+12\. **Forensic Evidence Collection and Preservation — contact firearm injury:** Soot and burning at the entrance wound support close-range firing. 🔥 **NWSM \- 2025**   
+13\. **Forensic Evidence Collection and Preservation — antemortem wound:** Adherent clotted blood and inflammatory reaction indicate injury during life. 🔥 **NWSM \- 2025** 
 
-14\. **Forensic Evidence Collection and Preservation — distant shotgun discharge:** Pellets disperse widely without close-range burning or tattooing. �� **NWSM \- 2025** 
+14\. **Forensic Evidence Collection and Preservation — distant shotgun discharge:** Pellets disperse widely without close-range burning or tattooing. 🔥 **NWSM \- 2025** 
 
-15\. **Why collect clothing and personal items** — evidence of the assault. �� **PIMC \- 2025; RMC \- 2023** 
+15\. **Why collect clothing and personal items** — evidence of the assault. 🔥 **PIMC \- 2025; RMC \- 2023** 
 
-16\. **Vaginal swabs for semen** — air-dried, packed in paper envelopes. �� **KGMC \- 2025** 
+16\. **Vaginal swabs for semen** — air-dried, packed in paper envelopes. 🔥 **KGMC \- 2025** 
 
-17\. **Specimen with greatest eventual value** — high vaginal swab. 18\. **No seminal stains, DNA of the suspect** — nail scrapings, loose hair, vaginal swabs, saliva. �� **KMC \- 2025** 
+17\. **Specimen with greatest eventual value** — high vaginal swab. 18\. **No seminal stains, DNA of the suspect** — nail scrapings, loose hair, vaginal swabs, saliva. 🔥 **KMC \- 2025** 
 
-19\. **Dried semen on skin:** Collect using a moistened swab followed by a dry swab. �� **PIMC \- 2023** 
+19\. **Dried semen on skin:** Collect using a moistened swab followed by a dry swab. 🔥 **PIMC \- 2023** 
 
-20\. **Forensic DNA profiling:** Compare biological traces with reference samples to identify or exclude contributors. �� **SMC \- 2024** 21\. **Forensic Evidence Collection and Preservation — sexual-assault**   
-**samples:** Loose hairs, nail scrapings, vaginal swabs, urine and clothing. �� **KMC \- 2024** 
+20\. **Forensic DNA profiling:** Compare biological traces with reference samples to identify or exclude contributors. 🔥 **SMC \- 2024** 21\. **Forensic Evidence Collection and Preservation — sexual-assault**   
+**samples:** Loose hairs, nail scrapings, vaginal swabs, urine and clothing. 🔥 **KMC \- 2024** 
 
-22\. **Forensic Evidence Collection and Preservation — takayama test:** Detects blood; seminal-stain tests include Florence, Barberio and acid phosphatase. �� **KMU** 
+22\. **Forensic Evidence Collection and Preservation — takayama test:** Detects blood; seminal-stain tests include Florence, Barberio and acid phosphatase. 🔥 **KMU** 
 
-23\. **Persistence of Spermatozoa — vaginal sperm recovery:** Traditional estimates report spermatozoa for 1–7 days after intercourse. �� **GMC \- 2023** 
+23\. **Persistence of Spermatozoa — vaginal sperm recovery:** Traditional estimates report spermatozoa for 1–7 days after intercourse. 🔥 **GMC \- 2023** 
 
-24\. **Incest — definition:** Sexual intercourse between persons within the prohibited degrees of relationship (father and daughter, brother and sister). �� **GMC \- 2026** 
+24\. **Incest — definition:** Sexual intercourse between persons within the prohibited degrees of relationship (father and daughter, brother and sister). 🔥 **GMC \- 2026** 
 
-25\. **Traditional legal classification:** Incest is a natural sexual offence. �� **KIMS \- 2022** 
+25\. **Traditional legal classification:** Incest is a natural sexual offence. 🔥 **KIMS \- 2022** 
 
-26\. **Incest — consensual:** Punished as fornication or adultery under Hudood. �� **PIMC \- 2023** 
+26\. **Incest — consensual:** Punished as fornication or adultery under Hudood. 🔥 **PIMC \- 2023** 
 
 Made by Haroon 
 
@@ -1005,11 +1005,11 @@ Made by Haroon
 
 **1\. Unnatural Sexual Offences: Definition and Legal Provisions** 
 
-**Definition:** Sexual acts described in law as *against the order of nature*, involving a man, woman or animal. **Types:** Sodomy (anal intercourse), buccal coitus (oral intercourse) and bestiality (sexual acts involving animals). �� 
+**Definition:** Sexual acts described in law as *against the order of nature*, involving a man, woman or animal. **Types:** Sodomy (anal intercourse), buccal coitus (oral intercourse) and bestiality (sexual acts involving animals). 🔥 
 
 **Legal Provisions — PPC Section 377** 
 
-**Offence:** Carnal intercourse against the order of nature under PPC Section 377\. �� 
+**Offence:** Carnal intercourse against the order of nature under PPC Section 377\. 🔥 
 
 **Punishment:** Imprisonment for life, imprisonment up to 10 years, a fine, or both. 
 
@@ -1017,11 +1017,11 @@ Made by Haroon
 
 **2\. Sodomy (Liwatat)** 
 
-**Definition:** Anal intercourse between a man and a man (homosexual) or a man and a woman (heterosexual). �� 
+**Definition:** Anal intercourse between a man and a man (homosexual) or a man and a woman (heterosexual). 🔥 
 
 **Terminology** 
 
-**Origin of term:** The city of *Sodom*. ��**2** 
+**Origin of term:** The city of *Sodom*. 🔥**2** 
 
 **Active agent:** Person performing the act. 
 
@@ -1037,8 +1037,8 @@ Made by Haroon
 
 **3** Perform a general physical examination. 
 
-**Forensic assessment:** Document injuries, provide treatment, and collect evidence with informed consent. �� ***Local Examination***   
-**1 Position:** Knee-elbow. �� 
+**Forensic assessment:** Document injuries, provide treatment, and collect evidence with informed consent. 🔥 ***Local Examination***   
+**1 Position:** Knee-elbow. 🔥 
 
 **2** Inspect the perianal region for injuries. 
 
@@ -1046,7 +1046,7 @@ Made by Haroon
 
 **4** Examine the anal canal with a proctoscope for fissures and tears. 
 
-**Anal endoscopy:** Proctoscopy assesses anal injury; colonoscopy evaluates deeper suspected injury. �� Collect swabs from the external and internal anal canal; **semen in the anus confirms anal intercourse**. ��**2 1** 
+**Anal endoscopy:** Proctoscopy assesses anal injury; colonoscopy evaluates deeper suspected injury. 🔥 Collect swabs from the external and internal anal canal; **semen in the anus confirms anal intercourse**. 🔥**2 1** 
 
 Made by Haroon 
 
@@ -1057,15 +1057,15 @@ Made by Haroon
 
 | FEATURE  | RECENT (NON-HABITUAL)  | HABITUAL PASSIVE AGENT |
 | :---- | :---- | :---- |
-| **Anal  Sphincter** | Spasm, tightness, pain, irritation, tenderness, or dilatation | Lax and patulous (gaping) �� |
-| **Anal Shape**  | Normal or swollen | Funnel-shaped and deeply situated, attributed to fat absorption �� |
+| **Anal  Sphincter** | Spasm, tightness, pain, irritation, tenderness, or dilatation | Lax and patulous (gaping) 🔥 |
+| **Anal Shape**  | Normal or swollen | Funnel-shaped and deeply situated, attributed to fat absorption 🔥 |
 | **Skin and  Mucosa** | Rugose, tender, with fresh tears  | Smooth, thickened, with reduced rugosity |
 | **Anal Reflex**  | Present | Absent, with no contraction on touching perianal skin |
 | **Injuries** | Triangular bruising or tearing at the posterior anal margin, with the base directed outward | Healed scars, fissures, or haemorrhoids (piles) |
 
 **Recent anal injury:** Causes **pain while walking or defaecating**. 
 
-**Interpretation:** Establish consent, frequency and role using history and corroboration beyond anal appearance. �� **Medicolegal Examination of the Active Agent** 
+**Interpretation:** Establish consent, frequency and role using history and corroboration beyond anal appearance. 🔥 **Medicolegal Examination of the Active Agent** 
 
 **1** Verify the authorisation letter, identity and consent. 
 
@@ -1085,13 +1085,13 @@ Elongated glans (*dog-ear penis*) in habitual participants.
 
 **Definition:** Sexual intercourse through the mouth. 
 
-**Other name:** *Sin of Gomorrah*. �� 
+**Other name:** *Sin of Gomorrah*. 🔥 
 
 **Local findings:** Frequently normal. Findings include soft-palate petechiae and gonorrhoeal infection of the throat. **Biological evidence:** Semen detectable in oral swabs for up to **8 hours**. 
 
 **4\. Tribadism (Lesbianism)** 
 
-**Definition:** Sexual gratification between two women. �� 
+**Definition:** Sexual gratification between two women. 🔥 
 
 **Mechanism:** Friction of the genital regions against one another. 
 
@@ -1114,35 +1114,35 @@ Made by Haroon
 **B L O C K L** ▸  
 **F O R E N S I C M E D I C I N E R E N A L \- I I & E N D O C R I N E \- I I** Page 24 of 29 
 
-**Characteristic finding:** Gonorrhoeal infection in the animal is pathognomonic. �� **TOP MCQ POINTERS**   
-1\. **Unnatural Sexual Offences: Definition and Legal Provisions — types:** Sodomy (anal intercourse), buccal coitus (oral intercourse) and bestiality (sexual acts involving animals). �� **WMC \- 2023** 2\. **PPC section for sodomy of a 12-year-old** — 377\. 
+**Characteristic finding:** Gonorrhoeal infection in the animal is pathognomonic. 🔥 **TOP MCQ POINTERS**   
+1\. **Unnatural Sexual Offences: Definition and Legal Provisions — types:** Sodomy (anal intercourse), buccal coitus (oral intercourse) and bestiality (sexual acts involving animals). 🔥 **WMC \- 2023** 2\. **PPC section for sodomy of a 12-year-old** — 377\. 
 
-�� **KMC \- 2024** 
+🔥 **KMC \- 2024** 
 
-3\. **Sodomy (Liwatat) — definition:** Anal intercourse between a man and a man (homosexual) or a man and a woman (heterosexual). �� **KMU \- 2022** 
+3\. **Sodomy (Liwatat) — definition:** Anal intercourse between a man and a man (homosexual) or a man and a woman (heterosexual). 🔥 **KMU \- 2022** 
 
-4\. **Sodomy derives its name from** — the city of Sodom. �� **WMC \- 2025; WMC \- 2024** 
+4\. **Sodomy derives its name from** — the city of Sodom. 🔥 **WMC \- 2025; WMC \- 2024** 
 
-5\. **Medicolegal Examination of the Passive Agent — forensic assessment:** Document injuries, provide treatment, and collect evidence with informed consent. �� **GMC \- 2026** 
+5\. **Medicolegal Examination of the Passive Agent — forensic assessment:** Document injuries, provide treatment, and collect evidence with informed consent. 🔥 **GMC \- 2026** 
 
-6\. **Position for examining a sodomy victim** — knee-elbow. �� **GMC \- 2023** 
+6\. **Position for examining a sodomy victim** — knee-elbow. 🔥 **GMC \- 2023** 
 
-7\. **Medicolegal Examination of the Passive Agent — anal endoscopy:** Proctoscopy assesses anal injury; colonoscopy evaluates deeper suspected injury. �� **WMC \- 2023**   
+7\. **Medicolegal Examination of the Passive Agent — anal endoscopy:** Proctoscopy assesses anal injury; colonoscopy evaluates deeper suspected injury. 🔥 **WMC \- 2023**   
 8\. **Sodomy confirmed by** — semen in the anus.   
-�� **PIMC \- 2023; KMC \- 2026** 
+🔥 **PIMC \- 2023; KMC \- 2026** 
 
 9\. **Lax sphincter, deep anus, smooth skin with lubricant residue** — habitual passive agent. 
 
-10\. **Medicolegal Examination of the Passive Agent — anal Sphincter:** Spasm, tightness, pain, irritation, tenderness, or dilatation; Lax and patulous (gaping) �� **SMC \- 2024** 
+10\. **Medicolegal Examination of the Passive Agent — anal Sphincter:** Spasm, tightness, pain, irritation, tenderness, or dilatation; Lax and patulous (gaping) 🔥 **SMC \- 2024** 
 
 11\. **Chronic sodomy and the anus** — funnel-shaped.   
-�� **KGMC \- 2025** 
+🔥 **KGMC \- 2025** 
 
-12\. **Medicolegal Examination of the Passive Agent — interpretation:** Establish consent, frequency and role using history and corroboration beyond anal appearance. �� **KMC \- 2022** 
+12\. **Medicolegal Examination of the Passive Agent — interpretation:** Establish consent, frequency and role using history and corroboration beyond anal appearance. 🔥 **KMC \- 2022** 
 
-13\. **Buccal Coitus (Oral Sex) — other name:** *Sin of Gomorrah*. �� **GMC \- 2023** 
+13\. **Buccal Coitus (Oral Sex) — other name:** *Sin of Gomorrah*. 🔥 **GMC \- 2023** 
 
-14\. **Tribadism (Lesbianism) — definition:** Sexual gratification between two women. �� **NWSM \- 2023** 
+14\. **Tribadism (Lesbianism) — definition:** Sexual gratification between two women. 🔥 **NWSM \- 2023** 
 
 Made by Haroon   
 **F O R E N S I C M E D I C I N E R E N A L \- I I & E N D O C R I N E \- I I** Page 25 of 29   
@@ -1160,11 +1160,11 @@ Made by Haroon
 
 | TYPE  | DEFINITION  | CHARACTERISTIC POINT |
 | :---- | ----- | :---- |
-| **Sadism** | Sexual gratification from inflicting pain or cruelty on a partner | Named after the Marquis de Sade; described mainly in males �� |
-| **Masochism** | Sexual gratification from receiving pain, humiliation, or physical restraint, such as being bound | Named after Leopold von Sacher Masoch ��**2** |
-| **Fetishism** | Arousal from inanimate objects (shoes,  undergarments, hair) or non-genital body parts (feet) | The object is necessary for gratification ��**2** |
-| **Exhibitionism** | Exposure of the genitalia to unsuspecting strangers to produce shock or fear | Offender seeks the observer's reaction �� |
-| **Voyeurism  (Scopophilia)** | Pleasure from secretly observing others undressing or having intercourse | *Peeping Tom* �� |
+| **Sadism** | Sexual gratification from inflicting pain or cruelty on a partner | Named after the Marquis de Sade; described mainly in males 🔥 |
+| **Masochism** | Sexual gratification from receiving pain, humiliation, or physical restraint, such as being bound | Named after Leopold von Sacher Masoch 🔥**2** |
+| **Fetishism** | Arousal from inanimate objects (shoes,  undergarments, hair) or non-genital body parts (feet) | The object is necessary for gratification 🔥**2** |
+| **Exhibitionism** | Exposure of the genitalia to unsuspecting strangers to produce shock or fear | Offender seeks the observer's reaction 🔥 |
+| **Voyeurism  (Scopophilia)** | Pleasure from secretly observing others undressing or having intercourse | *Peeping Tom* 🔥 |
 | **Transvestism  (Eonism)** | Sexual excitement from wearing clothing associated with another gender | Distinct from gender identity |
 | **Frotteurism** | Rubbing the genitalia against a non-consenting person in a crowd | Buses, trains, lifts |
 | **Uranism**  | Historical term for male homosexuality | Describes sexual orientation, not a paraphilic disorder |
@@ -1183,23 +1183,23 @@ Made by Haroon
 **B L O C K L** ▸  
 **F O R E N S I C M E D I C I N E R E N A L \- I I & E N D O C R I N E \- I I** Page 26 of 29 
 
-**Masochism:** Involves **autoerotic asphyxia**, in which reduced oxygen increases arousal. Accidental death follows hanging or other self-imposed asphyxiation, in secluded places. **Hanging:** Oblique, discontinuous neck ligature mark; partial suspension is sufficient. �� 
+**Masochism:** Involves **autoerotic asphyxia**, in which reduced oxygen increases arousal. Accidental death follows hanging or other self-imposed asphyxiation, in secluded places. **Hanging:** Oblique, discontinuous neck ligature mark; partial suspension is sufficient. 🔥 
 
 **4\. Legal Provisions (Pakistan)** 
 
-**Exhibitionism / indecent exposure:** Public obscene acts are addressed under **PPC Section 294**. �� **TOP MCQ POINTERS**   
+**Exhibitionism / indecent exposure:** Public obscene acts are addressed under **PPC Section 294**. 🔥 **TOP MCQ POINTERS**   
 1\. **Husband enjoys being pained and asks to be tortured and bitten** — masochism. 
 
-2\. **Classification and Characteristic Features — sadism:** Sexual gratification from inflicting pain or cruelty on a partner; Named after the Marquis de Sade; described mainly in males �� **GMC \- 2024** 
+2\. **Classification and Characteristic Features — sadism:** Sexual gratification from inflicting pain or cruelty on a partner; Named after the Marquis de Sade; described mainly in males 🔥 **GMC \- 2024** 
 
-3\. **Classification and Characteristic Features — masochism:** Sexual gratification from receiving pain, humiliation, or physical restraint, such as being bound; Named after Leopold von Sacher-Masoch �� **WMC \- 2023; GMC \- 2023**   
-4\. **Classification and Characteristic Features — fetishism:** Arousal from inanimate objects (shoes, undergarments, hair) or non-genital body parts (feet); The object is necessary for gratification �� **GMC \- 2024; KMU** 
+3\. **Classification and Characteristic Features — masochism:** Sexual gratification from receiving pain, humiliation, or physical restraint, such as being bound; Named after Leopold von Sacher-Masoch 🔥 **WMC \- 2023; GMC \- 2023**   
+4\. **Classification and Characteristic Features — fetishism:** Arousal from inanimate objects (shoes, undergarments, hair) or non-genital body parts (feet); The object is necessary for gratification 🔥 **GMC \- 2024; KMU** 
 
-5\. **Classification and Characteristic Features — exhibitionism:** Exposure of the genitalia to unsuspecting strangers to produce shock or fear; Offender seeks the observer's reaction �� **KMU** 
+5\. **Classification and Characteristic Features — exhibitionism:** Exposure of the genitalia to unsuspecting strangers to produce shock or fear; Offender seeks the observer's reaction 🔥 **KMU** 
 
-6\. **Classification and Characteristic Features — voyeurism (Scopophilia):** Pleasure from secretly observing others undressing or having intercourse; *Peeping Tom* �� **KGMC \- 2023** 
+6\. **Classification and Characteristic Features — voyeurism (Scopophilia):** Pleasure from secretly observing others undressing or having intercourse; *Peeping Tom* 🔥 **KGMC \- 2023** 
 
-7\. **Medicolegal Importance — hanging:** Oblique, discontinuous neck ligature mark; partial suspension is sufficient. �� **NWSM \- 2025** 
+7\. **Medicolegal Importance — hanging:** Oblique, discontinuous neck ligature mark; partial suspension is sufficient. 🔥 **NWSM \- 2025** 
 
 Made by Haroon 
 
@@ -1212,7 +1212,7 @@ Made by Haroon
 
 **1\. Abortion: Definition and Classification** 
 
-**Definition:** Expulsion of the products of conception before fetal viability, described as **20–24 weeks of gestation or fetal weight below 500 g**. ��**2** 
+**Definition:** Expulsion of the products of conception before fetal viability, described as **20–24 weeks of gestation or fetal weight below 500 g**. 🔥**2** 
 
 | TYPE  | DEFINITION / CAUSE |
 | :---- | :---- |
@@ -1221,17 +1221,17 @@ Made by Haroon
 | **Therapeutic**  | Legal termination in good faith to save the woman's life |
 | **Criminal**  | Unlawful termination without good faith or legal medical justification |
 
-**Termination for fetal anomaly:** Ending an existing pregnancy following prenatal diagnosis. ��**2** 
+**Termination for fetal anomaly:** Ending an existing pregnancy following prenatal diagnosis. 🔥**2** 
 
 **Causes of spontaneous abortion:** Maternal disease, trauma and genetic abnormalities. 
 
-**Abortion assessment:** Clinical and procedural history helps distinguish spontaneous from induced pregnancy loss. �� **Suspected recent pregnancy loss:** Pelvic ultrasound assesses the uterus and retained products. �� 
+**Abortion assessment:** Clinical and procedural history helps distinguish spontaneous from induced pregnancy loss. 🔥 **Suspected recent pregnancy loss:** Pelvic ultrasound assesses the uterus and retained products. 🔥 
 
 **In advanced pregnancy:** Abdominal injury, strenuous work or straining during defaecation contribute. 
 
 **2\. Therapeutic Abortion** 
 
-**Definition:** Pregnancy termination **in good faith by a medical practitioner to save the woman’s life**. �� **Termination requested for educational reasons, against the husband’s wishes and without medical risk:** Criminal abortion. �� 
+**Definition:** Pregnancy termination **in good faith by a medical practitioner to save the woman’s life**. 🔥 **Termination requested for educational reasons, against the husband’s wishes and without medical risk:** Criminal abortion. 🔥 
 
 **Medical Indications** 
 
@@ -1264,32 +1264,32 @@ Genital tract malignancy, prolapse of the gravid uterus and repeated caesarean s
 
 | METHOD  | DESCRIPTION  | MAJOR COMPLICATIONS |
 | :---- | :---- | :---- |
-| **Abortion Stick** | Sticks or irritants (Calotropis, bamboo, Kaner, arsenic, marking nut) introduced through the cervical os | Cervical irritation and contractions; necrosis, infection, sepsis, tetanus and uterine perforation ��**2** |
-| **Syringing** | Injected soapy fluid between fetal  membranes/uterine wall via Higginson syringe | **Fatal air embolism** and fat embolism ��**2** |
-| **Ecbolics** | Drugs that increase uterine contractions: **ergot, quinine, pituitrin** | Excessive uterine stimulation ��**3** |
+| **Abortion Stick** | Sticks or irritants (Calotropis, bamboo, Kaner, arsenic, marking nut) introduced through the cervical os | Cervical irritation and contractions; necrosis, infection, sepsis, tetanus and uterine perforation 🔥**2** |
+| **Syringing** | Injected soapy fluid between fetal  membranes/uterine wall via Higginson syringe | **Fatal air embolism** and fat embolism 🔥**2** |
+| **Ecbolics** | Drugs that increase uterine contractions: **ergot, quinine, pituitrin** | Excessive uterine stimulation 🔥**3** |
 | **Emmenagogues**  | Increase menstrual flow: **savin, borax**  | Used to induce abortion |
 | **Gastrointestinal  Irritants** | Croton oil, arsenic; reflex uterine contractions  | Toxic effects |
 
-**Instrumental injury:** Linear cervical and endometrial lacerations, with possible uterine perforation, indicate instrumentation. ��**2** 
+**Instrumental injury:** Linear cervical and endometrial lacerations, with possible uterine perforation, indicate instrumentation. 🔥**2** 
 
 **4\. Complications of Criminal Abortion** 
 
 **Immediate:** Vagal inhibition (sudden shock during cervical manipulation) or fatal air embolism. 
 
-**Early:** Haemorrhage; **sepsis**, particularly with abortion sticks. �� 
+**Early:** Haemorrhage; **sepsis**, particularly with abortion sticks. 🔥 
 
-**Late:** Renal failure, chronic pelvic inflammation, sterility, later preterm births and uterine displacement. **Late complication:** Pelvic scarring causes dyspareunia after unsafe abortion. �� 
+**Late:** Renal failure, chronic pelvic inflammation, sterility, later preterm births and uterine displacement. **Late complication:** Pelvic scarring causes dyspareunia after unsafe abortion. 🔥 
 
 **5\. Isqat-e-Haml and Isqat-e-Janin** 
 
-**Isqat-e-Haml (PPC 338):** Causing miscarriage **before fetal organs have formed** (organogenesis at weeks 4–8). ��**3 Isqat-e-Janin (PPC 338-B):** Causing miscarriage **after fetal organs have formed**. ��**2** 
+**Isqat-e-Haml (PPC 338):** Causing miscarriage **before fetal organs have formed** (organogenesis at weeks 4–8). 🔥**3 Isqat-e-Janin (PPC 338-B):** Causing miscarriage **after fetal organs have formed**. 🔥**2** 
 
 **6\. Punishments Under the Pakistan Penal Code** 
 
 | OFFENCE  | SECTION  | PUNISHMENT |
 | :---- | ----- | :---- |
-| **Isqat-e  Haml** | PPC 338-  A | Imprisonment up to **3 years with the woman's consent**; up to **10 years without consent** �� |
-| **Isqat-e  Janin** | PPC 338-  C | **1/20th diyat** if the fetus is born dead; **full diyat** if born alive and dies due to the act; imprisonment up to **7 years** �� |
+| **Isqat-e  Haml** | PPC 338-  A | Imprisonment up to **3 years with the woman's consent**; up to **10 years without consent** 🔥 |
+| **Isqat-e  Janin** | PPC 338-  C | **1/20th diyat** if the fetus is born dead; **full diyat** if born alive and dies due to the act; imprisonment up to **7 years** 🔥 |
 
 **Multiple fetuses:** A separate diyat for each child. 
 
@@ -1300,46 +1300,46 @@ Genital tract malignancy, prolapse of the gravid uterus and repeated caesarean s
 **B L O C K L** ▸  
 **F O R E N S I C M E D I C I N E R E N A L \- I I & E N D O C R I N E \- I I** Page 29 of 29 
 
-�� **TOP MCQ POINTERS** 
+🔥 **TOP MCQ POINTERS** 
 
-1\. **Definition:** Expulsion of the products of conception before fetal viability, described as **20–24 weeks of gestation or fetal weight below 500 g**. �� **KIMS \- 2024; WMC \- 2024** 
+1\. **Definition:** Expulsion of the products of conception before fetal viability, described as **20–24 weeks of gestation or fetal weight below 500 g**. 🔥 **KIMS \- 2024; WMC \- 2024** 
 
-2\. **Termination for fetal anomaly:** Ending an existing pregnancy following prenatal diagnosis. �� **KMC \- 2022; KMC \- 2023** 3\. **Abortion assessment:** Clinical and procedural history helps distinguish spontaneous from induced pregnancy loss. 
+2\. **Termination for fetal anomaly:** Ending an existing pregnancy following prenatal diagnosis. 🔥 **KMC \- 2022; KMC \- 2023** 3\. **Abortion assessment:** Clinical and procedural history helps distinguish spontaneous from induced pregnancy loss. 
 
-�� **GMC \- 2024** 
+🔥 **GMC \- 2024** 
 
-4\. **Suspected recent pregnancy loss:** Pelvic ultrasound assesses the uterus and retained products. �� **GMC \- 2024** 
+4\. **Suspected recent pregnancy loss:** Pelvic ultrasound assesses the uterus and retained products. 🔥 **GMC \- 2024** 
 
-5\. **Therapeutic Abortion — definition:** Pregnancy termination **in good faith by a medical practitioner to save the woman’s life**. �� **WMC \- 2023** 
+5\. **Therapeutic Abortion — definition:** Pregnancy termination **in good faith by a medical practitioner to save the woman’s life**. 🔥 **WMC \- 2023** 
 
-6\. **Abortion for her studies against the husband's wish, 4 weeks** — criminal abortion. �� **GMC \- 2023** 
+6\. **Abortion for her studies against the husband's wish, 4 weeks** — criminal abortion. 🔥 **GMC \- 2023** 
 
-7\. **Abortion stick in criminal abortion** — irritates the cervix and stimulates uterine contraction, with necrosis and infection. �� **KGMC \- 2023; GMC \- 2023** 
+7\. **Abortion stick in criminal abortion** — irritates the cervix and stimulates uterine contraction, with necrosis and infection. 🔥 **KGMC \- 2023; GMC \- 2023** 
 
 8\. **Methods and Complications — syringing:** Injected soapy fluid between fetal membranes/uterine wall via Higginson syringe; **Fatal air embolism** and fat embolism 
 
-�� **NWSM \- 2023; KMU \- 2022** 
+🔥 **NWSM \- 2023; KMU \- 2022** 
 
-9\. **Methods and Complications — ecbolics:** Drugs that increase uterine contractions: **ergot, quinine, pituitrin**; Excessive uterine stimulation �� **KGMC \- 2023; KMU; RMC \- 2023** 
+9\. **Methods and Complications — ecbolics:** Drugs that increase uterine contractions: **ergot, quinine, pituitrin**; Excessive uterine stimulation 🔥 **KGMC \- 2023; KMU; RMC \- 2023** 
 
-10\. **Methods and Complications — instrumental injury:** Linear cervical and endometrial lacerations, with possible uterine perforation, indicate instrumentation. �� **GMC \- 2026; NWSM \- 2026** 
+10\. **Methods and Complications — instrumental injury:** Linear cervical and endometrial lacerations, with possible uterine perforation, indicate instrumentation. 🔥 **GMC \- 2026; NWSM \- 2026** 
 
 11\. **Immediate complication of criminal abortion** — air embolism. 12\. **Most used abortifacient drug** — ergot (an ecbolic). 13\. **Complications of Criminal Abortion — early:** Haemorrhage;   
-**sepsis**, particularly with abortion sticks. �� **RMC \- 2023** 14\. **Complications of Criminal Abortion — late complication:** Pelvic scarring causes dyspareunia after unsafe abortion. 
+**sepsis**, particularly with abortion sticks. 🔥 **RMC \- 2023** 14\. **Complications of Criminal Abortion — late complication:** Pelvic scarring causes dyspareunia after unsafe abortion. 
 
-�� **KGMC \- 2023** 
+🔥 **KGMC \- 2023** 
 
 15\. **Isqat-e-Haml (PPC 338):** Causing miscarriage **before fetal organs have formed** (organogenesis at weeks 4–8). 
 
-�� **KMC \- 2024; NWSM \- 2026; KMU** 
+🔥 **KMC \- 2024; NWSM \- 2026; KMU** 
 
-16\. **Isqat-e-Janin (PPC 338-B):** Causing miscarriage **after fetal organs have formed**. �� **KMC \- 2025; AMC \- 2023** 
+16\. **Isqat-e-Janin (PPC 338-B):** Causing miscarriage **after fetal organs have formed**. 🔥 **KMC \- 2025; AMC \- 2023** 
 
-17\. **Punishments Under the Pakistan Penal Code — isqat-e-Haml:** PPC 338-A; Imprisonment up to **3 years with the woman's consent**; up to **10 years without consent** �� **KMC \- 2024** 
+17\. **Punishments Under the Pakistan Penal Code — isqat-e-Haml:** PPC 338-A; Imprisonment up to **3 years with the woman's consent**; up to **10 years without consent** 🔥 **KMC \- 2024** 
 
-18\. **Deliberate abortion of a fetus at 30 weeks** — Isqat-e-Janin. �� **KMC \- 2025** 
+18\. **Deliberate abortion of a fetus at 30 weeks** — Isqat-e-Janin. 🔥 **KMC \- 2025** 
 
-19\. **Forced abortion at 34 weeks, baby dies, punishment** — 1/20th diyat plus imprisonment (7 years). �� **KMC \- 2025** 
+19\. **Forced abortion at 34 weeks, baby dies, punishment** — 1/20th diyat plus imprisonment (7 years). 🔥 **KMC \- 2025** 
 
 Made by Haroon 
 
