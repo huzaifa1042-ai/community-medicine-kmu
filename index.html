@@ -429,6 +429,89 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
 .study-tools .tool-btn.active{background:var(--soft);border-color:color-mix(in srgb,var(--green) 35%,var(--line));color:var(--green);box-shadow:none}
 @media(max-width:520px){.study-tools{gap:1px;padding:1px}.study-tools .tool-btn{width:28px;height:28px;min-width:28px}}
 
+
+/* Aurora Glass: luminous, animated glassmorphism theme */
+:root[data-theme=glass]{
+ color-scheme:dark;
+ --bg:#08111f;--paper:rgba(18,30,49,.64);--ink:#f2f7ff;--muted:#a9bad0;
+ --line:rgba(190,218,255,.19);--green:#8ce8df;--soft:rgba(116,190,220,.13);--gold:#f4d49a;
+ --shadow:0 24px 70px rgba(0,0,0,.34)
+}
+:root[data-theme=glass] body{
+ background:linear-gradient(-45deg,#07111f,#17234b,#123c4b,#351d4b,#102d3b);
+ background-size:400% 400%;animation:aurora-drift 22s ease-in-out infinite;
+ color:var(--ink);font-family:ui-sans-serif,"Segoe UI",system-ui,sans-serif
+}
+:root[data-theme=glass] .app{position:relative;z-index:1}
+:root[data-theme=glass] body:before,:root[data-theme=glass] body:after{
+ content:"";position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(2px);
+ opacity:.58;will-change:transform
+}
+:root[data-theme=glass] body:before{
+ width:58vw;height:58vw;min-width:420px;min-height:420px;top:-23vw;left:-14vw;
+ background:radial-gradient(circle at 42% 45%,rgba(69,221,211,.45),rgba(69,221,211,0) 68%);
+ animation:aurora-orb-one 26s ease-in-out infinite alternate
+}
+:root[data-theme=glass] body:after{
+ width:62vw;height:62vw;min-width:460px;min-height:460px;right:-24vw;bottom:-32vw;
+ background:radial-gradient(circle at 50% 50%,rgba(173,105,255,.43),rgba(173,105,255,0) 68%);
+ animation:aurora-orb-two 31s ease-in-out infinite alternate
+}
+@keyframes aurora-drift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes aurora-orb-one{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(28vw,18vh,0) scale(1.18)}}
+@keyframes aurora-orb-two{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-24vw,-18vh,0) scale(1.12)}}
+:root[data-theme=glass] .top,:root[data-theme=glass] .side,:root[data-theme=glass] .paper,
+:root[data-theme=glass] .study-tools,:root[data-theme=glass] .tool-panel,
+:root[data-theme=glass] .selection-menu,:root[data-theme=glass] .visual-aid,
+:root[data-theme=glass] .viz-step,:root[data-theme=glass] .memory-card,
+:root[data-theme=glass] .compare-panel,:root[data-theme=glass] .noise-scale>div,
+:root[data-theme=glass] .stage-line>div,:root[data-theme=glass] .transition-stages>div,
+:root[data-theme=glass] .macro-cards>div,:root[data-theme=glass] .vitamin-grid>div,
+:root[data-theme=glass] .iodine-targets>div,:root[data-theme=glass] .emergency-timing>div,
+:root[data-theme=glass] .pasteur-grid>div,:root[data-theme=glass] .delay-flow>div,
+:root[data-theme=glass] .entitlement-strip>div,:root[data-theme=glass] .lung-grid>div,
+:root[data-theme=glass] .snake-family-grid>div,:root[data-theme=glass] .triage-row{
+ background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045));
+ border:1px solid rgba(220,240,255,.2);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 18px 48px rgba(0,0,0,.2);
+ -webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%)
+}
+:root[data-theme=glass] .top{background:rgba(7,16,31,.48);border-color:rgba(220,240,255,.16)}
+:root[data-theme=glass] .side{background:rgba(8,19,36,.78);border-color:rgba(220,240,255,.16)}
+:root[data-theme=glass] .side-head{background:transparent}
+:root[data-theme=glass] .paper{border-radius:25px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 30px 80px rgba(0,0,0,.3)}
+:root[data-theme=glass] h1{color:#fff;text-shadow:0 5px 28px rgba(100,220,255,.2);letter-spacing:-.025em}
+:root[data-theme=glass] .eyebrow,:root[data-theme=glass] .paper h3,:root[data-theme=glass] .paper strong,
+:root[data-theme=glass] .paper h2,:root[data-theme=glass] .viz-step>strong,
+:root[data-theme=glass] .compare-panel>b,:root[data-theme=glass] .memory-card strong{color:#a8f4e9}
+:root[data-theme=glass] .paper h2{border-color:rgba(220,240,255,.16)}
+:root[data-theme=glass] .paper h2:after{background:linear-gradient(90deg,#80f0df,#c5a6ff)}
+:root[data-theme=glass] .paper p,:root[data-theme=glass] .paper li{color:#edf4ff}
+:root[data-theme=glass] .paper th{background:rgba(115,218,216,.13);color:#b8fff4}
+:root[data-theme=glass] .paper tr:nth-child(even) td{background:rgba(255,255,255,.045)}
+:root[data-theme=glass] .paper td,:root[data-theme=glass] .paper th{border-color:rgba(220,240,255,.13)}
+:root[data-theme=glass] .btn,:root[data-theme=glass] .pen-action,:root[data-theme=glass] .tree-search{
+ background:rgba(255,255,255,.09);color:#f2f7ff;border-color:rgba(220,240,255,.2);
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)
+}
+:root[data-theme=glass] .btn:hover,:root[data-theme=glass] .tool-btn:hover{background:rgba(255,255,255,.17);border-color:rgba(168,244,233,.5)}
+:root[data-theme=glass] .btn.primary{background:linear-gradient(120deg,#187d83,#6552a5);border-color:transparent;color:#fff}
+:root[data-theme=glass] .btn.subtle,:root[data-theme=glass] .block-group>summary,
+:root[data-theme=glass] .item.active,:root[data-theme=glass] .side-overview{background:rgba(123,225,220,.13);color:#a8f4e9}
+:root[data-theme=glass] .item{color:#c0cee0}
+:root[data-theme=glass] .item.active{box-shadow:inset 3px 0 0 #9af2e5}
+:root[data-theme=glass] .tree-section-name,:root[data-theme=glass] .viz-step>strong{color:#f0f8ff}
+:root[data-theme=glass] .bar,:root[data-theme=glass] .side-progress span{background:linear-gradient(90deg,#65e8d5,#9b8cff,#f1d49c)}
+:root[data-theme=glass] .call{background:rgba(105,218,209,.1);border-color:rgba(142,232,223,.3);color:#edf8ff}
+:root[data-theme=glass] .tag,:root[data-theme=glass] .viz-chip{background:rgba(255,255,255,.1);border-color:rgba(220,240,255,.17);color:#d8fff7}
+:root[data-theme=glass] .home-btn{color:#a8f4e9}
+:root[data-theme=glass] .swatch[aria-pressed=true]{outline-color:#a8f4e9}
+:root[data-theme=glass] .progress,:root[data-theme=glass] .side-progress{background:rgba(255,255,255,.12)}
+:root[data-theme=glass] .lo-reference{background:rgba(255,255,255,.07);border-color:rgba(220,240,255,.16)}
+@media(prefers-reduced-motion:reduce){
+ :root[data-theme=glass] body,:root[data-theme=glass] body:before,:root[data-theme=glass] body:after{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1207,9 +1290,9 @@ $("sideClose").onclick=()=>setDrawer(false);
 $("drawerBackdrop").onclick=()=>setDrawer(false);
 $("treeSearch").addEventListener("input",renderNav);
 function setTheme(theme){
- const mode=["light","dark","luxe","neon"].includes(theme)?theme:"light";
- const labels={light:"Light",dark:"Dark",luxe:"Luxe",neon:"Neon"};
- const icons={light:"☀",dark:"☾",luxe:"✦",neon:"✧"};
+ const mode=["light","dark","luxe","neon","glass"].includes(theme)?theme:"light";
+ const labels={light:"Light",dark:"Dark",luxe:"Luxe",neon:"Neon",glass:"Aurora Glass"};
+ const icons={light:"☀",dark:"☾",luxe:"✦",neon:"✧",glass:"◈"};
  document.documentElement.dataset.theme=mode;
  const button=$("theme");
  if(button){
@@ -1258,14 +1341,14 @@ document.addEventListener("webkitfullscreenchange",updateFullscreenButton);
 updateFullscreenButton();
 
 $("theme").onclick=()=>{
- const modes=["light","dark","luxe","neon"];
+ const modes=["light","dark","luxe","neon","glass"];
  const currentMode=document.documentElement.dataset.theme||"light";
  const nextMode=modes[(modes.indexOf(currentMode)+1)%modes.length];
  setTheme(nextMode);
  writeText("cm-theme",nextMode);
 };
 const savedTheme=readText("cm-theme","light");
-setTheme(["light","dark","luxe","neon"].includes(savedTheme)?savedTheme:"light");
+setTheme(["light","dark","luxe","neon","glass"].includes(savedTheme)?savedTheme:"light");
 
 if("ResizeObserver" in window){
  const observer=new ResizeObserver(()=>requestAnimationFrame(resizePenCanvas));
