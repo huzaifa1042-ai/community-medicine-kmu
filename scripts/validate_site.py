@@ -2,7 +2,7 @@
 """Repository-wide static checks for standalone study-room HTML files.
 
 Checks every study HTML file for duplicate IDs, broken local links,
-and JavaScript syntax errors in inline script blocks. Uses only Python stdlib
+and JavaScript syntax errors in inline and locally referenced external script files. Uses only Python stdlib
 plus Node.js (available in the CI workflow).
 """
 from __future__ import annotations
@@ -105,7 +105,7 @@ for page in pages:
                 )
                 if result.returncode:
                     detail = (result.stderr or result.stdout).strip()
-                    errors.append(f"{rel}: external script {src!r} has a syntax error:\\n{detail}")
+                    errors.append(f"{rel}: external script {src!r} has a syntax error:\n{detail}")
 
     for index, (kind, source) in enumerate(parser.scripts, start=1):
         if not source.strip():
@@ -156,7 +156,7 @@ for page in pages:
             except (OSError, ValueError) as exc:
                 errors.append(f"{rel}: cannot verify anchor {href!r}: {exc}")
 
-print(f"Checked {checked_html} HTML files and {checked_scripts} inline JavaScript blocks.")
+print(f"Checked {checked_html} HTML files and {checked_scripts} JavaScript blocks/files.")
 if errors:
     print(f"\nFound {len(errors)} issue(s):")
     for error in errors:
