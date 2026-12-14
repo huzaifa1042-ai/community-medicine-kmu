@@ -235,6 +235,9 @@ body.drawer-open{overflow:hidden}
 .side-close:hover{background:var(--soft);color:var(--green)}
 @media(prefers-reduced-motion:reduce){.side,.drawer-backdrop{transition:none}}
 
+:root[data-theme=glass] body::before,:root[data-theme=glass] body::after{
+ inset:0;width:auto;height:auto;min-width:0;min-height:0;border-radius:0
+}
 /* Aurora Glass — slow, layered light with translucent glass surfaces */
 :root[data-theme=glass] body{
  background:linear-gradient(125deg,#07111f,#14213d,#123b45,#241b43,#0b1d2d);
