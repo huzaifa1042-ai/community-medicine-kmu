@@ -234,6 +234,105 @@ body.drawer-open{overflow:hidden}
 .side-close{width:34px;height:34px;flex:0 0 34px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
 .side-close:hover{background:var(--soft);color:var(--green)}
 @media(prefers-reduced-motion:reduce){.side,.drawer-backdrop{transition:none}}
+
+/* Aurora Glass — slow, layered light with translucent glass surfaces */
+:root[data-theme=glass] body{
+ background:linear-gradient(125deg,#07111f,#14213d,#123b45,#241b43,#0b1d2d);
+ background-size:360% 360%;animation:glass-luxe-flow 34s ease-in-out infinite;
+ background-attachment:fixed
+}
+:root[data-theme=glass] body::before,:root[data-theme=glass] body::after{
+ content:"";position:fixed;display:block;pointer-events:none;z-index:0;border-radius:50%;
+ filter:blur(42px);will-change:transform,opacity
+}
+:root[data-theme=glass] body::before{
+ width:72vw;height:72vw;min-width:440px;min-height:440px;top:-32vw;left:-18vw;
+ background:radial-gradient(ellipse at 48% 48%,rgba(99,238,222,.34),rgba(77,180,222,.16) 34%,transparent 70%);
+ animation:glass-cloud-one 38s ease-in-out infinite alternate
+}
+:root[data-theme=glass] body::after{
+ width:76vw;height:76vw;min-width:480px;min-height:480px;right:-30vw;bottom:-38vw;
+ background:radial-gradient(ellipse at 48% 48%,rgba(174,126,255,.34),rgba(77,139,224,.14) 38%,transparent 70%);
+ animation:glass-cloud-two 46s ease-in-out infinite alternate
+}
+:root[data-theme=glass] body>:not(script):not(style){position:relative;z-index:1}
+:root[data-theme=glass] .top,:root[data-theme=glass] header,:root[data-theme=glass] .side,
+:root[data-theme=glass] .toolbar,:root[data-theme=glass] .study-tools{
+ background:rgba(10,20,38,.64);backdrop-filter:blur(22px) saturate(145%);
+ -webkit-backdrop-filter:blur(22px) saturate(145%);border-color:rgba(205,231,255,.2)
+}
+:root[data-theme=glass] .paper,:root[data-theme=glass] .article,:root[data-theme=glass] .overview,
+:root[data-theme=glass] .card,:root[data-theme=glass] .visual-aid,:root[data-theme=glass] .memory-card,
+:root[data-theme=glass] .call,:root[data-theme=glass] .chapter,:root[data-theme=glass] .tool-panel{
+ background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(180,218,255,.045));
+ border-color:rgba(211,234,255,.2);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 18px 48px rgba(0,0,0,.17);
+ backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%)
+}
+@keyframes glass-luxe-flow{0%,100%{background-position:0% 42%}50%{background-position:100% 58%}}
+@keyframes glass-cloud-one{0%{transform:translate3d(0,0,0) scale(.92);opacity:.68}100%{transform:translate3d(24vw,20vh,0) scale(1.18);opacity:1}}
+@keyframes glass-cloud-two{0%{transform:translate3d(0,0,0) scale(1.06);opacity:.72}100%{transform:translate3d(-22vw,-18vh,0) scale(.9);opacity:1}}
+
+/* Obsidian Aurora — jet-black studio atmosphere, slow light curtains and a subtle depth grid */
+:root[data-theme=obsidian]{
+ color-scheme:dark;--bg:#030407;--paper:rgba(10,12,18,.88);--ink:#f1f2f7;--muted:#8d93a4;
+ --line:rgba(190,205,235,.13);--green:#b7c7ff;--soft:rgba(125,148,210,.12);
+ --gold:#d7c3a0;--red:#ff9eae;--shadow:0 22px 65px rgba(0,0,0,.48)
+}
+:root[data-theme=obsidian] body{
+ background-color:#030407;
+ background-image:radial-gradient(ellipse at 50% 115%,rgba(26,34,63,.48),transparent 52%),
+ radial-gradient(ellipse at 10% 0%,rgba(29,48,91,.2),transparent 42%),
+ linear-gradient(180deg,#020306 0%,#05070d 52%,#030407 100%);
+ background-attachment:fixed;color:var(--ink);isolation:isolate
+}
+:root[data-theme=obsidian] body::before,:root[data-theme=obsidian] body::after{
+ content:"";position:fixed;inset:0;display:block;pointer-events:none;z-index:0
+}
+:root[data-theme=obsidian] body::before{
+ inset:-28% -20%;opacity:.7;filter:blur(38px);will-change:transform,background-position;
+ background:
+ radial-gradient(ellipse 34% 19% at 18% 42%,rgba(72,112,207,.27),transparent 75%),
+ radial-gradient(ellipse 30% 17% at 72% 28%,rgba(126,91,190,.24),transparent 76%),
+ radial-gradient(ellipse 40% 20% at 55% 70%,rgba(53,137,156,.18),transparent 78%),
+ radial-gradient(ellipse 25% 15% at 88% 76%,rgba(178,143,204,.13),transparent 75%);
+ animation:obsidian-cloud-drift 52s ease-in-out infinite alternate
+}
+:root[data-theme=obsidian] body::after{
+ inset:auto -20% -34%;height:70vh;opacity:.2;transform:perspective(850px) rotateX(62deg) scale(1.5);
+ transform-origin:center bottom;
+ background-image:linear-gradient(rgba(146,165,219,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(146,165,219,.16) 1px,transparent 1px);
+ background-size:64px 64px;
+ -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 82%);
+ mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 82%);
+ animation:obsidian-depth-float 28s ease-in-out infinite alternate
+}
+:root[data-theme=obsidian] body>:not(script):not(style){position:relative;z-index:1}
+:root[data-theme=obsidian] .top,:root[data-theme=obsidian] header,:root[data-theme=obsidian] .side,
+:root[data-theme=obsidian] .toolbar,:root[data-theme=obsidian] .study-tools{
+ background:rgba(5,7,12,.78);backdrop-filter:blur(18px) saturate(125%);
+ -webkit-backdrop-filter:blur(18px) saturate(125%);border-color:rgba(183,198,235,.13)
+}
+:root[data-theme=obsidian] .paper,:root[data-theme=obsidian] .article,:root[data-theme=obsidian] .overview,
+:root[data-theme=obsidian] .card,:root[data-theme=obsidian] .visual-aid,:root[data-theme=obsidian] .memory-card,
+:root[data-theme=obsidian] .call,:root[data-theme=obsidian] .chapter,:root[data-theme=obsidian] .tool-panel{
+ background:linear-gradient(145deg,rgba(17,20,31,.9),rgba(7,9,15,.88));
+ border-color:rgba(174,190,232,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 18px 52px rgba(0,0,0,.28)
+}
+:root[data-theme=obsidian] .btn:hover,:root[data-theme=obsidian] button:hover{
+ border-color:rgba(170,190,245,.42);box-shadow:0 0 22px rgba(104,133,218,.1)
+}
+@keyframes obsidian-cloud-drift{
+ 0%{transform:translate3d(-3%,0,0) scale(1);background-position:0% 40%,100% 0%,40% 100%,100% 100%}
+ 50%{transform:translate3d(2%,2%,0) scale(1.07);background-position:35% 55%,55% 20%,65% 55%,70% 85%}
+ 100%{transform:translate3d(4%,-2%,0) scale(1.02);background-position:70% 30%,0% 65%,15% 20%,30% 20%}
+}
+@keyframes obsidian-depth-float{0%{translate:0 0;opacity:.12}100%{translate:0 -22px;opacity:.24}}
+@media(prefers-reduced-motion:reduce){
+ :root[data-theme=glass] body,:root[data-theme=glass] body::before,:root[data-theme=glass] body::after,
+ :root[data-theme=obsidian] body::before,:root[data-theme=obsidian] body::after{animation:none!important;translate:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -4594,9 +4693,9 @@ function select(i){
 $('search').addEventListener('input',renderNav);
 $('markDone').addEventListener('click',()=>{const id=current().id;if(completed.has(id))completed.delete(id);else completed.add(id);write('gynae:heading-completed-v2',[...completed]);renderNav();progress()});
 $('prev').addEventListener('click',()=>select(active-1));$('next').addEventListener('click',()=>select(active+1));
-$('theme').addEventListener('click',()=>{const modes=['light','dark','luxe','neon','glass'],current=root.dataset.theme||'light',next=modes[(modes.indexOf(current)+1)%modes.length];if(next==='light')delete root.dataset.theme;else root.dataset.theme=next;write('gynae:theme',next);paintTheme()});
-function paintTheme(){const mode=root.dataset.theme||'light',labels={light:'☀ Light',dark:'☾ Dark',luxe:'✦ Luxe',neon:'✧ Neon',glass:'◇ Aurora Glass'};$('theme').textContent=labels[mode];$('theme').setAttribute('aria-label','Current theme: '+mode);$('theme').title='Current appearance: '+mode+'. Click to cycle all five themes.'}
-const savedTheme=read('gynae:theme','light');if(['light','dark','luxe','neon','glass'].includes(savedTheme)){if(savedTheme==='light')delete root.dataset.theme;else root.dataset.theme=savedTheme}paintTheme();
+$('theme').addEventListener('click',()=>{const modes=['light','dark','luxe','neon','glass','obsidian'],current=root.dataset.theme||'light',next=modes[(modes.indexOf(current)+1)%modes.length];if(next==='light')delete root.dataset.theme;else root.dataset.theme=next;write('gynae:theme',next);paintTheme()});
+function paintTheme(){const mode=root.dataset.theme||'light',labels={light:'☀ Light',dark:'☾ Dark',luxe:'✦ Luxe',neon:'✧ Neon',glass:'◇ Aurora Glass',obsidian:'✺ Obsidian Aurora'};$('theme').textContent=labels[mode];$('theme').setAttribute('aria-label','Current theme: '+mode);$('theme').title='Current appearance: '+mode+'. Click to cycle all six themes.'}
+const savedTheme=read('gynae:theme','light');if(['light','dark','luxe','neon','glass','obsidian'].includes(savedTheme)){if(savedTheme==='light')delete root.dataset.theme;else root.dataset.theme=savedTheme}paintTheme();
 $('full').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{const status=$('storageStatus');if(status){status.hidden=false;status.textContent='Fullscreen is not available in this browser window.'}}});
 document.addEventListener('fullscreenchange',()=>$('full').textContent=document.fullscreenElement?'✕ Exit':'⛶ Fullscreen');
 function setReadingSize(next){fontSize=Math.max(12,Math.min(22,next));$('paperStage').style.zoom=String(fontSize/15);}
