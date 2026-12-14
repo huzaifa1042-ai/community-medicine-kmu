@@ -8,6 +8,11 @@
 <style>
 :root{color-scheme:light;--bg:#f5f4ee;--paper:#fffefa;--ink:#202a25;--muted:#78827b;--line:#e6e8df;--green:#315d49;--soft:#e8f0e9;--gold:#b68b4a;--shadow:0 16px 45px rgba(30,45,35,.07)}
 [data-theme=dark]{color-scheme:dark;--bg:#151b18;--paper:#1e2722;--ink:#edf1eb;--muted:#a3afa6;--line:#344139;--green:#a6c7ae;--soft:#293a30;--gold:#d6b478;--shadow:none}
+[data-theme=luxe]{color-scheme:light;--bg:#f7f7f5;--paper:#fff;--ink:#243044;--muted:#788293;--line:#e7e2d8;--green:#1e6258;--soft:#f1f5f3;--gold:#b89560;--shadow:0 16px 42px rgba(35,46,61,.075)}
+[data-theme=neon]{color-scheme:dark;--bg:#070812;--paper:#101326;--ink:#f1efff;--muted:#a6a5c7;--line:#29284b;--green:#56e7ff;--soft:#1a1b3a;--gold:#ffd66b;--shadow:0 14px 42px rgba(0,0,0,.42)}
+[data-theme=glass]{color-scheme:dark;--bg:#08111f;--paper:rgba(18,30,49,.78);--ink:#f2f7ff;--muted:#a9bad0;--line:rgba(190,218,255,.22);--green:#8ce8df;--soft:rgba(116,190,220,.15);--gold:#f4d49a;--shadow:0 18px 48px rgba(0,0,0,.3)}
+[data-theme=glass] body{background:linear-gradient(135deg,#07111f,#17234b,#123c4b,#351d4b);background-attachment:fixed}
+[data-theme=neon] .card,[data-theme=glass] .card{background:var(--paper);border-color:var(--line);box-shadow:var(--shadow)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
 button,a{font:inherit}a{color:inherit;text-decoration:none}.shell{width:min(1120px,calc(100% - 40px));margin:auto}
 header{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
@@ -41,12 +46,14 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:32px 0 24px;m
 </div>
 <script>
 const root=document.documentElement,button=document.getElementById('theme');
+const themes=['light','dark','luxe','neon','glass'];
 let saved='light';
 try{saved=localStorage.getItem('medicalHubTheme')||'light';}catch{}
-if(saved==='dark')root.dataset.theme='dark';
-function paint(){button.textContent=root.dataset.theme==='dark'?'☀ Light':'◐ Theme';button.setAttribute('aria-pressed',String(root.dataset.theme==='dark'));}
+if(!themes.includes(saved))saved='light';
+if(saved==='light')delete root.dataset.theme;else root.dataset.theme=saved;
+function paint(){const mode=root.dataset.theme||'light',labels={light:'☀ Light',dark:'☾ Dark',luxe:'✦ Luxe',neon:'✧ Neon',glass:'◇ Aurora Glass'};button.textContent=labels[mode];button.setAttribute('aria-pressed',String(mode!=='light'));button.title='Current appearance: '+mode+'. Click to cycle all five themes.';}
 function saveTheme(value){try{localStorage.setItem('medicalHubTheme',value);}catch{}}
-paint();button.addEventListener('click',()=>{if(root.dataset.theme==='dark')delete root.dataset.theme;else root.dataset.theme='dark';saveTheme(root.dataset.theme||'light');paint();});
+paint();button.addEventListener('click',()=>{const current=root.dataset.theme||'light',next=themes[(themes.indexOf(current)+1)%themes.length];if(next==='light')delete root.dataset.theme;else root.dataset.theme=next;saveTheme(next);paint();});
 </script>
 </body>
 </html>
