@@ -734,6 +734,9 @@ document.addEventListener('keydown',event=>{
  if(isEditing||event.altKey)return;
  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();drawer(true);search.focus();return}
  if(event.ctrlKey||event.metaKey)return;
+ const shortcut=event.key.toLowerCase();
+ if(shortcut==='f'){event.preventDefault();toggleFullscreen();return}
+ if(shortcut==='t'){event.preventDefault();themeButton.click();return}
  const list=topics.pharma,index=list.findIndex(topic=>topic.id===activeTopic);
  if(event.key==='ArrowRight'&&index<list.length-1){event.preventDefault();activeTopic=list[index+1].id;renderSubject('pharma')}
  else if(event.key==='ArrowLeft'&&index>0){event.preventDefault();activeTopic=list[index-1].id;renderSubject('pharma')}
