@@ -66,7 +66,7 @@ Each topic is divided into individual headings, with a separate high-yield MCQ r
 - Current section opens automatically; search Escape clears the filter before closing the drawer
 - Mark individual content headings complete; placeholder blocks are excluded from progress
 - Reading progress saved on the current device
-- Five appearance themes across the Community Medicine, Gynaecology, Sketchy and Study Hub pages: Light, Dark, Luxe (white paper, deep teal and champagne accents, larger reading typography), Neon, and Aurora Glass
+- Six appearance themes across the Community Medicine, Gynaecology, Sketchy and Study Hub pages: Light, Dark, Luxe (white paper, deep teal and champagne accents, larger reading typography), Neon, Aurora Glass (animated translucent glass with drifting light), and Obsidian Aurora (jet-black studio lighting, slow aurora clouds and a subtle 3D depth grid)
 - Keyboard navigation with arrow keys (disabled while typing)
 - Responsive desktop and mobile layout
 - Icon-only Home control returns to the first page of the study room
