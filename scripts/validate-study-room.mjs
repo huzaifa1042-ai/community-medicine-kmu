@@ -11,7 +11,7 @@ new vm.Script(script, { filename: "index.html inline script" });
 
 const marker = "const lessons = [";
 const start = script.indexOf(marker);
-const endMarker = "\n]\nconst $=";
+const endMarker = "]\nconst $=";
 const end = script.indexOf(endMarker, start);
 
 if (start < 0 || end < 0) {
@@ -19,7 +19,7 @@ if (start < 0 || end < 0) {
 }
 
 const arrayStart = start + "const lessons = ".length;
-const lessons = JSON.parse(script.slice(arrayStart, end + 2));
+const lessons = JSON.parse(script.slice(arrayStart, end + 1));
 
 if (!Array.isArray(lessons) || lessons.length === 0) {
   throw new Error("The study room must contain at least one lesson.");
