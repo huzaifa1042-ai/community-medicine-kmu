@@ -32,6 +32,9 @@ footer{margin-top:22px;color:var(--muted);font-size:10px;letter-spacing:.08em}
 @media(max-width:760px){.top{padding:0 12px}.brand strong{font-size:15px}.brand small{font-size:8px}.back{font-size:0}.back:before{content:"←";font-size:20px}.top-actions{gap:5px}.top-actions .btn{padding:8px 9px;font-size:10px}.subject-switch button{padding:7px 8px;font-size:10px}.main{width:calc(100% - 32px);margin:29px auto 45px}.side{padding:19px 15px}.article{padding:21px 18px}.article h2{font-size:21px}.intro{font-size:14px}}
 @media(max-width:420px){.brand small{display:none}.menu-btn{width:36px;min-width:36px;height:36px}.subject-switch button{padding:6px 7px}.top-actions .btn{padding:7px 8px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Compact Sketchy brain-chart notes */
+.article.brain-notes{font-size:14px;line-height:1.55;padding:clamp(16px,3vw,30px)}.brain-intro{padding:2px 0 15px;margin-bottom:18px;border-bottom:1px solid var(--line)}.brain-kicker{font-size:9px;letter-spacing:.15em;font-weight:800;color:var(--green)}.brain-intro h2{margin:7px 0 3px!important;padding:0!important;border:0!important;font-size:clamp(25px,3vw,31px)!important}.brain-intro h2:after{display:none}.brain-intro p{margin:0;color:var(--muted);font-size:12px}.article.brain-notes>h2{font-size:17px;margin:22px 0 11px;padding-bottom:7px}.brain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.brain-card{min-width:0;border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:color-mix(in srgb,var(--soft) 24%,var(--paper))}.brain-card h3{font-size:13px;margin:0 0 7px;color:var(--green)}.brain-card ul{padding-left:17px;margin:0}.brain-card li{font-size:12.5px;line-height:1.5;margin:4px 0;padding-left:1px}.brain-card li::marker{color:var(--green)}.drug-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;margin-bottom:7px}.drug-head h3{font:600 16px/1.25 Georgia,serif;margin:0}.drug-class{font-size:9px;font-weight:750;color:var(--green);background:var(--soft);padding:3px 7px;border-radius:20px}.brain-recall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px;padding:13px 15px;margin-top:14px;border-radius:11px;background:var(--soft);font-size:12px}.brain-recall b{grid-column:1/-1;color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.brain-recall span:before{content:"→ ";color:var(--green);font-weight:800}.brain-note{margin-top:12px;padding:10px 12px;border-left:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--paper));color:var(--muted);font-size:11px;line-height:1.55}.brain-note b{color:var(--ink)}@media(max-width:620px){.brain-grid,.brain-recall{grid-template-columns:1fr}.brain-recall b{grid-column:auto}.brain-card{padding:12px}}
 </style>
 </head>
 <body>
@@ -122,106 +125,24 @@ footer{margin-top:22px;color:var(--muted);font-size:10px;letter-spacing:.08em}
 <li><b>Carb wigglers:</b> acarbose and miglitol.</li><li><b>Saccharide-free sign:</b> alpha-glucosidase inhibition.</li><li><b>Brush-border flags:</b> intestinal brush border is the site.</li><li><b>Bag cannot open:</b> delayed carbohydrate digestion and absorption.</li><li><b>Eaten cupcake:</b> reduced postprandial glucose spike.</li><li><b>Leaky bathroom puddle:</b> colonic fermentation causes flatulence, diarrhoea and abdominal pain.</li>
 <li><b>Flossing / -flozin:</b> SGLT2 inhibitors such as canagliflozin.</li><li><b>Salty Glucose Co.:</b> sodium-glucose cotransporter 2.</li><li><b>Proximal tubule track:</b> site of SGLT2 action.</li><li><b>Bladder cup:</b> urinary glucose and genitourinary infection risk.</li><li><b>Snow hitting crotch:</b> genital candidiasis.</li><li><b>Fainting kid in blue:</b> osmotic diuresis causes volume depletion and hypotension.</li><li><b>Cracked kidney tray:</b> assess eGFR; renal-use guidance is agent-specific.</li>
 </ol></article>
- <article class="article" id="antiemeticArticle" hidden>
-<h2>01 · Vomiting pathway: the control centre</h2>
-<ol>
-<li><b>Nucleus tractus solitarius (NTS):</b> located in the medulla; integrates emetic input and coordinates the vomiting response through other medullary nuclei.</li>
-<li><b>Inputs to NTS:</b> vagal afferents from the GI tract, vestibular pathways, and the area postrema (chemoreceptor trigger zone).</li>
-<li><b>GI pathway:</b> infection, chemotherapy or distension → enterochromaffin-cell serotonin release → 5-HT3 receptors on vagal afferents → NTS via CN X (vagus).</li>
-<li><b>Area postrema:</b> lies beside the NTS at the floor of the fourth ventricle and is outside the blood–brain barrier; detects circulating emetogenic drugs and toxins.</li>
-<li><b>Vestibular pathway:</b> vestibular apparatus communicates with the NTS through CN VIII (vestibulocochlear nerve); important in motion sickness and vertigo.</li>
-<li><b>Vestibular receptors:</b> H1 histamine and M1 muscarinic receptors.</li>
-</ol>
-<div class="callout"><b>Pathway correction:</b> the vestibular nerve is CN VIII, not CN III. Scopolamine is a muscarinic antagonist, not an agonist. GI signals reach the NTS mainly through vagal afferents; the GI tract does not directly cross the blood–brain barrier.</div>
-<h2>02 · Ondansetron — 5-HT3 antagonist</h2>
-<ol>
-<li><b>Mechanism:</b> selectively blocks 5-HT3 receptors on vagal afferents in the GI tract and in central emetic pathways.</li>
-<li><b>Uses:</b> chemotherapy-induced nausea/vomiting and postoperative nausea/vomiting.</li>
-<li><b>Constipation:</b> reduced GI motility can cause constipation.</li>
-<li><b>Headache and dizziness:</b> common adverse effects.</li>
-<li><b>QT prolongation:</b> can prolong QT and rarely precipitate torsades de pointes; risk is more relevant with predisposition, interacting drugs or electrolyte abnormalities.</li>
-<li><b>Serotonin syndrome:</b> uncommon; consider the risk with other serotonergic medicines. Do not confuse this with its usual adverse-effect profile.</li>
-</ol>
-<h2>03 · Motion sickness: H1 and M1 blockade</h2>
-<ol>
-<li><b>First-generation H1 antagonists:</b> diphenhydramine and meclizine reduce vestibular nausea; they cross the blood–brain barrier.</li>
-<li><b>Scopolamine:</b> central muscarinic (especially M1) receptor antagonist; useful for prevention of motion sickness.</li>
-<li><b>Anticholinergic effects:</b> dry mouth, blurred vision, urinary retention and drowsiness; use caution in susceptible patients.</li>
-<li><b>H1-blocker effects:</b> sedation and anticholinergic effects may occur, especially with first-generation agents.</li>
-</ol>
-<div class="callout"><b>Recall:</b> motion sickness → vestibular H1/M1 signalling → treat/prevent with a first-generation H1 blocker or scopolamine.</div>
-<h2>04 · Metoclopramide — D2 antagonist and prokinetic</h2>
-<ol>
-<li><b>Mechanism:</b> blocks dopamine D2 receptors in the area postrema (CTZ), reducing emetic signalling.</li>
-<li><b>Additional action:</b> 5-HT4 agonism contributes to its prokinetic effect; at higher doses it also has 5-HT3 antagonism.</li>
-<li><b>Upper GI prokinetic effect:</b> increases oesophageal peristalsis and lower oesophageal sphincter (LES) tone, and accelerates gastric emptying.</li>
-<li><b>Uses:</b> selected cases of nausea/vomiting and short-term treatment of gastroparesis, including diabetic or postsurgical delayed gastric emptying.</li>
-<li><b>Contraindication:</b> avoid when stimulating GI motility may be dangerous, including mechanical bowel obstruction, perforation or GI haemorrhage; also avoid in relevant movement-disorder or seizure-risk settings according to prescribing guidance.</li>
-</ol>
-<h3>Adverse effects</h3>
-<ol>
-<li><b>Diarrhoea:</b> due to increased GI motility.</li><li><b>Drowsiness and fatigue:</b> CNS effects; may be more troublesome in older adults.</li>
-<li><b>Depression:</b> mood changes can occur; avoid in patients with depression when clinically appropriate.</li>
-<li><b>Extrapyramidal symptoms:</b> acute dystonia, akathisia and drug-induced parkinsonism from central D2 blockade.</li>
-<li><b>Tardive dyskinesia:</b> potentially irreversible involuntary movements, especially with prolonged exposure; risk increases with duration and cumulative dose. Use the shortest duration and lowest effective dose.</li>
-<li><b>Neuroleptic malignant syndrome:</b> rare but serious; fever, rigidity, altered mental status and autonomic instability.</li>
-<li><b>Hyperprolactinaemia:</b> D2 blockade removes dopamine inhibition of prolactin → galactorrhoea, amenorrhoea, gynaecomastia or sexual dysfunction.</li>
-<li><b>QT prolongation:</b> reported; consider risk factors and interacting medicines.</li>
-</ol>
-<h2>05 · Aprepitant — NK1 antagonist</h2>
-<ol>
-<li><b>Receptor:</b> substance P activates neurokinin-1 (NK1) receptors in central emetic pathways, including the area postrema/NTS network.</li>
-<li><b>Mechanism:</b> aprepitant blocks NK1 receptors and prevents substance P-mediated emetic signalling.</li>
-<li><b>Use:</b> prevention of chemotherapy-induced nausea and vomiting, usually as part of a combination antiemetic regimen.</li>
-<li><b>Memory hook:</b> “a preppy aunt” → aprepitant → blocks NK1.</li>
-</ol>
-<h2>06 · Quick comparison</h2>
-<ul>
-<li><b>Ondansetron:</b> 5-HT3 antagonist → chemotherapy/postoperative vomiting; constipation, headache, QT prolongation.</li>
-<li><b>Metoclopramide:</b> D2 antagonist + prokinetic → CTZ blockade and gastroparesis; EPS, tardive dyskinesia, hyperprolactinaemia.</li>
-<li><b>Diphenhydramine / meclizine:</b> first-generation H1 antagonists → motion sickness; sedation.</li>
-<li><b>Scopolamine:</b> M1 muscarinic antagonist → motion sickness; anticholinergic effects.</li>
-<li><b>Aprepitant:</b> NK1 antagonist → chemotherapy-induced vomiting; blocks substance P.</li>
-</ul>
-<h2>07 · Scene clue map</h2>
-<p class="muted">Scene object → the pharmacology fact it represents. These are concise visual anchors to pair with the Sketchy scene.</p>
-<ol>
-<li><b>Solitary track runner:</b> NTS (nucleus tractus solitarius), the medullary integration centre for vomiting.</li>
-<li><b>Vomiting on the track:</b> NTS sends output to other medullary nuclei to coordinate the vomiting response.</li>
-<li><b>Stomach hammer-throw area:</b> GI emetic signals travel to the NTS through vagal afferents (CN X).</li>
-<li><b>Vegas sign at the stomach:</b> vagal afferents carry GI information to the NTS.</li>
-<li><b>Smiley hammer at the stomach:</b> GI irritation releases serotonin from enterochromaffin cells.</li>
-<li><b>“1-2-3” hammer throw:</b> serotonin activates 5-HT3 receptors on vagal afferents.</li>
-<li><b>Semicircular canals:</b> vestibular system sends motion-related input to the NTS.</li>
-<li><b>Vestibulocochlear nerve:</b> CN VIII connects vestibular input; not CN III.</li>
-<li><b>Seasick at the canal:</b> vestibular input causes motion sickness and vertigo-related nausea.</li>
-<li><b>Extreme posture on pommel horse beside the track:</b> area postrema/CTZ beside the NTS, outside the BBB in the floor of the fourth ventricle.</li>
-<li><b>Ribbon dancer blocking the hammer throw:</b> ondansetron blocks 5-HT3 receptors on vagal afferents and central emetic pathways.</li>
-<li><b>Hammer tightening the gut:</b> ondansetron can cause constipation.</li>
-<li><b>Hammer hitting the head:</b> ondansetron can cause headache and dizziness.</li>
-<li><b>Twisted torsades streamer:</b> ondansetron can prolong QT and rarely cause torsades.</li>
-<li><b>Pile of smiley faces:</b> rare serotonin-syndrome concern, especially with other serotonergic drugs.</li>
-<li><b>Q-shaped dandelions:</b> vestibular H1 receptors are Gq-coupled.</li>
-<li><b>Bee swatters:</b> first-generation H1 antagonists (diphenhydramine, meclizine) treat vestibular nausea.</li>
-<li><b>M1 motorcycle parking:</b> vestibular M1 muscarinic receptors.</li>
-<li><b>Telescope:</b> scopolamine is an M1 muscarinic antagonist used to prevent motion sickness.</li>
-<li><b>Seasick sailor outfits:</b> motion sickness is treated/prevented with first-generation H1 antagonists or scopolamine.</li>
-<li><b>Extreme posture D-ring ropes:</b> area postrema contains D2 receptors.</li>
-<li><b>Tickler blocking the D-rings:</b> metoclopramide blocks D2 receptors in the CTZ.</li>
-<li><b>Contracted stomach:</b> metoclopramide increases LES tone and gastric emptying; it is prokinetic.</li>
-<li><b>“Do not obstruct” sign:</b> avoid metoclopramide in mechanical bowel obstruction.</li>
-<li><b>Mud puddle:</b> metoclopramide can cause diarrhoea through increased motility.</li>
-<li><b>Sleeping judge:</b> metoclopramide can cause drowsiness.</li>
-<li><b>Crying coach:</b> depression or mood changes may occur.</li>
-<li><b>Extrapyramidal newspaper hat:</b> central D2 blockade can cause dystonia, akathisia and parkinsonism.</li>
-<li><b>Sticking-out tongue:</b> tardive dyskinesia with prolonged exposure; may be irreversible.</li>
-<li><b>Spicy chicken:</b> rare neuroleptic malignant syndrome—fever, rigidity, altered mental status and autonomic instability.</li>
-<li><b>Elevated milk release:</b> hyperprolactinaemia → galactorrhoea, amenorrhoea, gynaecomastia and sexual dysfunction.</li>
-<li><b>Twisted torsades streamer:</b> metoclopramide has also been associated with QT prolongation.</li>
-<li><b>plANK1 pommel horse:</b> NK1 receptors are targets in central emetic pathways.</li>
-<li><b>Substance Pee check:</b> substance P binds and activates NK1 receptors.</li>
-<li><b>“A preppy aunt” participant:</b> aprepitant blocks NK1 receptors; used to prevent chemotherapy-induced vomiting.</li>
-</ol>
+ <article class="article brain-notes" id="antiemeticArticle" hidden>
+<div class="brain-intro"><span class="brain-kicker">PHARMACOLOGY · SKETCH 04</span><h2>Antiemetic agents</h2><p>Vomiting pathway → receptor → drug → what it treats.</p></div>
+<h2>01 · Vomiting pathway</h2><div class="brain-grid">
+<section class="brain-card"><h3>Control centre</h3><ul><li><b>NTS:</b> medulla; coordinates vomiting.</li><li><b>Inputs:</b> GI tract, vestibular system, area postrema.</li><li><b>Output:</b> other medullary nuclei → vomiting response.</li></ul></section>
+<section class="brain-card"><h3>GI pathway</h3><ul><li>GI irritation → serotonin release.</li><li>Serotonin → <b>5-HT3</b> on vagal afferents.</li><li>Vagus nerve (<b>CN X</b>) → NTS.</li></ul></section>
+<section class="brain-card"><h3>Vestibular pathway</h3><ul><li>Vestibular system → NTS via <b>CN VIII</b>.</li><li>Motion sickness / vestibular nausea.</li><li>Receptors: <b>H1</b> and <b>M1</b>.</li></ul></section>
+<section class="brain-card"><h3>Area postrema (CTZ)</h3><ul><li>Adjacent to NTS; floor of 4th ventricle.</li><li>Outside BBB → detects circulating emetogens.</li><li>Receptors: <b>D2</b> and <b>NK1</b>.</li></ul></section></div>
+<h2>02 · Drugs at a glance</h2><div class="brain-grid">
+<section class="brain-card drug-card"><div class="drug-head"><h3>Ondansetron</h3><span class="drug-class">5-HT3 antagonist</span></div><ul><li><b>Blocks:</b> 5-HT3 on vagal afferents.</li><li><b>Treats:</b> chemotherapy-induced, postoperative vomiting.</li><li><b>ADRs:</b> constipation, headache, dizziness.</li><li><b>Serious:</b> QT prolongation / torsades; rare serotonin syndrome (especially with serotonergic drugs).</li></ul></section>
+<section class="brain-card drug-card"><div class="drug-head"><h3>Metoclopramide</h3><span class="drug-class">D2 antagonist</span></div><ul><li><b>Blocks:</b> D2 receptors in area postrema (CTZ).</li><li><b>Also:</b> 5-HT4 agonist → prokinetic.</li><li><b>Treats:</b> nausea/vomiting; diabetic & postsurgical gastroparesis.</li><li><b>GI action:</b> ↑ oesophageal peristalsis, ↑ LES tone, ↑ gastric emptying.</li><li><b>Avoid:</b> mechanical bowel obstruction.</li></ul></section>
+<section class="brain-card drug-card"><div class="drug-head"><h3>H1 blockers</h3><span class="drug-class">1st-generation H1 antagonists</span></div><ul><li><b>Examples:</b> diphenhydramine, meclizine.</li><li><b>Act on:</b> vestibular H1 receptors.</li><li><b>Treat:</b> motion sickness / vestibular nausea.</li><li><b>ADRs:</b> sedation, anticholinergic effects.</li></ul></section>
+<section class="brain-card drug-card"><div class="drug-head"><h3>Scopolamine</h3><span class="drug-class">M1 muscarinic antagonist</span></div><ul><li><b>Blocks:</b> central muscarinic (M1) signalling.</li><li><b>Prevents:</b> motion sickness.</li><li><b>ADRs:</b> dry mouth, blurred vision, urinary retention, drowsiness.</li></ul></section>
+<section class="brain-card drug-card"><div class="drug-head"><h3>Aprepitant</h3><span class="drug-class">NK1 antagonist</span></div><ul><li><b>Blocks:</b> substance P at NK1 receptors.</li><li><b>Site:</b> central emetic pathway / area postrema.</li><li><b>Prevents:</b> chemotherapy-induced vomiting.</li><li><b>Mnemonic:</b> “A preppy aunt” → aprepitant.</li></ul></section></div>
+<h2>03 · Metoclopramide: important adverse effects</h2><div class="brain-grid">
+<section class="brain-card"><h3>Neurological</h3><ul><li>Drowsiness; depression / mood changes.</li><li><b>EPS:</b> acute dystonia, akathisia, parkinsonism.</li><li><b>Tardive dyskinesia:</b> chronic use; may be irreversible.</li><li><b>NMS:</b> fever, rigidity, altered mental status, autonomic instability (rare).</li></ul></section>
+<section class="brain-card"><h3>Endocrine & other</h3><ul><li><b>↑ Prolactin:</b> galactorrhoea, amenorrhoea, gynaecomastia, ↓ libido.</li><li><b>GI:</b> diarrhoea.</li><li><b>Cardiac:</b> QT prolongation / torsades (rare).</li></ul></section></div>
+<div class="brain-recall"><b>Fast recall</b><span>Chemo / post-op → Ondansetron</span><span>Gastroparesis → Metoclopramide</span><span>Motion sickness → H1 blocker / Scopolamine</span><span>Chemo prevention (substance P) → Aprepitant</span></div>
+<div class="brain-note"><b>Corrections:</b> vestibular nerve = CN VIII (not CN III); scopolamine = muscarinic antagonist (not agonist); metoclopramide increases LES tone (not decreases it). H1 drugs used for motion sickness are antagonists.</div>
 </article>
  <section class="empty-state" id="emptyState" hidden><div class="empty-icon">✧</div><h2 id="emptyTitle">Your Microbiology room is ready</h2><p id="emptyText">No sketches have been added yet. Send me a selected Sketchy topic and I’ll build its concise notes and visual clue map here.</p></section>
  <footer>Selective Sketchy Notes · Only sketches and material you provide will be added.</footer>
@@ -237,7 +158,7 @@ themeButton.addEventListener('click',()=>{theme=themes[(themes.indexOf(theme)+1)
 const topics={pharma:[{id:'adh',name:'ADH, DDAVP & receptor antagonists'},{id:'insulin',name:'Diabetes: Insulin & incretin drugs'},{id:'other',name:'Other antidiabetic drugs'},{id:'antiemetics',name:'Antiemetic agents'}],micro:[]};
 let subject='pharma';let activeTopic='adh';
 const pharmaTab=document.getElementById('pharmaTab'),microTab=document.getElementById('microTab'),topicList=document.getElementById('topicList'),sideEmpty=document.getElementById('sideEmpty'),search=document.getElementById('search');
-function renderSubject(next){subject=next;const pharma=subject==='pharma';pharmaTab.classList.toggle('active',pharma);microTab.classList.toggle('active',!pharma);pharmaTab.setAttribute('aria-pressed',String(pharma));microTab.setAttribute('aria-pressed',String(!pharma));document.getElementById('sideTitle').textContent=pharma?'Pharmacology':'Microbiology';document.getElementById('sideSub').textContent=pharma?'Selected Sketchy notes':'Selected Sketchy notes';document.getElementById('eyebrow').textContent='Selective Sketchy Notes · '+(pharma?'Pharmacology':'Microbiology');document.getElementById('topicCount').textContent=String(topics[subject].length).padStart(2,'0');document.getElementById('meterFill').style.width=topics[subject].length?'100%':'0%';topicList.innerHTML='';topics[subject].forEach((t,i)=>{const b=document.createElement('button');b.className='topic'+(t.id===activeTopic?' active':'');b.type='button';b.dataset.id=t.id;b.innerHTML='<span class="topic-num">'+String(i+1).padStart(2,'0')+'</span><span></span>';b.lastElementChild.textContent=t.name;topicList.appendChild(b)});topicList.hidden=!topics[subject].length;sideEmpty.hidden=!!topics[subject].length;document.getElementById('article').hidden=!pharma||activeTopic!=='adh';document.getElementById('insulinArticle').hidden=!pharma||activeTopic!=='insulin';document.getElementById('otherDrugsArticle').hidden=!pharma||activeTopic!=='other';document.getElementById('antiemeticArticle').hidden=!pharma||activeTopic!=='antiemetics';document.getElementById('emptyState').hidden=pharma;document.getElementById('pageTitle').textContent=pharma?(activeTopic==='adh'?'ADH, DDAVP & ADH Receptor Antagonists':activeTopic==='insulin'?'Diabetes: Insulin & Incretin Drugs':activeTopic==='other'?'Other Antidiabetic Drugs':'Antiemetic Agents'):'Microbiology';document.getElementById('pageIntro').textContent=pharma?(activeTopic==='adh'?'Compact scene-to-concept pointers. Short facts, clear mechanisms and exam-focused clinical associations.':activeTopic==='insulin'?'Insulin, insulin preparations and incretin-related diabetes drug classes, with mechanisms, uses, adverse effects and scene clues.':activeTopic==='other'?'Metformin, glitazones, pramlintide, alpha-glucosidase inhibitors and SGLT2 inhibitors: mechanisms, uses, adverse effects and scene clues.':'Antiemetic pathways, receptor targets, clinical uses, adverse effects and a scene-by-scene clue map.'):'A dedicated space for the selected Microbiology sketches you provide. No topics have been added yet.';document.getElementById('metaChips').innerHTML=pharma?'<span class="chip ready">Sketch '+(activeTopic==='adh'?'01':activeTopic==='insulin'?'02':activeTopic==='other'?'03':'04')+' · '+(activeTopic==='adh'?'Antidiuretic hormone':activeTopic==='insulin'?'Diabetes drugs':activeTopic==='other'?'Other antidiabetic drugs':'Antiemetics')+'</span><span class="chip">'+(activeTopic==='adh'?'Renal / Endocrine':activeTopic==='insulin'?'Endocrine':'Endocrine / Renal / GI')+'</span>':'<span class="chip">No sketches added</span>';document.getElementById('emptyTitle').textContent=pharma?'Your Pharmacology room is ready':'Your Microbiology room is ready';document.getElementById('emptyText').textContent='No sketches have been added yet. Send me a selected Sketchy topic and I’ll build its concise notes and visual clue map here.';search.value='';search.placeholder='Find a sketch or topic…'}
+function renderSubject(next){subject=next;const pharma=subject==='pharma';pharmaTab.classList.toggle('active',pharma);microTab.classList.toggle('active',!pharma);pharmaTab.setAttribute('aria-pressed',String(pharma));microTab.setAttribute('aria-pressed',String(!pharma));document.getElementById('sideTitle').textContent=pharma?'Pharmacology':'Microbiology';document.getElementById('sideSub').textContent=pharma?'Selected Sketchy notes':'Selected Sketchy notes';document.getElementById('eyebrow').textContent='Selective Sketchy Notes · '+(pharma?'Pharmacology':'Microbiology');document.getElementById('topicCount').textContent=String(topics[subject].length).padStart(2,'0');document.getElementById('meterFill').style.width=topics[subject].length?'100%':'0%';topicList.innerHTML='';topics[subject].forEach((t,i)=>{const b=document.createElement('button');b.className='topic'+(t.id===activeTopic?' active':'');b.type='button';b.dataset.id=t.id;b.innerHTML='<span class="topic-num">'+String(i+1).padStart(2,'0')+'</span><span></span>';b.lastElementChild.textContent=t.name;topicList.appendChild(b)});topicList.hidden=!topics[subject].length;sideEmpty.hidden=!!topics[subject].length;document.getElementById('article').hidden=!pharma||activeTopic!=='adh';document.getElementById('insulinArticle').hidden=!pharma||activeTopic!=='insulin';document.getElementById('otherDrugsArticle').hidden=!pharma||activeTopic!=='other';document.getElementById('antiemeticArticle').hidden=!pharma||activeTopic!=='antiemetics';document.getElementById('emptyState').hidden=pharma;document.getElementById('pageTitle').textContent=pharma?(activeTopic==='adh'?'ADH, DDAVP & ADH Receptor Antagonists':activeTopic==='insulin'?'Diabetes: Insulin & Incretin Drugs':activeTopic==='other'?'Other Antidiabetic Drugs':'Antiemetic Agents'):'Microbiology';document.getElementById('pageIntro').textContent=pharma?(activeTopic==='adh'?'Compact scene-to-concept pointers. Short facts, clear mechanisms and exam-focused clinical associations.':activeTopic==='insulin'?'Insulin, insulin preparations and incretin-related diabetes drug classes, with mechanisms, uses, adverse effects and scene clues.':activeTopic==='other'?'Metformin, glitazones, pramlintide, alpha-glucosidase inhibitors and SGLT2 inhibitors: mechanisms, uses, adverse effects and scene clues.':'Compact brain-chart notes: pathways, drug targets, what each treats and key adverse effects.'):'A dedicated space for the selected Microbiology sketches you provide. No topics have been added yet.';document.getElementById('metaChips').innerHTML=pharma?'<span class="chip ready">Sketch '+(activeTopic==='adh'?'01':activeTopic==='insulin'?'02':activeTopic==='other'?'03':'04')+' · '+(activeTopic==='adh'?'Antidiuretic hormone':activeTopic==='insulin'?'Diabetes drugs':activeTopic==='other'?'Other antidiabetic drugs':'Antiemetics')+'</span><span class="chip">'+(activeTopic==='adh'?'Renal / Endocrine':activeTopic==='insulin'?'Endocrine':'Endocrine / Renal / GI')+'</span>':'<span class="chip">No sketches added</span>';document.getElementById('emptyTitle').textContent=pharma?'Your Pharmacology room is ready':'Your Microbiology room is ready';document.getElementById('emptyText').textContent='No sketches have been added yet. Send me a selected Sketchy topic and I’ll build its concise notes and visual clue map here.';search.value='';search.placeholder='Find a sketch or topic…'}
 pharmaTab.addEventListener('click',()=>{activeTopic='adh';renderSubject('pharma')});microTab.addEventListener('click',()=>renderSubject('micro'));topicList.addEventListener('click',e=>{const b=e.target.closest('.topic');if(!b)return;activeTopic=b.dataset.id;renderSubject(subject);drawer(false)});
 search.addEventListener('input',()=>{const q=search.value.toLowerCase();topicList.querySelectorAll('.topic').forEach(el=>el.hidden=!el.textContent.toLowerCase().includes(q))});
 renderSubject('pharma');
