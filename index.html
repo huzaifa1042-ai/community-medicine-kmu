@@ -513,6 +513,9 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
 }
 
 
+:root[data-theme=glass] body::before,:root[data-theme=glass] body::after{
+ inset:0;width:auto;height:auto;min-width:0;min-height:0;border-radius:0
+}
 /* Aurora Glass — slow, layered light with translucent glass surfaces */
 :root[data-theme=glass] body{
  background:linear-gradient(125deg,#07111f,#14213d,#123b45,#241b43,#0b1d2d);
