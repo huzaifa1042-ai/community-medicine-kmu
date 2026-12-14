@@ -1176,7 +1176,7 @@ document.addEventListener("keydown",event=>{
   return;
  }
  if(event.shiftKey)return;
- const shortcutButtons={f:"full",h:"highlightToggle",p:"penToggle",e:"eraserToggle",t:"theme"};
+ const shortcutButtons={f:"fullscreenToggle",h:"highlightToggle",p:"penToggle",e:"eraserToggle",t:"theme"};
  if(shortcutButtons[shortcut]){runShortcut(shortcutButtons[shortcut]);return;}
  let direction=0;
  if(event.key==="ArrowRight"||event.key==="PageDown")direction=1;
