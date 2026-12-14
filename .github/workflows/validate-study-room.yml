@@ -5,14 +5,18 @@ on:
     paths:
       - "index.html"
       - "gynecology/**"
+      - "sketchy-room/**"
       - "study/**"
+      - "scripts/**"
       - ".github/workflows/validate-study-room.yml"
   pull_request:
     branches: [main]
     paths:
       - "index.html"
       - "gynecology/**"
+      - "sketchy-room/**"
       - "study/**"
+      - "scripts/**"
       - ".github/workflows/validate-study-room.yml"
 
 jobs:
@@ -28,7 +32,7 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const cp = require('child_process');
-          const pages = ['index.html', 'gynecology/index.html', 'study/index.html'];
+          const pages = ['index.html', 'gynecology/index.html', 'sketchy-room/index.html', 'study/index.html'];
           for (const page of pages) {
             const html = fs.readFileSync(page, 'utf8');
             const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
