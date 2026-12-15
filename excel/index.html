@@ -1,0 +1,1463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f4ee">
+<title>Excel · Environment &amp; Water Study Room</title>
+<style>
+:root{color-scheme:light;--bg:#f5f4ee;--paper:#fffefa;--ink:#202a25;--muted:#78827b;--line:#e6e8df;--green:#315d49;--soft:#e8f0e9;--gold:#b68b4a;--shadow:0 12px 35px rgba(30,45,35,.06)}
+[data-theme=dark]{color-scheme:dark;--bg:#151b18;--paper:#1e2722;--ink:#edf1eb;--muted:#a3afa6;--line:#344139;--green:#a6c7ae;--soft:#293a30;--gold:#d6b478;--shadow:none}
+[data-theme=neon]{color-scheme:dark;--bg:#070812;--paper:#101326;--ink:#f1efff;--muted:#a6a5c7;--line:#29284b;--green:#56e7ff;--soft:#1a1b3a;--gold:#ffd66b;--shadow:0 14px 42px rgba(0,0,0,.42)}
+[data-theme=neon] .top,[data-theme=neon] .side{background:#0b0d1b;border-color:#29284b}
+[data-theme=neon] .paper,[data-theme=neon] .visual-aid,[data-theme=neon] .memory-card,[data-theme=neon] .viz-step,[data-theme=neon] .compare-panel{background:linear-gradient(145deg,#12162b,#17142b);border-color:#38345f;box-shadow:0 0 18px rgba(86,231,255,.07)}
+[data-theme=neon] .btn:hover,[data-theme=neon] .tool-btn:hover,[data-theme=neon] .item.active{box-shadow:0 0 0 1px rgba(86,231,255,.45),0 0 18px rgba(86,231,255,.12)}
+[data-theme=neon] .visual-aid>figcaption strong,[data-theme=neon] .viz-no,[data-theme=neon] .memory-kicker{color:#c78bff}
+[data-theme=neon] .home-btn{color:#56e7ff}
+[data-theme=neon] .bar,[data-theme=neon] .side-progress span{background:linear-gradient(90deg,#56e7ff,#b56cff,#ffd66b)}
+*{box-sizing:border-box}button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
+.app{min-height:100vh;display:block}
+.side{position:fixed;z-index:30;inset:0 auto 0 0;width:min(360px,92vw);height:100vh;min-height:100vh;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-right:1px solid var(--line);padding:24px 17px;transform:translateX(-105%);transition:transform .24s ease;box-shadow:var(--shadow)}
+.side.open{transform:translateX(0)}
+.drawer-backdrop{position:fixed;z-index:20;inset:0;background:rgba(8,14,10,.42);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+.drawer-backdrop.open{opacity:1;visibility:visible}
+body.drawer-open{overflow:hidden}
+.brand{font:600 22px Georgia,serif;margin:0 0 3px}.muted{color:var(--muted)}.small{font-size:12px}
+.side-head{position:sticky;top:-24px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 0 14px;background:var(--paper)}
+.side-close{width:34px;height:34px;flex:0 0 34px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
+.side-close:hover{background:var(--soft);color:var(--green)}
+.side-overview{padding:12px 13px;margin:3px 0 14px;border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--soft) 36%,var(--paper))}
+.side-progress-line{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted)}
+.side-progress-line strong{color:var(--green);font-variant-numeric:tabular-nums}
+.side-progress{height:5px;margin-top:8px;border-radius:99px;overflow:hidden;background:var(--line)}
+.side-progress span{display:block;height:100%;width:0;background:var(--green);border-radius:inherit;transition:width .2s ease}
+.tree-search{display:flex;align-items:center;gap:8px;padding:0 10px;height:42px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--muted)}
+.tree-search:focus-within{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 12%,transparent)}
+.tree-search-icon{font-size:20px;line-height:1}
+.tree-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:12px}
+.tree-search input::placeholder{color:var(--muted)}
+.tree-search kbd{white-space:nowrap;border:1px solid var(--line);border-radius:5px;padding:2px 5px;font:10px system-ui,sans-serif;color:var(--muted)}
+.tree-search-status{min-height:18px;margin:7px 3px 3px;font-size:10px;color:var(--muted)}
+.tree{margin-top:4px;padding-bottom:10px}
+.block-group{margin:8px 0}
+.block-group>summary,.chapter-group>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;padding:9px 9px;border-radius:9px;user-select:none}
+summary::-webkit-details-marker{display:none}
+.block-group>summary:hover,.chapter-group>summary:hover{background:var(--soft)}
+.block-group>summary:focus-visible,.chapter-group>summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.tree-chevron{width:7px;height:7px;flex:0 0 7px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(-45deg);transition:transform .16s ease;margin:0 3px 0 1px}
+details[open]>summary .tree-chevron{transform:rotate(45deg)}
+.block-group>summary{background:var(--soft);color:var(--green)}
+.tree-block-name{font-size:11px;font-weight:850;letter-spacing:.13em}
+.tree-block-count{margin-left:auto;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:0}
+.chapter-group{position:relative;margin:5px 0 0 14px;padding-left:9px}
+.chapter-group:before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px solid var(--line)}
+.chapter-group>summary{position:relative;margin-left:0;padding:8px 7px}
+.chapter-group>summary:before{content:"";position:absolute;left:-9px;top:50%;width:9px;border-top:1px solid var(--line)}
+.tree-section-number{display:grid;place-items:center;width:23px;height:23px;flex:0 0 23px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--muted);font-size:10px;font-weight:750;font-variant-numeric:tabular-nums}
+.chapter-group[open]>summary .tree-section-number,.chapter-group>summary:focus-visible .tree-section-number{border-color:color-mix(in srgb,var(--green) 35%,var(--line));color:var(--green)}
+.tree-section-main{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.tree-section-name{font-size:11.5px;line-height:1.35;font-weight:680;color:var(--ink)}
+.tree-section-meta{font-size:9.5px;color:var(--muted);line-height:1.2}
+.tree-section-meter{height:3px;margin-top:2px;background:var(--line);border-radius:9px;overflow:hidden}
+.tree-section-meter span{display:block;height:100%;background:var(--green);border-radius:9px}
+.tree-section-count{flex:0 0 auto;color:var(--muted);font-size:9px;font-variant-numeric:tabular-nums}
+.lesson-list{position:relative;margin:3px 0 7px 18px;padding:3px 0 5px 13px;border-left:1px solid var(--line)}
+.item{position:relative;display:flex;align-items:flex-start;gap:8px;width:100%;border:0;text-align:left;padding:7px 8px;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:11px;line-height:1.4;cursor:pointer}
+.item:before{content:"";position:absolute;left:-14px;top:15px;width:13px;border-top:1px solid var(--line)}
+.item:hover{background:var(--soft);color:var(--green)}
+.item.active{background:var(--soft);color:var(--green);font-weight:700;box-shadow:inset 2px 0 0 var(--green)}
+.item:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.tree-item-index{flex:0 0 17px;padding-top:1px;color:var(--muted);font-size:9px;font-variant-numeric:tabular-nums}
+.tree-item-title{flex:1;min-width:0}
+.item.done .tree-item-index{color:var(--green);font-weight:850}
+.item.active .tree-item-index{color:var(--green)}
+.side-note{margin:14px 5px 0;padding-top:12px;border-top:1px solid var(--line);font-size:10px;line-height:1.5}
+.tree-empty{margin:12px 5px;padding:13px 11px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:11px;line-height:1.5;text-align:center}
+.main{min-width:0}.top{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;gap:16px}
+.top-left{display:flex;align-items:center;gap:14px;min-width:0}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
+.fullscreen-btn{white-space:nowrap}
+.fullscreen-status{max-width:180px;font-size:10px;line-height:1.25;text-align:right}
+:fullscreen{background:var(--bg);overflow:auto}
+:fullscreen body{min-height:100vh}
+:fullscreen .app{min-height:100vh}
+.menu-btn{width:42px;height:42px;display:grid;place-items:center;font-size:21px;line-height:1;padding:0;border-radius:11px}
+.top-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 13px;border-radius:10px;cursor:pointer;font:inherit;font-size:13px}.btn:disabled{opacity:.35;cursor:not-allowed}.btn.primary{background:var(--green);border-color:var(--green);color:#fff}.btn.subtle{background:var(--soft);border-color:transparent;color:var(--green)}
+.wrap{width:min(900px,calc(100% - 42px));margin:46px auto 70px}.eyebrow{color:var(--green);font-size:11px;letter-spacing:.15em;font-weight:800;text-transform:uppercase}
+h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color:var(--muted);margin:0 0 24px;max-width:760px}
+.meta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:12px;margin-bottom:18px}.paper{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,40px);min-height:310px;box-shadow:var(--shadow)}
+/* Reading typography: clear hierarchy from lesson title to section and subsection */
+.paper{font-size:15px;line-height:1.75;letter-spacing:.005em}
+.paper h2{position:relative;font:600 clamp(21px,2.5vw,24px)/1.25 Georgia,serif;color:var(--ink);margin:30px 0 14px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.paper h2:first-child{margin-top:0}
+.paper h2:after{content:"";position:absolute;left:0;bottom:-1px;width:48px;height:2px;background:var(--green);border-radius:3px}
+.paper h3{font:650 17px/1.35 system-ui,sans-serif;color:var(--green);margin:23px 0 8px}
+.paper h4{font:650 14px/1.4 system-ui,sans-serif;color:var(--muted);letter-spacing:.045em;text-transform:uppercase;margin:18px 0 6px}
+.paper p{font-size:15px;line-height:1.78;margin:11px 0;color:var(--ink)}
+.paper ul,.paper ol{padding-left:24px;margin:11px 0 17px}
+.paper li{font-size:14.5px;line-height:1.72;padding-left:3px;margin:5px 0}
+.paper li::marker{color:var(--green);font-weight:700}
+.paper ul ul,.paper ol ol,.paper ul ol,.paper ol ul{margin:5px 0 8px;padding-left:21px}
+.paper ul ul li,.paper ol ul li{font-size:14px;color:var(--muted);margin:3px 0}
+.paper ul ul li::marker{color:var(--gold)}
+.paper strong{color:var(--green);font-weight:650}
+.paper table{width:100%;border-collapse:separate;border-spacing:0;display:block;overflow:auto;font-size:13px;line-height:1.55;margin:17px 0 20px;border:1px solid var(--line);border-radius:11px}
+.paper td,.paper th{padding:10px 12px;border:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top;min-width:115px}
+.paper tr:last-child td{border-bottom:0}
+.paper td:last-child,.paper th:last-child{border-right:0}
+.paper th{background:var(--soft);color:var(--green);font-size:11px;letter-spacing:.045em;text-transform:uppercase;font-weight:750}
+.paper tr:nth-child(even) td{background:color-mix(in srgb,var(--soft) 28%,var(--paper))}
+.call{background:var(--soft);border:1px solid color-mix(in srgb,var(--green) 15%,var(--line));border-left:3px solid var(--green);padding:13px 16px;margin:19px 0;border-radius:0 10px 10px 0;font-size:14px;line-height:1.7}
+.call strong{color:var(--green)}
+.tag{display:inline-block;font-size:10px;line-height:1.5;border-radius:20px;background:var(--soft);padding:2px 8px;color:var(--green);margin:2px 3px 2px 0;white-space:nowrap}
+.intro{font-size:15px;line-height:1.65}
+.meta{font-size:11px;letter-spacing:.015em}
+.paper li{margin:8px 0}
+.paper p{max-width:78ch}
+.paper .fact-break{display:block;margin-top:3px}
+.paper td .fact-break,.paper th .fact-break{margin-top:2px}
+.paper.mcq-review{font-size:14px}
+.paper.mcq-review ol{columns:2;column-gap:32px;padding-left:27px}
+.paper.mcq-review ol>li{break-inside:avoid;padding:8px 9px 9px 3px;margin:0 0 6px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.62}
+.paper.mcq-review ol>li::marker{font-size:12px;color:var(--green);font-weight:850}
+.paper.mcq-review .tag{font-size:9.5px}
+@media(max-width:760px){.paper.mcq-review ol{columns:1;column-gap:0}.paper.mcq-review ol>li{font-size:13.5px;padding:8px 4px 9px 2px}.paper{padding:21px 18px;font-size:14.5px}.paper h2{font-size:21px;margin-top:25px}.paper h3{font-size:16px;margin-top:20px}.paper p{font-size:14.5px}.paper li{font-size:14px}.paper td,.paper th{padding:9px 10px}.intro{font-size:14px}}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}.progress{height:4px;background:var(--line);margin-top:12px;border-radius:9px;overflow:hidden}.bar{height:100%;background:var(--green);width:0;transition:width .2s}
+.progress-text{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:7px}.complete-row{display:flex;justify-content:flex-end;margin-top:14px}
+@media(max-width:520px){.top-actions{gap:5px}.fullscreen-status{display:none}.study-tools{gap:3px;padding:3px}.tool-btn{width:28px;height:28px}.edit-tools-toggle,.fullscreen-btn{width:30px;height:30px}.theme-btn{padding:5px 7px;font-size:10px}}
+@media(max-width:760px){.top{padding:0 16px}.wrap{margin:29px auto 45px}.nav .btn{padding:8px 10px}.side{padding:19px 15px}.tree{margin-top:17px}.lesson-list{max-height:55vh;overflow:auto}} 
+
+/* Study tools */
+.annotation-tools{position:relative;display:flex;align-items:center}
+.study-tools{display:flex;align-items:center;gap:5px;padding:4px;border:1px solid var(--line);border-radius:11px;background:var(--paper);box-shadow:var(--shadow)}
+.study-tools[hidden]{display:none!important}
+.edit-tools-toggle{width:32px;height:32px;display:grid;place-items:center;padding:0;font-size:16px;border-radius:9px}
+.tool-btn{width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.tool-btn svg{width:16px;height:16px;display:block}
+.tool-btn:hover{background:var(--soft);border-color:var(--line);color:var(--green)}
+.tool-btn.active{background:var(--soft);border-color:color-mix(in srgb,var(--green) 35%,var(--line));color:var(--green);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--green) 8%,transparent)}
+.fullscreen-btn{width:32px;height:32px;display:grid;place-items:center;padding:0;border-radius:9px;font-size:16px;line-height:1}
+.theme-btn{padding:6px 9px;border-radius:9px;font-size:11px}
+.tool-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;border-radius:10px;font:600 12px system-ui,sans-serif;cursor:pointer;transition:background .16s,border-color .16s}
+.tool-btn:hover{background:var(--soft);border-color:color-mix(in srgb,var(--green) 30%,var(--line))}
+.tool-btn.active{background:var(--soft);border-color:var(--green);color:var(--green);box-shadow:0 0 0 2px color-mix(in srgb,var(--green) 10%,transparent)}
+.tool-panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin:0 0 14px;box-shadow:var(--shadow)}
+.tool-panel[hidden],[hidden]{display:none!important}
+.tool-caption{color:var(--muted);font-size:11px;margin:0 0 8px}
+.palette-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.palette-label{font-size:11px;color:var(--muted);margin-right:3px}
+.swatch{width:25px;height:25px;border-radius:50%;border:2px solid var(--line);cursor:pointer;position:relative}
+.swatch[aria-pressed="true"]{outline:2px solid var(--green);outline-offset:2px}
+.swatch[data-highlight="sun"]{background:#f0d98a}.swatch[data-highlight="sage"]{background:#a9cbb7}.swatch[data-highlight="rose"]{background:#e9b7bd}.swatch[data-highlight="lilac"]{background:#c9bce8}
+.swatch[data-pen="ink"]{background:#315d49}.swatch[data-pen="blue"]{background:#477cb8}.swatch[data-pen="berry"]{background:#a85d73}.swatch[data-pen="charcoal"]{background:#4a514d}
+.pen-options{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.pen-options label{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.pen-options input[type="range"]{width:95px;accent-color:var(--green)}
+.pen-action{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 9px;font-size:11px;cursor:pointer}
+.paper-stage{position:relative}
+.pen-canvas{position:absolute;z-index:5;top:0;left:0;display:block;pointer-events:none;touch-action:none}
+.pen-canvas.drawing{pointer-events:auto;cursor:crosshair}
+.pen-canvas.erasing{pointer-events:auto;cursor:cell}
+.pen-action.danger{border-color:color-mix(in srgb,#b65b5b 35%,var(--line));color:#a34444;background:color-mix(in srgb,#b65b5b 8%,var(--paper))}
+.pen-action.danger:hover{background:color-mix(in srgb,#b65b5b 15%,var(--paper))}
+.reader-highlight{border-radius:2px;padding:0 .025em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hl-sun{background:linear-gradient(transparent 53%,rgba(240,217,138,.50) 53%);border-bottom:1px solid rgba(184,143,54,.64)}
+.hl-sage{background:linear-gradient(transparent 53%,rgba(169,203,183,.52) 53%);border-bottom:1px solid rgba(74,133,97,.56)}
+.hl-rose{background:linear-gradient(transparent 53%,rgba(233,183,189,.50) 53%);border-bottom:1px solid rgba(180,103,116,.56)}
+.hl-lilac{background:linear-gradient(transparent 53%,rgba(201,188,232,.56) 53%);border-bottom:1px solid rgba(132,108,183,.58)}
+.selection-menu{position:fixed;z-index:120;width:min(285px,calc(100vw - 20px));padding:7px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.18);color:var(--ink)}
+.selection-menu-preview{padding:7px 9px 8px;color:var(--muted);font-size:11px;line-height:1.45;border-bottom:1px solid var(--line);margin-bottom:5px;overflow-wrap:anywhere}
+.selection-menu button{display:flex;align-items:center;gap:9px;width:100%;padding:10px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:600 12px system-ui,sans-serif;text-align:left;cursor:pointer}
+.selection-menu button span:last-child{margin-left:auto;color:var(--muted)}
+.selection-menu button:hover,.selection-menu button:focus-visible{outline:none;background:var(--soft);color:var(--green)}
+#storageStatus{margin:4px 0 10px}
+@media(max-width:600px){.tool-panel{padding:10px}.pen-options{gap:9px}.paper-stage .paper{min-height:280px}}
+
+@media(prefers-reduced-motion:reduce){.side,.drawer-backdrop,.side-progress span,.tree-chevron{transition:none}}
+
+/* Small, source-grounded visual aids for Block L */
+.visual-aid{margin:18px 0 22px;padding:14px 15px 12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--soft) 20%,var(--paper))}
+.visual-aid>figcaption{margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.5;letter-spacing:.04em}
+.visual-aid>figcaption strong{color:var(--green);font-size:12px;letter-spacing:0}
+.viz-flow{display:grid;gap:9px}
+.viz-flow.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.viz-flow.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.viz-step{position:relative;min-width:0;padding:12px 10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--paper);text-align:center}
+.viz-step:not(:last-child):after{content:"→";position:absolute;z-index:2;right:-11px;top:44%;color:var(--green);font-size:17px;font-weight:800}
+.viz-no{display:block;margin-bottom:4px;color:var(--gold);font-size:9px;letter-spacing:.08em;font-weight:850}
+.viz-step>strong{display:block;color:var(--green);font-size:12px;line-height:1.35}
+.viz-step small{display:block;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.45}
+.viz-note{margin:10px 1px 0!important;max-width:none!important;color:var(--muted);font-size:10.5px!important;line-height:1.55!important}
+.viz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.viz-chip{display:inline-flex;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font-size:10px;line-height:1.35}
+.well-svg,.pyramid-svg{display:block;width:100%;height:auto;max-height:300px}
+.waste-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.waste-card{display:flex;min-width:0;min-height:135px;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:11px 8px;border:1px solid var(--line);border-radius:10px;background:var(--paper);text-align:center}
+.waste-card strong{font-size:11px;line-height:1.35;color:var(--ink)}
+.waste-card small{font-size:9.5px;line-height:1.45;color:var(--muted)}
+.waste-bag{position:relative;display:block;width:34px;height:37px;border:2px solid currentColor;border-radius:4px 4px 8px 8px;background:var(--bag);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.waste-bag:before{content:"";position:absolute;left:7px;right:7px;top:-3px;border-top:2px solid currentColor}
+.waste-bag.yellow{--bag:#f3d66c;color:#a88415;background:var(--bag)}
+.waste-bag.red{--bag:#d96767;color:#a63f3f;background:var(--bag)}
+.waste-bag.mixed{--bag:#8a9295;color:#586169;background:linear-gradient(90deg,#2d3337 0 50%,#7f9fc4 50%)}
+.waste-box{display:block;width:34px;height:34px;border:2px solid #9d7c20;border-radius:5px;background:repeating-linear-gradient(135deg,#f3d66c 0 5px,#f9e8a4 5px 10px)}
+.visit-timeline{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.visit-timeline:before{content:"";position:absolute;left:10%;right:10%;top:16px;border-top:2px solid var(--line)}
+.visit-point{position:relative;display:flex;min-width:0;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.visit-point b{z-index:1;display:grid;place-items:center;width:33px;height:33px;border:2px solid var(--green);border-radius:50%;background:var(--paper);color:var(--green);font-size:10px}
+.visit-point strong{font-size:11px;color:var(--ink)}
+.visit-point small{font-size:9.5px;color:var(--muted);line-height:1.4}
+.danger-strip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:11px}
+.danger-strip strong{width:100%;font-size:11px;color:var(--green)}
+.danger-strip span{padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--paper);font-size:10px;color:var(--ink)}
+.threshold-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.threshold-card{display:flex;min-height:95px;flex-direction:column;justify-content:space-between;gap:5px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.threshold-card small{color:var(--muted);font-size:9.5px;line-height:1.4}
+.threshold-card strong{color:var(--green);font-size:15px;line-height:1.2}
+.threshold-card em{color:var(--muted);font-size:10px;font-style:normal}
+.control-stack{display:grid;gap:6px}
+.control-stack>div{display:grid;grid-template-columns:27px minmax(130px,.8fr) minmax(0,1.5fr);align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.control-stack b{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--soft);color:var(--green);font-size:11px}
+.control-stack strong{font-size:11px;color:var(--green)}
+.control-stack small{font-size:10px;color:var(--muted);line-height:1.4}
+.control-stack .least{border-style:dashed}
+.snake-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.snake-panel{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.snake-panel>strong{display:block;margin-bottom:6px;font-size:11px;letter-spacing:.08em}
+.snake-panel.do>strong{color:var(--green)}
+.snake-panel.avoid>strong{color:#b46e47}
+.snake-panel ol,.snake-panel ul{margin:0;padding-left:19px}
+.snake-panel li{margin:5px 0;font-size:10.5px;line-height:1.45}
+.viz-legend{display:flex;justify-content:center;gap:16px;color:var(--muted);font-size:10px}
+.viz-legend span{display:flex;align-items:center;gap:5px}
+.viz-legend i{display:inline-block;width:9px;height:9px;border-radius:2px}
+.legend-male{background:var(--green)}.legend-female{background:var(--gold)}
+@media(max-width:760px){
+ .viz-flow.four,.waste-grid,.threshold-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .viz-flow.three{grid-template-columns:1fr}
+ .viz-flow.three .viz-step:not(:last-child):after{content:"↓";right:calc(50% - 5px);top:auto;bottom:-17px}
+ .viz-flow.four .viz-step:nth-child(2):after{display:none}
+ .waste-card{min-height:125px}
+ .threshold-card{min-height:88px}
+}
+@media(max-width:520px){
+ .visual-aid{padding:12px 10px}
+ .visit-timeline{gap:4px}
+ .visit-point strong{font-size:10px}
+ .visit-point small{font-size:9px}
+ .control-stack>div{grid-template-columns:26px 1fr}
+ .control-stack small{grid-column:2}
+ .snake-grid{grid-template-columns:1fr}
+ .well-svg{min-height:130px}
+}
+
+
+/* Premium white-paper theme: a third appearance alongside Light and Dark */
+:root[data-theme=luxe]{
+ color-scheme:light;
+ --bg:#f7f7f5;--paper:#ffffff;--ink:#243044;--muted:#788293;
+ --line:#e7e2d8;--green:#1e6258;--soft:#f1f5f3;--gold:#b89560;
+ --shadow:0 16px 42px rgba(35,46,61,.075)
+}
+:root[data-theme=luxe] body{font-family:ui-sans-serif,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.82;letter-spacing:.006em}
+:root[data-theme=luxe] .top{height:68px;background:rgba(255,255,255,.96);border-bottom:1px solid #e8e0d2;box-shadow:0 3px 18px rgba(35,46,61,.035)}
+:root[data-theme=luxe] .wrap{width:min(930px,calc(100% - 42px));margin:50px auto 82px}
+:root[data-theme=luxe] h1{font:500 clamp(36px,5vw,56px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.025em;color:#1f2e42;margin:17px 0}
+:root[data-theme=luxe] .eyebrow{color:#9b7b49;font-size:11px;letter-spacing:.19em}
+:root[data-theme=luxe] .intro{max-width:790px;font-size:17px;line-height:1.75;color:#6c7786}
+:root[data-theme=luxe] .meta{font-size:12px;color:#858b96}
+:root[data-theme=luxe] .paper{padding:clamp(28px,4.5vw,48px);border-radius:22px;border-color:#e9e4dc;box-shadow:0 16px 44px rgba(38,48,64,.055);font-size:16px;line-height:1.85}
+:root[data-theme=luxe] .paper h2{font:600 clamp(23px,2.6vw,27px)/1.25 Georgia,"Times New Roman",serif;color:#26384d;margin:34px 0 16px;padding-bottom:12px;border-bottom:1px solid #e9e3d8}
+:root[data-theme=luxe] .paper h2:after{width:58px;height:2px;background:#b89560}
+:root[data-theme=luxe] .paper h3{font:650 18px/1.4 ui-sans-serif,"Segoe UI",sans-serif;color:#315c58}
+:root[data-theme=luxe] .paper p{font-size:16px;line-height:1.82}
+:root[data-theme=luxe] .paper li{font-size:15.5px;line-height:1.8;margin:9px 0}
+:root[data-theme=luxe] .paper td{font-size:14px;line-height:1.65}
+:root[data-theme=luxe] .paper th{font-size:11px;letter-spacing:.075em}
+:root[data-theme=luxe] .btn{border-color:#e5dfd4;background:#fff;color:#344258;border-radius:11px}
+:root[data-theme=luxe] .btn:hover{border-color:#cdb78f;background:#fbfaf7}
+:root[data-theme=luxe] .btn.primary{background:#1e6258;border-color:#1e6258;color:#fff}
+:root[data-theme=luxe] .btn.subtle{background:#edf3ef;color:#1e6258}
+:root[data-theme=luxe] .study-tools{background:#fff;border-color:#e7e1d6}:root[data-theme=luxe] .tool-btn{background:transparent;border-color:transparent}
+:root[data-theme=luxe] .tool-btn.active{background:#edf3ef;border-color:#a9c6bc;color:#1d6258}
+:root[data-theme=luxe] .side{background:#fff;border-right-color:#e9e3d8}
+:root[data-theme=luxe] .block-group>summary{background:#f2f5f2;color:#315e55}
+:root[data-theme=luxe] .item.active{background:#edf3ef;color:#1e6258;box-shadow:inset 2px 0 0 #b89560}
+:root[data-theme=luxe] .progress,.side-progress{background:#ebe7df}
+:root[data-theme=luxe] .bar,:root[data-theme=luxe] .side-progress span{background:#b89560}
+:root[data-theme=luxe] .visual-aid{background:linear-gradient(145deg,#fff 0%,#fbfaf7 100%);border-color:#e6dfd2;box-shadow:0 8px 24px rgba(35,46,61,.035)}
+:root[data-theme=luxe] .visual-aid>figcaption strong{color:#1e6258}
+:root[data-theme=luxe] .viz-step,:root[data-theme=luxe] .memory-card,:root[data-theme=luxe] .compare-panel{background:#fff;border-color:#e7e1d6}
+:root[data-theme=luxe] .viz-no,:root[data-theme=luxe] .memory-kicker{color:#a5824e}
+:root[data-theme=luxe] .home-btn{color:#1e6258}
+@media(max-width:760px){
+ :root[data-theme=luxe] .wrap{margin:33px auto 54px}
+ :root[data-theme=luxe] .intro{font-size:15.5px}
+ :root[data-theme=luxe] .paper{padding:24px 20px;font-size:15px}
+ :root[data-theme=luxe] .paper p{font-size:15px}
+ :root[data-theme=luxe] .paper li{font-size:14.5px}
+}
+
+/* Visual memory aids: small offline diagrams and comparison cards */
+.visual-aid{margin:19px 0 23px;padding:15px 16px 13px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--soft) 22%,var(--paper))}
+.visual-aid>figcaption{margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.5;letter-spacing:.035em}
+.visual-aid>figcaption strong{color:var(--green);font-size:12px;letter-spacing:0}
+.viz-flow{display:grid;gap:9px}
+.viz-flow.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.viz-flow.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.viz-step{position:relative;min-width:0;padding:12px 10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--paper);text-align:center}
+.viz-step:not(:last-child):after{content:"→";position:absolute;z-index:2;right:-11px;top:44%;color:var(--green);font-size:17px;font-weight:800}
+.viz-no{display:block;margin-bottom:4px;color:var(--gold);font-size:9px;letter-spacing:.08em;font-weight:850}
+.viz-step>strong{display:block;color:var(--green);font-size:12px;line-height:1.35}
+.viz-step small{display:block;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.45}
+.viz-note{margin:10px 1px 0!important;max-width:none!important;color:var(--muted);font-size:10.5px!important;line-height:1.55!important}
+.viz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.viz-chip{display:inline-flex;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font-size:10px;line-height:1.35}
+.memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.memory-grid.three-col{grid-template-columns:repeat(3,minmax(0,1fr))}
+.memory-card{display:flex;min-width:0;flex-direction:column;gap:5px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.memory-card strong{font-size:12px;color:var(--ink);line-height:1.4}
+.memory-card small{font-size:10.5px;line-height:1.5;color:var(--muted)}
+.memory-kicker{font-size:9px;letter-spacing:.09em;color:var(--gold);font-weight:850}
+.compare-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.compare-panel{min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.compare-panel>b,.compare-panel> b:first-child{display:block;color:var(--green);font-size:12px;margin-bottom:6px}
+.compare-panel small{display:block;color:var(--muted);font-size:10.5px;line-height:1.55}
+.compare-panel ul{padding-left:18px;margin:6px 0 0}
+.compare-panel li{font-size:10.5px;line-height:1.45;margin:4px 0}
+.mini-flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:8px 0}
+.mini-flow span{flex:1 1 auto;min-width:0;padding:7px 6px;border-radius:7px;background:var(--soft);color:var(--ink);font-size:9.5px;line-height:1.35;text-align:center}
+.mini-flow i{color:var(--gold);font-style:normal;font-weight:800}
+.noise-scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.noise-scale>div{display:flex;min-height:110px;flex-direction:column;gap:7px;padding:10px 8px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.noise-scale b{font-size:13px;color:var(--green)}
+.noise-scale span{font-size:10px;line-height:1.4;color:var(--muted)}
+.triage-list{display:grid;gap:6px}
+.triage-row{display:grid;grid-template-columns:68px 1fr minmax(0,1.5fr);align-items:center;gap:10px;padding:8px 11px;border-radius:8px;background:var(--paper);border:1px solid var(--line)}
+.triage-row b{font-size:10px;letter-spacing:.07em}
+.triage-row strong{font-size:11px;color:var(--ink)}
+.triage-row small{font-size:10px;color:var(--muted)}
+.triage-row.red b{color:#bd4545}.triage-row.amber b{color:#aa822d}.triage-row.green b{color:#38825c}.triage-row.black b{color:#515965}
+.stage-line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.stage-line>div{position:relative;padding:10px 8px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.stage-line b{display:grid;place-items:center;width:22px;height:22px;margin-bottom:7px;border-radius:50%;background:var(--soft);color:var(--green);font-size:10px}
+.stage-line strong{display:block;font-size:10.5px;color:var(--ink);line-height:1.4}
+.stage-line small{display:block;margin-top:5px;font-size:9.5px;color:var(--muted);line-height:1.45}
+.transition-stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.transition-stages>div{padding:9px 7px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.transition-stages b{display:grid;place-items:center;width:23px;height:23px;margin-bottom:6px;border-radius:7px;background:var(--soft);color:var(--green);font-size:10px}
+.transition-stages strong{display:block;font-size:10px;line-height:1.35;color:var(--ink)}
+.transition-stages small{display:block;margin-top:5px;font-size:9px;line-height:1.4;color:var(--muted)}
+.macro-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.macro-cards>div{display:flex;flex-direction:column;gap:7px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.macro-cards b{font-size:9px;letter-spacing:.07em;color:var(--muted)}
+.macro-cards strong{font-size:16px;color:var(--green)}
+.macro-cards small{font-size:10px;line-height:1.45;color:var(--muted)}
+.macro-bar{height:7px;border-radius:20px;background:var(--line);overflow:hidden}
+.macro-bar i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--green),var(--gold))}
+.vitamin-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.vitamin-grid>div{display:flex;flex-direction:column;gap:4px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.vitamin-grid b{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:var(--soft);color:var(--green);font-size:11px}
+.vitamin-grid strong{font-size:10px;color:var(--ink);line-height:1.35}
+.vitamin-grid small{font-size:9px;line-height:1.4;color:var(--muted)}
+.iodine-targets,.emergency-timing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.iodine-targets>div,.emergency-timing>div{display:flex;flex-direction:column;gap:5px;padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.iodine-targets span,.emergency-timing b{font-size:10px;color:var(--muted)}
+.iodine-targets b,.emergency-timing strong{font-size:14px;color:var(--green)}
+.gomez-scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.gomez-scale>div{padding:11px 8px;border:1px solid var(--line);border-radius:9px;background:var(--paper);text-align:center}
+.gomez-scale b{display:block;color:var(--gold);font-size:12px}
+.gomez-scale strong{display:block;margin-top:5px;font-size:10px;color:var(--ink)}
+.pasteur-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pasteur-grid>div{display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.pasteur-grid b{font-size:10px;color:var(--muted)}
+.pasteur-grid strong{font-size:17px;color:var(--green)}
+.pasteur-grid span{font-size:11px;color:var(--ink)}
+.delay-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.delay-flow>div{display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.delay-flow b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--green);font-size:11px}
+.delay-flow strong{font-size:11px;color:var(--ink)}
+.delay-flow small{font-size:10px;line-height:1.5;color:var(--muted)}
+.gobi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.gobi-grid>div{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.gobi-grid b{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border-radius:8px;background:var(--soft);color:var(--green);font-size:11px}
+.gobi-grid strong{font-size:10px;line-height:1.35;color:var(--ink)}
+.entitlement-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
+.entitlement-strip>div{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.entitlement-strip b{font-size:9px;letter-spacing:.07em;color:var(--muted)}
+.entitlement-strip strong{font-size:13px;color:var(--green)}
+.entitlement-strip small{font-size:9.5px;line-height:1.4;color:var(--muted)}
+.lung-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lung-grid>div{display:flex;flex-direction:column;gap:5px;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.lung-grid b{font-size:9px;letter-spacing:.08em;color:var(--gold)}
+.lung-grid strong{font-size:11px;color:var(--green)}
+.lung-grid small{font-size:10px;line-height:1.45;color:var(--muted)}
+.snake-family-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.snake-family-grid>div{padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--paper);text-align:center}
+.snake-family-grid b{display:block;font-size:9px;letter-spacing:.07em;color:var(--gold)}
+.snake-family-grid strong{display:block;margin:6px 0;font-size:11px;color:var(--ink)}
+.snake-family-grid span{display:inline-block;padding:5px 8px;border-radius:7px;background:var(--soft);font-size:10px;color:var(--green)}
+.home-btn{width:39px;height:39px;padding:0;display:grid;place-items:center;flex:0 0 39px}
+.home-btn svg{width:19px;height:19px}
+@media(max-width:760px){
+ .viz-flow.four,.waste-grid,.threshold-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .viz-flow.three{grid-template-columns:1fr}
+ .viz-flow.three .viz-step:not(:last-child):after{content:"↓";right:calc(50% - 5px);top:auto;bottom:-17px}
+ .viz-flow.four .viz-step:nth-child(2):after{display:none}
+ .noise-scale{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .noise-scale>div:last-child{grid-column:span 2}
+ .transition-stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vitamin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gobi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ .visual-aid{padding:12px 10px}
+ .memory-grid,.memory-grid.three-col,.compare-panels,.macro-cards,.iodine-targets,.emergency-timing,.gomez-scale,.pasteur-grid,.delay-flow,.entitlement-strip,.lung-grid,.snake-family-grid,.stage-line{grid-template-columns:1fr}
+ .triage-row{grid-template-columns:58px 1fr}.triage-row small{grid-column:2}
+ .gobi-grid{grid-template-columns:1fr 1fr}
+ .home-btn{width:35px;height:35px;flex-basis:35px}
+}
+
+.home-btn{width:36px;height:36px;flex:0 0 36px;display:flex;align-items:center;justify-content:center;padding:0;line-height:0}.home-btn svg{width:19px;height:19px;display:block;flex:none;margin:0}.lo-reference{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin:18px 2px 4px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--soft) 22%,var(--paper));color:var(--muted);font-size:11px;line-height:1.55}.lo-reference-label{flex:0 0 auto;color:var(--green);font-size:10px;font-weight:750;letter-spacing:.07em;text-transform:uppercase}.lo-reference #lo{min-width:0}
+
+/* Compact, always-visible annotation icons at the far right of the header. */
+.study-tools{display:flex;align-items:center;gap:3px;padding:3px;border:0;background:transparent;box-shadow:none}
+.study-tools .tool-btn{width:31px;height:31px;min-width:31px;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);font-size:0;line-height:1}
+.study-tools .tool-btn svg{width:19px;height:19px}
+.study-tools .tool-btn:hover{background:var(--soft);border-color:var(--line);color:var(--green)}
+.study-tools .tool-btn.active{background:var(--soft);border-color:color-mix(in srgb,var(--green) 35%,var(--line));color:var(--green);box-shadow:none}
+@media(max-width:520px){.study-tools{gap:1px;padding:1px}.study-tools .tool-btn{width:28px;height:28px;min-width:28px}}
+
+
+/* Aurora Glass: luminous, animated glassmorphism theme */
+:root[data-theme=glass]{
+ color-scheme:dark;
+ --bg:#08111f;--paper:rgba(18,30,49,.64);--ink:#f2f7ff;--muted:#a9bad0;
+ --line:rgba(190,218,255,.19);--green:#8ce8df;--soft:rgba(116,190,220,.13);--gold:#f4d49a;
+ --shadow:0 24px 70px rgba(0,0,0,.34)
+}
+:root[data-theme=glass] body{
+ background:linear-gradient(-45deg,#07111f,#17234b,#123c4b,#351d4b,#102d3b);
+ background-size:400% 400%;animation:aurora-drift 22s ease-in-out infinite;
+ color:var(--ink);font-family:ui-sans-serif,"Segoe UI",system-ui,sans-serif
+}
+:root[data-theme=glass] .app{position:relative;z-index:1}
+:root[data-theme=glass] body:before,:root[data-theme=glass] body:after{
+ content:"";position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(2px);
+ opacity:.58;will-change:transform
+}
+:root[data-theme=glass] body:before{
+ width:58vw;height:58vw;min-width:420px;min-height:420px;top:-23vw;left:-14vw;
+ background:radial-gradient(circle at 42% 45%,rgba(69,221,211,.45),rgba(69,221,211,0) 68%);
+ animation:aurora-orb-one 26s ease-in-out infinite alternate
+}
+:root[data-theme=glass] body:after{
+ width:62vw;height:62vw;min-width:460px;min-height:460px;right:-24vw;bottom:-32vw;
+ background:radial-gradient(circle at 50% 50%,rgba(173,105,255,.43),rgba(173,105,255,0) 68%);
+ animation:aurora-orb-two 31s ease-in-out infinite alternate
+}
+@keyframes aurora-drift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes aurora-orb-one{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(28vw,18vh,0) scale(1.18)}}
+@keyframes aurora-orb-two{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-24vw,-18vh,0) scale(1.12)}}
+:root[data-theme=glass] .top,:root[data-theme=glass] .side,:root[data-theme=glass] .paper,
+:root[data-theme=glass] .study-tools,:root[data-theme=glass] .tool-panel,
+:root[data-theme=glass] .selection-menu,:root[data-theme=glass] .visual-aid,
+:root[data-theme=glass] .viz-step,:root[data-theme=glass] .memory-card,
+:root[data-theme=glass] .compare-panel,:root[data-theme=glass] .noise-scale>div,
+:root[data-theme=glass] .stage-line>div,:root[data-theme=glass] .transition-stages>div,
+:root[data-theme=glass] .macro-cards>div,:root[data-theme=glass] .vitamin-grid>div,
+:root[data-theme=glass] .iodine-targets>div,:root[data-theme=glass] .emergency-timing>div,
+:root[data-theme=glass] .pasteur-grid>div,:root[data-theme=glass] .delay-flow>div,
+:root[data-theme=glass] .entitlement-strip>div,:root[data-theme=glass] .lung-grid>div,
+:root[data-theme=glass] .snake-family-grid>div,:root[data-theme=glass] .triage-row{
+ background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045));
+ border:1px solid rgba(220,240,255,.2);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 18px 48px rgba(0,0,0,.2);
+ -webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%)
+}
+:root[data-theme=glass] .top{background:rgba(7,16,31,.48);border-color:rgba(220,240,255,.16)}
+:root[data-theme=glass] .side{background:rgba(8,19,36,.78);border-color:rgba(220,240,255,.16)}
+:root[data-theme=glass] .side-head{background:transparent}
+:root[data-theme=glass] .paper{border-radius:25px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 30px 80px rgba(0,0,0,.3)}
+:root[data-theme=glass] h1{color:#fff;text-shadow:0 5px 28px rgba(100,220,255,.2);letter-spacing:-.025em}
+:root[data-theme=glass] .eyebrow,:root[data-theme=glass] .paper h3,:root[data-theme=glass] .paper strong,
+:root[data-theme=glass] .paper h2,:root[data-theme=glass] .viz-step>strong,
+:root[data-theme=glass] .compare-panel>b,:root[data-theme=glass] .memory-card strong{color:#a8f4e9}
+:root[data-theme=glass] .paper h2{border-color:rgba(220,240,255,.16)}
+:root[data-theme=glass] .paper h2:after{background:linear-gradient(90deg,#80f0df,#c5a6ff)}
+:root[data-theme=glass] .paper p,:root[data-theme=glass] .paper li{color:#edf4ff}
+:root[data-theme=glass] .paper th{background:rgba(115,218,216,.13);color:#b8fff4}
+:root[data-theme=glass] .paper tr:nth-child(even) td{background:rgba(255,255,255,.045)}
+:root[data-theme=glass] .paper td,:root[data-theme=glass] .paper th{border-color:rgba(220,240,255,.13)}
+:root[data-theme=glass] .btn,:root[data-theme=glass] .pen-action,:root[data-theme=glass] .tree-search{
+ background:rgba(255,255,255,.09);color:#f2f7ff;border-color:rgba(220,240,255,.2);
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)
+}
+:root[data-theme=glass] .btn:hover,:root[data-theme=glass] .tool-btn:hover{background:rgba(255,255,255,.17);border-color:rgba(168,244,233,.5)}
+:root[data-theme=glass] .btn.primary{background:linear-gradient(120deg,#187d83,#6552a5);border-color:transparent;color:#fff}
+:root[data-theme=glass] .btn.subtle,:root[data-theme=glass] .block-group>summary,
+:root[data-theme=glass] .item.active,:root[data-theme=glass] .side-overview{background:rgba(123,225,220,.13);color:#a8f4e9}
+:root[data-theme=glass] .item{color:#c0cee0}
+:root[data-theme=glass] .item.active{box-shadow:inset 3px 0 0 #9af2e5}
+:root[data-theme=glass] .tree-section-name,:root[data-theme=glass] .viz-step>strong{color:#f0f8ff}
+:root[data-theme=glass] .bar,:root[data-theme=glass] .side-progress span{background:linear-gradient(90deg,#65e8d5,#9b8cff,#f1d49c)}
+:root[data-theme=glass] .call{background:rgba(105,218,209,.1);border-color:rgba(142,232,223,.3);color:#edf8ff}
+:root[data-theme=glass] .tag,:root[data-theme=glass] .viz-chip{background:rgba(255,255,255,.1);border-color:rgba(220,240,255,.17);color:#d8fff7}
+:root[data-theme=glass] .home-btn{color:#a8f4e9}
+:root[data-theme=glass] .swatch[aria-pressed=true]{outline-color:#a8f4e9}
+:root[data-theme=glass] .progress,:root[data-theme=glass] .side-progress{background:rgba(255,255,255,.12)}
+:root[data-theme=glass] .lo-reference{background:rgba(255,255,255,.07);border-color:rgba(220,240,255,.16)}
+@media(prefers-reduced-motion:reduce){
+ :root[data-theme=glass] body,:root[data-theme=glass] body:before,:root[data-theme=glass] body:after{animation:none!important}
+}
+
+
+:root[data-theme=glass] body::before,:root[data-theme=glass] body::after{
+ inset:0;width:auto;height:auto;min-width:0;min-height:0;border-radius:0
+}
+/* Aurora Glass — slow, layered light with translucent glass surfaces */
+:root[data-theme=glass] body{
+ background:linear-gradient(125deg,#07111f,#14213d,#123b45,#241b43,#0b1d2d);
+ background-size:360% 360%;animation:glass-luxe-flow 34s ease-in-out infinite;
+ background-attachment:fixed
+}
+:root[data-theme=glass] body::before,:root[data-theme=glass] body::after{
+ content:"";position:fixed;display:block;pointer-events:none;z-index:0;border-radius:50%;
+ filter:blur(42px);will-change:transform,opacity
+}
+:root[data-theme=glass] body::before{
+ width:72vw;height:72vw;min-width:440px;min-height:440px;top:-32vw;left:-18vw;
+ background:radial-gradient(ellipse at 48% 48%,rgba(99,238,222,.34),rgba(77,180,222,.16) 34%,transparent 70%);
+ animation:glass-cloud-one 38s ease-in-out infinite alternate
+}
+:root[data-theme=glass] body::after{
+ width:76vw;height:76vw;min-width:480px;min-height:480px;right:-30vw;bottom:-38vw;
+ background:radial-gradient(ellipse at 48% 48%,rgba(174,126,255,.34),rgba(77,139,224,.14) 38%,transparent 70%);
+ animation:glass-cloud-two 46s ease-in-out infinite alternate
+}
+:root[data-theme=glass] body>:not(script):not(style){position:relative;z-index:1}
+:root[data-theme=glass] .top,:root[data-theme=glass] header,:root[data-theme=glass] .side,
+:root[data-theme=glass] .toolbar,:root[data-theme=glass] .study-tools{
+ background:rgba(10,20,38,.64);backdrop-filter:blur(22px) saturate(145%);
+ -webkit-backdrop-filter:blur(22px) saturate(145%);border-color:rgba(205,231,255,.2)
+}
+:root[data-theme=glass] .paper,:root[data-theme=glass] .article,:root[data-theme=glass] .overview,
+:root[data-theme=glass] .card,:root[data-theme=glass] .visual-aid,:root[data-theme=glass] .memory-card,
+:root[data-theme=glass] .call,:root[data-theme=glass] .chapter,:root[data-theme=glass] .tool-panel{
+ background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(180,218,255,.045));
+ border-color:rgba(211,234,255,.2);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 18px 48px rgba(0,0,0,.17);
+ backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%)
+}
+@keyframes glass-luxe-flow{0%,100%{background-position:0% 42%}50%{background-position:100% 58%}}
+@keyframes glass-cloud-one{0%{transform:translate3d(0,0,0) scale(.92);opacity:.68}100%{transform:translate3d(24vw,20vh,0) scale(1.18);opacity:1}}
+@keyframes glass-cloud-two{0%{transform:translate3d(0,0,0) scale(1.06);opacity:.72}100%{transform:translate3d(-22vw,-18vh,0) scale(.9);opacity:1}}
+
+/* Obsidian Aurora — jet-black studio atmosphere, slow light curtains and a subtle depth grid */
+:root[data-theme=obsidian]{
+ color-scheme:dark;--bg:#030407;--paper:rgba(10,12,18,.88);--ink:#f1f2f7;--muted:#8d93a4;
+ --line:rgba(190,205,235,.13);--green:#b7c7ff;--soft:rgba(125,148,210,.12);
+ --gold:#d7c3a0;--red:#ff9eae;--shadow:0 22px 65px rgba(0,0,0,.48)
+}
+:root[data-theme=obsidian] body{
+ background-color:#030407;
+ background-image:radial-gradient(ellipse at 50% 115%,rgba(26,34,63,.48),transparent 52%),
+ radial-gradient(ellipse at 10% 0%,rgba(29,48,91,.2),transparent 42%),
+ linear-gradient(180deg,#020306 0%,#05070d 52%,#030407 100%);
+ background-attachment:fixed;color:var(--ink);isolation:isolate
+}
+:root[data-theme=obsidian] body::before,:root[data-theme=obsidian] body::after{
+ content:"";position:fixed;inset:0;display:block;pointer-events:none;z-index:0
+}
+:root[data-theme=obsidian] body::before{
+ inset:-28% -20%;opacity:.7;filter:blur(38px);will-change:transform,background-position;
+ background:
+ radial-gradient(ellipse 34% 19% at 18% 42%,rgba(72,112,207,.27),transparent 75%),
+ radial-gradient(ellipse 30% 17% at 72% 28%,rgba(126,91,190,.24),transparent 76%),
+ radial-gradient(ellipse 40% 20% at 55% 70%,rgba(53,137,156,.18),transparent 78%),
+ radial-gradient(ellipse 25% 15% at 88% 76%,rgba(178,143,204,.13),transparent 75%);
+ animation:obsidian-cloud-drift 52s ease-in-out infinite alternate
+}
+:root[data-theme=obsidian] body::after{
+ inset:auto -20% -34%;height:70vh;opacity:.2;transform:perspective(850px) rotateX(62deg) scale(1.5);
+ transform-origin:center bottom;
+ background-image:linear-gradient(rgba(146,165,219,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(146,165,219,.16) 1px,transparent 1px);
+ background-size:64px 64px;
+ -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 82%);
+ mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 82%);
+ animation:obsidian-depth-float 28s ease-in-out infinite alternate
+}
+:root[data-theme=obsidian] body>:not(script):not(style){position:relative;z-index:1}
+:root[data-theme=obsidian] .top,:root[data-theme=obsidian] header,:root[data-theme=obsidian] .side,
+:root[data-theme=obsidian] .toolbar,:root[data-theme=obsidian] .study-tools{
+ background:rgba(5,7,12,.78);backdrop-filter:blur(18px) saturate(125%);
+ -webkit-backdrop-filter:blur(18px) saturate(125%);border-color:rgba(183,198,235,.13)
+}
+:root[data-theme=obsidian] .paper,:root[data-theme=obsidian] .article,:root[data-theme=obsidian] .overview,
+:root[data-theme=obsidian] .card,:root[data-theme=obsidian] .visual-aid,:root[data-theme=obsidian] .memory-card,
+:root[data-theme=obsidian] .call,:root[data-theme=obsidian] .chapter,:root[data-theme=obsidian] .tool-panel{
+ background:linear-gradient(145deg,rgba(17,20,31,.9),rgba(7,9,15,.88));
+ border-color:rgba(174,190,232,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 18px 52px rgba(0,0,0,.28)
+}
+:root[data-theme=obsidian] .btn:hover,:root[data-theme=obsidian] button:hover{
+ border-color:rgba(170,190,245,.42);box-shadow:0 0 22px rgba(104,133,218,.1)
+}
+@keyframes obsidian-cloud-drift{
+ 0%{transform:translate3d(-3%,0,0) scale(1);background-position:0% 40%,100% 0%,40% 100%,100% 100%}
+ 50%{transform:translate3d(2%,2%,0) scale(1.07);background-position:35% 55%,55% 20%,65% 55%,70% 85%}
+ 100%{transform:translate3d(4%,-2%,0) scale(1.02);background-position:70% 30%,0% 65%,15% 20%,30% 20%}
+}
+@keyframes obsidian-depth-float{0%{translate:0 0;opacity:.12}100%{translate:0 -22px;opacity:.24}}
+@media(prefers-reduced-motion:reduce){
+ :root[data-theme=glass] body,:root[data-theme=glass] body::before,:root[data-theme=glass] body::after,
+ :root[data-theme=obsidian] body::before,:root[data-theme=obsidian] body::after{animation:none!important;translate:none!important}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side" id="sidebar" aria-label="Study navigation">
+  <div class="side-head">
+    <div>
+      <div class="brand">The Study Room</div>
+      <div class="muted small">Community Medicine · Excel Notes</div>
+    </div>
+    <button class="side-close" id="sideClose" type="button" aria-label="Close navigation">×</button>
+  </div>
+  <section class="side-overview" aria-label="Course reading progress">
+    <div class="side-progress-line">
+      <span id="navProgressLabel">0 of 0 headings completed</span>
+      <strong id="navProgressPct">0%</strong>
+    </div>
+    <div class="side-progress" aria-hidden="true"><span id="navProgressBar"></span></div>
+  </section>
+  <label class="tree-search">
+    <span class="tree-search-icon" aria-hidden="true">⌕</span>
+    <input id="treeSearch" type="search" placeholder="Find a topic or heading…" autocomplete="off" aria-label="Find a topic or heading">
+    <kbd>Ctrl / ⌘ K</kbd>
+  </label>
+  <div class="tree-search-status" id="treeSearchStatus" aria-live="polite"></div>
+  <nav class="tree" id="tree" aria-label="Course contents"></nav>
+  <div class="muted small side-note">Your reading progress, highlights and pen marks are saved in this browser.</div>
+</aside>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<main class="main">
+  <header class="top">
+    <div class="top-left">
+      <button class="btn menu-btn" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="btn home-btn" id="homeToggle" href="../study/" aria-label="Return to Medical Study Hub" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.7 8.5-7 8.5 7M5.5 9.4v10h13v-10M9.5 19.4v-6h5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <span class="muted small top-title" id="crumb">EXCEL ROOM / ENVIRONMENT &amp; WATER</span>
+    </div>
+    <div class="top-actions">
+      <span class="muted small fullscreen-status" id="fullscreenStatus" role="status" aria-live="polite" hidden></span>
+      <div class="annotation-tools">
+        <div class="study-tools" id="studyTools" aria-label="Annotation tools">
+          <button class="tool-btn" id="highlightToggle" type="button" aria-pressed="false" aria-label="Highlighter" title="Highlighter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 9.8-9.8 4 4L8 20H4v-4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m12.5 7.5 4 4M4 20h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <button class="tool-btn" id="penToggle" type="button" aria-pressed="false" aria-label="Pen" title="Pen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4.2-.9L19 8.3 15.7 5 4.9 15.8 4 20Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m13.8 6.9 3.3 3.3M4 20h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <button class="tool-btn" id="eraserToggle" type="button" aria-pressed="false" aria-label="Eraser" title="Eraser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7.2 5.5 11.3 11.3-3.8 3.8H9.2l-5-5a2 2 0 0 1 0-2.8l5.8-5.8a2 2 0 0 1 2.8 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.5 18.5 7.1-7.1M14.7 20.6h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+      <button class="btn fullscreen-btn" id="fullscreenToggle" type="button" aria-pressed="false" aria-label="Enter fullscreen" title="Fullscreen">⛶</button>
+      <button class="btn theme-btn" id="theme" type="button" aria-label="Cycle appearance theme" title="Current appearance: light. Click to change.">✦ Light</button>
+    </div>
+  </header>
+  <section class="wrap">
+    <div class="eyebrow" id="eyebrow">BLOCK K</div>
+    <h1 id="title">Health Care System of Pakistan</h1>
+    <p class="intro" id="intro"></p>
+    <p class="tool-caption" id="storageStatus" role="status" aria-live="polite" hidden></p>
+    <div class="selection-menu" id="selectionMenu" role="menu" aria-label="Selected text actions" hidden>
+      <div class="selection-menu-preview" id="selectionPreview"></div>
+      <button type="button" id="searchWebAction" role="menuitem"><span>⌕</span><span>Search the web for this text</span><span>↗</span></button>
+    </div>
+    <div class="tool-panel" id="highlightPanel" hidden>
+      <p class="tool-caption">Select the text by dragging across it. Release to apply the highlight.</p>
+      <div class="palette-row"><span class="palette-label">Colour</span>
+        <button class="swatch" type="button" data-highlight="sun" aria-label="Soft yellow" aria-pressed="true"></button>
+        <button class="swatch" type="button" data-highlight="sage" aria-label="Sage green" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-highlight="rose" aria-label="Soft rose" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-highlight="lilac" aria-label="Soft lilac" aria-pressed="false"></button>
+      </div>
+    </div>
+    <div class="tool-panel" id="penPanel" hidden>
+      <p class="tool-caption">Draw directly over the page. Your pen marks are saved for this heading.</p>
+      <div class="palette-row"><span class="palette-label">Pen</span>
+        <button class="swatch" type="button" data-pen="ink" aria-label="Green pen" aria-pressed="true"></button>
+        <button class="swatch" type="button" data-pen="blue" aria-label="Blue pen" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-pen="berry" aria-label="Berry pen" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-pen="charcoal" aria-label="Charcoal pen" aria-pressed="false"></button>
+      </div>
+      <div class="pen-options">
+        <label>Size <input id="penSize" type="range" min="1" max="7" value="2.5" step=".5"><span id="penSizeValue">2.5</span></label>
+        <button class="pen-action" id="undoPen" type="button">Undo</button>
+        <button class="pen-action" id="clearPen" type="button">Clear marks</button>
+      </div>
+    </div>
+    <div class="tool-panel" id="eraserPanel" hidden>
+      <p class="tool-caption">Tap or drag over a highlight or pen line to erase it. Erasing affects this heading only.</p>
+      <div class="pen-options">
+        <button class="pen-action danger" id="clearPageAnnotations" type="button">Clear all highlights &amp; lines on this page</button>
+      </div>
+    </div>
+    <div class="paper-stage" id="paperStage">
+      <article class="paper" id="lesson"></article>
+      <canvas class="pen-canvas" id="penCanvas" aria-label="Freehand pen layer"></canvas>
+    </div>
+    <div class="lo-reference" aria-label="Mapped learning outcomes"><span class="lo-reference-label">Mapped learning outcomes</span><span id="lo"></span></div>
+    <div class="complete-row" id="completeRow"><button class="btn subtle" id="mark" type="button">Mark heading complete ✓</button></div>
+    <div class="nav">
+      <button class="btn" id="prev" type="button">← Previous</button>
+      <span class="muted small" id="count"></span>
+      <button class="btn" id="next" type="button">Next heading →</button>
+    </div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="progress-text"><span id="progressLabel">Reading progress</span><span id="progressPct">0%</span></div>
+  </section>
+</main>
+</div>
+<script>
+const lessons = [{"block":"EXCEL","chapter":"0 · Excel Room Guide","title":"Excel Room · Environment & Water","lo":"Community Medicine · Excel source + Haroon supplementary notes","intro":"This room combines the supplied Excel material with corresponding Haroon high-yield notes. Excel remains the main source; Haroon Pearls are labelled beside the relevant concepts.","body":"<h2>How the material is organised</h2><ul><li><strong>Main source:</strong> Excel Community Medicine notes.</li><li><strong>Supplementary source:</strong> Haroon notes, shown in clearly labelled Haroon Pearl callouts.</li><li><strong>Structure:</strong> One focused heading per slide, with tables and flow diagrams where they improve understanding.</li><li><strong>Study tools:</strong> Use the navigation drawer, Previous / Next, completion tracking, highlighting and pen tools as in the existing study room.</li></ul><div class=\"call\"><strong>Source handling:</strong> Numerical differences between the two sources are kept visible rather than silently merged. OCR-damaged or incomplete figures are flagged for checking against the original page.</div><h2>Topics in this section</h2><ol><li>Environment and Environmental Medicine</li><li>Water requirements, uses and classification</li><li>Rain, surface and ground water</li><li>Wells, springs and sanitary well construction</li><li>Water pollution and health hazards</li><li>Water quality assessment and standards</li><li>Hardness and its removal</li><li>Large-scale purification and filtration</li><li>Chlorination, residual chlorine and breakpoint</li><li>Household, emergency and well disinfection</li><li>Swimming-pool infections and rapid revision</li></ol>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Environment and Environmental Medicine","lo":"Excel · Environment","intro":"Environment includes all external conditions and influences affecting an organism, human behaviour or society.","body":"<h2>Definition</h2><p><strong>Environment:</strong> The aggregate of all external factors—living and non-living, material and non-material—that surround humans and affect life and development.</p><h2>Three components</h2><table><tr><th>Component</th><th>Includes</th></tr><tr><td><strong>Physical</strong></td><td>Water, air, soil, housing, waste and radiation.</td></tr><tr><td><strong>Biological</strong></td><td>Plants, animals, bacteria, viruses and insects.</td></tr><tr><td><strong>Social</strong></td><td>Customs, culture, habits, income, occupation and religion.</td></tr></table><p><strong>Environmental medicine:</strong> The branch of medicine that studies interactions between the environment and living organisms, including the effects of living organisms on the environment.</p><div class=\"call\"><strong>Haroon Pearl · KMU:</strong> Social environment includes customs, culture, relationships and community norms. Health education helps communities adopt safer hygiene and sanitation practices <span class=\"tag\">AMC 2023</span>.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Water: Importance, Requirements and Uses","lo":"Excel · Water | Haroon · Water requirements","intro":"Water is essential for life; poor-quality water contributes substantially to ill health.","body":"<h2>Importance</h2><ul><li>Dehydration impairs physiological processes and can become severe.</li><li>Much ill health is associated with poor-quality water; improving water quality reduces disease.</li><li>Excel source notes that about three-quarters of the Earth's surface is covered by water.</li></ul><h2>Daily requirements and supply</h2><table><tr><th>Source</th><th>Figure stated</th></tr><tr><td>Survival requirement</td><td>About 2 L/person/day <span class=\"tag\">Haroon</span></td></tr><tr><td>Excel recommended domestic need</td><td>30 gallons/person/day</td></tr><tr><td>Lahore and Karachi availability (Excel)</td><td>15–20 gallons/person/day</td></tr><tr><td>Urban domestic supply (Haroon)</td><td>150–200 L/person/day</td></tr></table><div class=\"call\"><strong>Source distinction:</strong> These are different figures and contexts in the two sources. They are retained as stated; do not treat the survival requirement as the total household supply.</div><h2>Uses of water</h2><table><tr><th>Use</th><th>Share / examples</th></tr><tr><td>Domestic</td><td>7% — drinking, cooking, washing and bathing.</td></tr><tr><td>Industrial</td><td>23% — industrial processes.</td></tr><tr><td>Public purpose</td><td>Public cleansing, gardens, swimming pools and civic activities.</td></tr><tr><td>Agricultural</td><td>70% — crop and food production.</td></tr></table><div class=\"call\"><strong>Haroon Pearl · KIMS 2022:</strong> Conserve water through watershed protection, rainwater harvesting, reuse of treated wastewater and groundwater recharge. Drinking-water facilities should be within 2 km of the population <span class=\"tag\">KMU</span>.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Classification of Water","lo":"Excel · Classification of water","intro":"For practical purposes, water is classified according to its suitability and contamination status.","body":"<h2>Four terms to distinguish</h2><table><tr><th>Type</th><th>Meaning</th></tr><tr><td><strong>Potable water</strong></td><td>Water of suitable quality for drinking. It should be pleasant to taste, free from harmful chemicals and pathogens, and suitable for domestic use.</td></tr><tr><td><strong>Clean water</strong></td><td>Water consistently free from contamination and safe for human consumption, supported by laboratory analysis, sanitary survey and continued use.</td></tr><tr><td><strong>Polluted water</strong></td><td>Water with impaired physical qualities due to added substances causing turbidity, colour, odour or altered taste.</td></tr><tr><td><strong>Contaminated water</strong></td><td>Water that may transmit infection because of human/animal waste, or is unwholesome due to hazardous chemicals.</td></tr></table><div class=\"call\"><strong>Haroon Pearl:</strong> Polluted water refers to changed physical qualities; contaminated water carries pathogens or toxic substances. This distinction is a common exam trap.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Sources of Water: Overview and Rainwater","lo":"Excel · Sources of water","intro":"The three major sources are rainwater, surface water and groundwater.","body":"<h2>Three major sources</h2><div class=\"viz-flow three\"><div class=\"viz-step\"><span class=\"viz-no\">01</span><strong>Rainwater</strong><small>Direct precipitation</small></div><div class=\"viz-step\"><span class=\"viz-no\">02</span><strong>Surface water</strong><small>Rivers, streams, lakes and ponds</small></div><div class=\"viz-step\"><span class=\"viz-no\">03</span><strong>Groundwater</strong><small>Wells and springs</small></div></div><h2>Rainwater</h2><p>Traditionally regarded as the purest and softest natural source because it is effectively distilled during evaporation and condensation.</p><h3>Characteristics</h3><ul><li>Bright, sparkling and soft; contains only traces of dissolved solids.</li><li>In clean areas, it is generally free from pathogens.</li><li>Softness gives it a corrosive action on lead.</li></ul><h3>Impurities and acid rain</h3><ul><li>May collect dust, soot, microorganisms, carbon dioxide, nitrogen, oxygen, ammonia and sulphur compounds.</li><li>In areas with nitrogen and sulphur oxides, rain becomes acidic.</li><li>Acid rain can adversely affect groundwater quality.</li></ul><div class=\"call\"><strong>Haroon Pearl:</strong> Rainwater is traditionally described as the purest and softest source, but it can dissolve lead from plumbing or collection surfaces.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Surface Water and Groundwater","lo":"Excel · Sources of water","intro":"Surface water is readily exposed to pollution; groundwater is formed when rainwater percolates into the soil.","body":"<h2>Surface water</h2><ul><li>Mostly originates from rainwater.</li><li>Sources: impounding reservoirs, rivers and streams, tanks, ponds and lakes.</li><li>It is directly exposed to pollution from surface wash and water-carried waste.</li></ul><p><strong>Catchment area:</strong> The area from which water drains into a reservoir or existing lake.</p><h2>Groundwater</h2><p>Rainwater that percolates into the ground constitutes groundwater. Its main sources are wells and springs.</p><table><tr><th>Source</th><th>Description</th></tr><tr><td>Wells</td><td>Shallow wells and deep wells.</td></tr><tr><td>Springs</td><td>Seasonal, thermal and mineral springs.</td></tr></table><h2>Groundwater: advantages and disadvantages</h2><ul><li><strong>Advantages:</strong> Usually free from pathogens, often requires no treatment, and supply is generally continuous.</li><li><strong>Disadvantages:</strong> Mineral content may be high; pumping or another lifting arrangement is required.</li></ul><div class=\"call\"><strong>Haroon Pearl · KIMS 2024:</strong> Rivers, lakes and ponds are surface-water sources and are easily exposed to pollution. A spring is groundwater that naturally emerges at the surface <span class=\"tag\">KMU</span>.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Wells: Shallow, Deep and Artesian","lo":"Excel · Groundwater — wells","intro":"The depth of a well determines the water-bearing layer tapped and its susceptibility to pollution.","body":"<h2>Types of wells</h2><table><tr><th>Feature</th><th>Shallow well</th><th>Deep well</th></tr><tr><td>Water source</td><td>Subsoil water above the first impervious layer.</td><td>Water-bearing stratum below the first impervious layer.</td></tr><tr><td>Depth</td><td>Relatively shallow.</td><td>May be several hundred metres deep.</td></tr><tr><td>Pollution</td><td>More liable to pollution.</td><td>Generally purer.</td></tr><tr><td>Mineral content</td><td>Moderately hard.</td><td>Often harder due to dissolved minerals.</td></tr><tr><td>Seasonal supply</td><td>May dry up in summer.</td><td>More constant supply.</td></tr></table><p><strong>Artesian well:</strong> A deep well in which water rises above the groundwater level because it is under pressure between two impervious strata.</p><h2>Springs</h2><p>A spring forms when groundwater emerges naturally at the surface and flows under natural pressure. Water may enter cracks in the earth and emerge through another opening, sometimes some distance away.</p><ul><li><strong>Shallow springs:</strong> May dry up in summer.</li><li><strong>Deep springs:</strong> Do not show marked seasonal fluctuations.</li></ul>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Sanitary Well: Construction Requirements","lo":"Excel · Sanitary well","intro":"A sanitary well is properly located, constructed and protected to provide safe water.","body":"<h2>Definition</h2><p><strong>Sanitary well:</strong> A well that is properly located, well constructed and protected against contamination so that it yields a safe water supply.</p><h2>Construction checklist</h2><table><tr><th>Feature</th><th>Requirement in source</th></tr><tr><td>Location</td><td>At least 100 feet from a source of pollution; choose high ground and firm soil.</td></tr><tr><td>Lining</td><td>Brick or stone; about 6 m deep so water enters from below rather than through the sides.</td></tr><tr><td>Parapet</td><td>Wall around the well, 2–3 feet above ground.</td></tr><tr><td>Platform</td><td>Cemented platform extending about 1 m in all directions.</td></tr><tr><td>Cover</td><td>Top protected by a cement-concrete cover.</td></tr><tr><td>Drain</td><td>Carry spilled water to a public drain.</td></tr><tr><td>Water lifting</td><td>Fit a hand pump.</td></tr><tr><td>Surroundings</td><td>Avoid trees near the well to reduce contamination risk.</td></tr></table><div class=\"call\"><strong>Haroon Pearl:</strong> Keep a sanitary well more than 100 feet (about 30 m) from latrines or other contamination sources. The parapet is stated as about 70–75 cm (28 inches), with an outward-sloping concrete platform.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Cone of Filtration","lo":"Excel · Sanitary well","intro":"The cone of filtration is an imaginary inverted cone-shaped area through which water drains towards a well.","body":"<h2>Concept</h2><ul><li>The base of the inverted cone lies at ground level around the well.</li><li>Rainwater percolates through this surrounding area and enters the well through the sides and bottom.</li><li>The apex is at the bottom of the well.</li><li>The radius is approximately four times the depth of the well; the source gives a typical radius of about 15–30 m (50–100 ft).</li></ul><figure class=\"visual-aid\"><figcaption><strong>Cone of filtration</strong> · Conceptual representation, not to scale</figcaption><svg class=\"well-svg\" viewBox=\"0 0 620 250\" role=\"img\" aria-label=\"Inverted cone of filtration around a well\"><path d=\"M70 72 H550\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M100 72 L310 218 L520 72\" fill=\"rgba(75,145,110,.12)\" stroke=\"#6b9b7d\" stroke-width=\"2\" stroke-dasharray=\"7 5\"/><rect x=\"286\" y=\"55\" width=\"48\" height=\"163\" rx=\"4\" fill=\"#b7c8bd\" stroke=\"#547b62\" stroke-width=\"2\"/><path d=\"M290 120 H330 M290 145 H330\" stroke=\"#547b62\" stroke-width=\"2\"/><path d=\"M310 220 L310 232\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"310\" y=\"28\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"15\">Well</text><text x=\"105\" y=\"58\" fill=\"currentColor\" font-size=\"12\">Ground surface</text><text x=\"310\" y=\"246\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">Apex · bottom of well</text><text x=\"110\" y=\"140\" fill=\"currentColor\" font-size=\"12\">Drainage area</text><text x=\"430\" y=\"140\" fill=\"currentColor\" font-size=\"12\">Drainage area</text></svg></figure><h2>Importance</h2><ul><li>Well should be separated from pollution sources by about 50–100 feet as described in the Excel notes; the sanitary-well checklist separately states at least 100 feet.</li><li>If contamination occurs, its source may be traced within the cone of filtration.</li></ul><div class=\"call\"><strong>Haroon Pearl:</strong> Radius of cone = 4 × depth of well. Keep the distance-from-pollution requirement distinct from the cone-radius concept.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Water Pollution: Types, Sources and Indicators","lo":"Excel · Water pollution | Haroon · Types of pollution","intro":"Water pollution may arise naturally or from human activity; indicators help assess its extent.","body":"<h2>Natural sources of pollution</h2><ul><li>Dissolved gases, including carbon dioxide and ammonia.</li><li>Dissolved minerals and salts of calcium, magnesium and sodium.</li><li>Suspended clay, mud and sand.</li><li>Microscopic plants and animals.</li></ul><h2>Artificial sources</h2><ul><li><strong>Sewage:</strong> Decomposable organic matter and pathogenic agents.</li><li><strong>Agriculture:</strong> Fertilisers and pesticides.</li><li><strong>Physical pollutants:</strong> Heat and radioactive substances.</li><li><strong>Industrial/trade waste:</strong> Toxic substances, metal salts and complex synthetic organic chemicals.</li></ul><h2>Types of pollution · Haroon</h2><table><tr><th>Type</th><th>Meaning / example</th></tr><tr><td>Simple biodegradable</td><td>Organic matter broken down by microorganisms; e.g. household sewage.</td></tr><tr><td>Complex, non-degradable</td><td>Persistent contaminants that may accumulate in organisms, especially fat-soluble substances; e.g. industrial chemicals and insecticides.</td></tr><tr><td>Nonpoint-source</td><td>Diffuse pollution from many locations; e.g. agricultural fertiliser runoff.</td></tr></table><h2>Indicators</h2><ul><li>Total suspended solids.</li><li><strong>BOD:</strong> Oxygen consumed by microorganisms while decomposing organic matter.</li><li>Chlorine, phosphate and nitrogen concentrations.</li><li>Absence or reduction of dissolved oxygen.</li></ul><div class=\"call\"><strong>Haroon Pearls:</strong> Household sewage is biodegradable pollution <span class=\"tag\">NWSM 2025</span>. Persistent factory chemicals/insecticides are complex non-degradable pollutants <span class=\"tag\">KMU 2022 ×2; NWSM 2025</span>. Diffuse fertiliser runoff is nonpoint-source pollution <span class=\"tag\">KMU 2022</span>.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Biological Hazards and Water-Related Diseases","lo":"Excel · Hazards of water pollution","intro":"Waterborne disease follows ingestion of water contaminated with pathogens; the organisms can be grouped by type.","body":"<h2>Water-related infections</h2><table><tr><th>Group</th><th>Examples</th></tr><tr><td><strong>Bacterial</strong></td><td>Cholera, typhoid, paratyphoid and bacillary dysentery.</td></tr><tr><td><strong>Viral</strong></td><td>Hepatitis A and E; poliomyelitis.</td></tr><tr><td><strong>Protozoal</strong></td><td>Amoebiasis and giardiasis.</td></tr><tr><td><strong>Helminthic</strong></td><td>Roundworm, whipworm and hydatid disease.</td></tr><tr><td><strong>Other</strong></td><td>Leptospirosis (Weil's disease); guinea worm associated with Cyclops.</td></tr></table><h2>Important transmission points</h2><ul><li>Faecal contamination of drinking water can transmit typhoid and other enteric infections.</li><li>A poorly maintained well near a latrine may become contaminated by faecal seepage.</li><li>Amoebic cysts may resist ordinary chlorination; filtration or boiling helps remove or destroy them.</li></ul><div class=\"call\"><strong>Haroon Pearls:</strong> Typhoid is associated with <em>Salmonella typhi</em>; cholera, dysentery, hepatitis A and typhoid are waterborne. Measles is airborne <span class=\"tag\">PIMC 2023</span>. Scabies is water-washed: better water access and personal hygiene help control it <span class=\"tag\">GMC 2024</span>.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Chemical Hazards in Drinking Water","lo":"Excel · Other hazards | Haroon · Chemical hazards","intro":"Chemical composition matters: excessive or deficient concentrations can produce different health effects.","body":"<h2>Important chemical hazards</h2><table><tr><th>Hazard</th><th>Health effect / explanation</th></tr><tr><td><strong>Nitrates</strong></td><td>High nitrate in water used to prepare infant formula can cause methaemoglobinaemia (blue baby syndrome).</td></tr><tr><td><strong>Lead</strong></td><td>Soft or acidic water may dissolve lead from pipes/plumbing (plumbosolvency), causing lead poisoning.</td></tr><tr><td><strong>Fluoride deficiency</strong></td><td>Increases dental caries.</td></tr><tr><td><strong>Excess fluoride</strong></td><td>Above 1.5 mg/L: dental fluorosis; at higher concentrations (about 3–5 mg/L): skeletal fluorosis.</td></tr><tr><td><strong>Radon</strong></td><td>Invisible, odourless radioactive gas that may occur in well water; detection requires testing.</td></tr><tr><td><strong>Magnesium salts</strong></td><td>High magnesium sulphate may cause diarrhoea; magnesium and other salts may cause GIT disturbance.</td></tr></table><h2>Other source points</h2><ul><li>Excel lists lead, iodine deficiency and fluoride deficiency among other hazards.</li><li>Hardness is described in Excel as potentially beneficial in relation to cardiovascular disease rates.</li><li>Water-associated insect breeding may transmit malaria and filariasis.</li></ul><div class=\"call\"><strong>Haroon Pearls:</strong> Fluoride below 0.5 mg/L is associated with dental caries; above 1.5 mg/L with dental fluorosis <span class=\"tag\">KMC 2024</span>. Community water fluoridation helps prevent caries, but excess exposure is harmful <span class=\"tag\">KMU ×2; GMC 2026; WMC 2025</span>. Nitrate-rich well water used for infant formula can cause blue baby syndrome <span class=\"tag\">KMC 2026</span>.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Physical and Chemical Quality of Water","lo":"Excel · Criteria for quality of water | Haroon · Quality limits","intro":"Water quality is assessed through physical appearance and measurable chemical parameters.","body":"<h2>Physical qualities</h2><ul><li><strong>Turbidity:</strong> Water should be free from visible cloudiness.</li><li><strong>Colour:</strong> Should be absent.</li><li><strong>Odour:</strong> No disagreeable smell.</li><li><strong>Taste:</strong> Palatable.</li><li><strong>Temperature and clearness:</strong> Acceptable to consumers.</li><li><strong>pH:</strong> 6.5–8.5.</li></ul><h2>Chemical limits recorded in Excel</h2><table><tr><th>Parameter</th><th>Value</th></tr><tr><td>Chlorides</td><td>Standard 200 mg/L; maximum permissible 600 mg/L.</td></tr><tr><td>Hardness</td><td>Below 300 mg/L.</td></tr><tr><td>Nitrates</td><td>Maximum recommended 50 mg/L.</td></tr><tr><td>Nitrites</td><td>Maximum recommended 3 mg/L.</td></tr><tr><td>Ammonia</td><td>Natural level in ground/surface water below 0.2 mg/L; above 1.5 mg/L may cause consumer complaints.</td></tr><tr><td>Oxygen absorbed</td><td>At 37°C in 3 hours: not more than 1 mg/L (as recorded).</td></tr></table><div class=\"call\"><strong>Haroon Pearls:</strong> Turbidity is the easiest and quickest physical parameter to assess <span class=\"tag\">KMC 2023; PIMC 2025; KGMC 2025; KMU</span>. Nitrate limit 50 mg/L <span class=\"tag\">GMC 2024/2026</span>; nitrite limit 3 mg/L <span class=\"tag\">WMC 2024</span>.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Microbiological and Radiological Standards","lo":"Excel · Microbiological and radiological aspects","intro":"Microbiological indicators reveal faecal contamination; radiological assessment measures radioactive activity.","body":"<h2>Bacteriological indicators</h2><table><tr><th>Indicator</th><th>Interpretation</th></tr><tr><td><strong>E. coli</strong> and coliform group</td><td>Indicate faecal contamination; E. coli is the key marker of recent faecal contamination.</td></tr><tr><td>Faecal streptococci</td><td>Indicate faecal pollution.</td></tr><tr><td><em>Clostridium perfringens</em></td><td>Spores can provide persistent evidence of remote faecal contamination.</td></tr></table><h2>Other indicators</h2><ul><li><strong>Nitrites:</strong> Suggest recent organic pollution.</li><li><strong>Nitrates:</strong> May indicate older/past pollution.</li><li><strong>Chlorides:</strong> A sudden rise may suggest sewage contamination.</li><li><strong>Low dissolved oxygen:</strong> May indicate heavy organic pollution.</li><li><strong>High BOD:</strong> Indicates greater organic pollution; an important quantitative measure.</li></ul><p><strong>Presumptive multiple-tube test:</strong> Used to detect coliform organisms in water.</p><h2>WHO microbiological points recorded in Excel</h2><ul><li>Not more than 5% of samples throughout the year should contain coliforms in 100 mL.</li><li>No sample should contain <em>E. coli</em> in 100 mL.</li><li>No sample should contain more than 3 coliform organisms per 100 mL.</li><li>Coliforms should not be detectable in 100 mL of any two consecutive samples.</li></ul><h2>Virological, protozoal and helminthic quality</h2><p>Drinking water should be free from viruses infective to humans, pathogenic protozoa and infective helminth stages (mature larvae or fertilised eggs).</p><div class=\"call\"><strong>Haroon Pearls:</strong> E. coli = recent faecal contamination and target 0/100 mL <span class=\"tag\">KGMC 2025; KMU</span>. BOD is an important quantitative indicator of organic impurities <span class=\"tag\">KMU; KMC 2025</span>. <em>C. perfringens</em> spores suggest remote faecal contamination <span class=\"tag\">KIMS 2024</span>.</div><h2>Radiological standards</h2><p>Activity is the number of nuclear disintegrations per unit time. The SI unit is the becquerel (Bq): 1 Bq = 1 disintegration/second. The older unit is the curie (Ci).</p><div class=\"call\"><strong>Excel OCR caution:</strong> The supplied text records gross alpha activity as 0.1 Bq/L and gross beta as approximately 1.0 Bq/L, but the printed unit/conversion text is OCR-damaged. Verify these radiological figures against the original page before memorising.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Hardness of Water: Causes and Classification","lo":"Excel · Hardness of water","intro":"Hardness is the soap-destroying property of water, mainly due to dissolved calcium and magnesium salts.","body":"<h2>Causes</h2><ul><li>Calcium and magnesium bicarbonates.</li><li>Calcium and magnesium sulphates.</li><li>Calcium and magnesium chlorides and nitrates.</li></ul><h2>Types of hardness</h2><table><tr><th>Type</th><th>Cause</th></tr><tr><td><strong>Temporary</strong></td><td>Calcium and magnesium bicarbonates.</td></tr><tr><td><strong>Permanent</strong></td><td>Calcium and magnesium sulphates, chlorides and nitrates.</td></tr></table><h2>Classification by CaCO₃</h2><table><tr><th>Class</th><th>Hardness (mg/L as CaCO₃)</th></tr><tr><td>Soft</td><td>&lt;50</td></tr><tr><td>Moderately hard</td><td>50–150</td></tr><tr><td>Hard</td><td>150–300</td></tr><tr><td>Very hard</td><td>&gt;300</td></tr></table><p><strong>Unit:</strong> 1 mEq/L of hardness-producing ion is equivalent to 50 mg CaCO₃ per litre.</p><div class=\"call\"><strong>Haroon Pearl:</strong> Hardness arises mainly from dissolved calcium and magnesium salts. Temporary hardness = bicarbonates; permanent hardness = sulphates and chlorides (also nitrates in the Excel classification).</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Hardness: Effects and Removal","lo":"Excel · Removal of hardness","intro":"Hard water consumes more soap and forms scale; treatment depends on whether hardness is temporary or permanent.","body":"<h2>Effects</h2><ul><li><strong>Disadvantages:</strong> More soap/detergent is required; poor for washing and cooking; fabrics may deteriorate; scale forms in pipes and boilers.</li><li><strong>Boiler scale:</strong> Carbonate deposits reduce efficiency, increase fuel use and may contribute to boiler damage or explosion.</li><li><strong>Possible benefit:</strong> Hardness is associated in the source with lower cardiovascular disease rates and may reduce lead dissolution.</li></ul><h2>Removal methods</h2><table><tr><th>Method</th><th>Hardness removed / principle</th></tr><tr><td>Boiling</td><td>Temporary only; drives off CO₂ and precipitates CaCO₃. Not practical on a large scale.</td></tr><tr><td>Lime (Clark's method)</td><td>Temporary; lime removes bicarbonate hardness by precipitating CaCO₃. Useful on a large scale.</td></tr><tr><td>Sodium carbonate</td><td>Removes both temporary and permanent hardness by precipitating calcium/magnesium carbonates.</td></tr><tr><td>Permutit/base exchange</td><td>Exchanges sodium for calcium and magnesium; used on a large scale.</td></tr></table><h2>Permutit process</h2><ul><li>Sodium permutit is a sodium–aluminium–silicate complex.</li><li>It exchanges Na⁺ for Ca²⁺ and Mg²⁺, becoming calcium/magnesium permutit.</li><li>Regenerate with concentrated sodium chloride (brine).</li><li>Zero-hardness water may be corrosive; mix some raw water with softened water.</li></ul><div class=\"call\"><strong>Haroon Pearl:</strong> Temporary hardness → boiling or lime. Permanent hardness → base-exchange/permutit or sodium carbonate.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Large-Scale Water Purification: Overview","lo":"Excel · Purification on large scale","intro":"Municipal purification follows four main steps: storage, sedimentation, filtration and chlorination.","body":"<h2>Sequence</h2><figure class=\"visual-aid\"><figcaption><strong>Large-scale water purification</strong> · Core sequence</figcaption><div class=\"viz-flow four\"><div class=\"viz-step\"><span class=\"viz-no\">01</span><strong>Storage</strong><small>Natural purification</small></div><div class=\"viz-step\"><span class=\"viz-no\">02</span><strong>Sedimentation</strong><small>Alum coagulation if needed</small></div><div class=\"viz-step\"><span class=\"viz-no\">03</span><strong>Filtration</strong><small>Remove fine particles and bacteria</small></div><div class=\"viz-step\"><span class=\"viz-no\">04</span><strong>Chlorination</strong><small>Disinfection</small></div></div></figure><h2>1. Storage</h2><p>Water is stored in natural or artificial reservoirs, providing a reserve and excluding further pollution.</p><ul><li><strong>Physical:</strong> About 90% of suspended impurities settle by gravity within 24 hours.</li><li><strong>Chemical:</strong> Aerobic bacteria oxidise organic matter using dissolved oxygen; free ammonia falls and nitrates rise.</li><li><strong>Biological:</strong> Total bacterial count falls by about 90% during the first 5–7 days (Excel source).</li></ul><h2>2. Sedimentation and coagulation</h2><p>When storage is limited or fine suspended matter is abundant, alum (aluminium sulphate) is added to gather small particles into larger flocs that settle and can be removed.</p><div class=\"call\"><strong>Haroon Pearl · SMC 2024:</strong> Alum coagulation helps fine suspended particles form larger flocs, which settle before filtration.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Slow Sand Filter (Biological Filter)","lo":"Excel · Slow sand filter | Haroon · Filtration","intro":"The slow sand filter relies on biological activity in the surface layer of the sand bed.","body":"<h2>Principle</h2><ul><li>Also called a <strong>biological filter</strong>.</li><li>The living surface layer (Schmutzdecke / zoogleal layer) is central to filtration.</li><li>Removes suspended matter and microorganisms through physical and biological processes.</li><li>Haroon notes an efficiency of about 99.9% bacterial removal.</li></ul><h2>Maintenance</h2><ul><li>As the filter clogs, efficiency falls.</li><li>Clean by scraping away the upper layer of sand.</li><li>Repeated scraping makes the sand bed thinner; eventually replenish the sand.</li></ul><div class=\"call\"><strong>Haroon Pearl · PIMC 2023:</strong> Effective sand size = <strong>0.2–0.3 mm</strong>. <span class=\"tag\">KMC 2025</span> After repeated scraping, the sand bed becomes thinner and must eventually be replenished.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Rapid Sand Filter (Mechanical Filter)","lo":"Excel · Rapid sand filter | Haroon · Filtration","intro":"The rapid sand filter is a mechanical system designed for faster treatment and requires prior coagulation.","body":"<h2>Principle and sequence</h2><ol><li>Add alum to water.</li><li>Allow flocculation.</li><li>Carry out sedimentation.</li><li>Pass water through the sand filter.</li></ol><h2>Maintenance</h2><ul><li>Rapid sand filters are cleaned by <strong>backwashing</strong>.</li><li>They work faster than slow sand filters but require a coagulant.</li></ul><div class=\"call\"><strong>Haroon Pearl:</strong> Effective sand size = <strong>0.6–2.0 mm</strong>. Cleaning method = backwashing <span class=\"tag\">WMC 2025</span>.</div><h2>Slow vs rapid sand filter</h2><table><tr><th>Feature</th><th>Slow sand</th><th>Rapid sand</th></tr><tr><td>Type</td><td>Biological</td><td>Mechanical</td></tr><tr><td>Effective sand size</td><td>0.2–0.3 mm</td><td>0.6–2.0 mm</td></tr><tr><td>Cleaning</td><td>Scrape upper layer</td><td>Backwash</td></tr><tr><td>Key point</td><td>Schmutzdecke</td><td>Alum → flocculation → sedimentation → filtration</td></tr></table>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Chlorination: Action and Principles","lo":"Excel · Chlorination","intro":"Chlorination is the main disinfection step in large-scale water purification.","body":"<h2>Definition and effects</h2><p><strong>Chlorination:</strong> Addition of chlorine to water to disinfect it.</p><ul><li>Germicidal action against pathogenic organisms.</li><li>Oxidises iron, manganese and hydrogen sulphide.</li><li>Destroys some taste- and odour-producing substances.</li><li>Controls algae and slime organisms; may aid coagulation.</li></ul><h2>How chlorine works</h2><p>In water, chlorine forms hypochlorous acid (HOCl), which is the more active disinfecting form, and hypochlorite ion (OCl⁻). HOCl activity is favoured around pH 7; the source gives ordinary water pH as 6.5–8.</p><h2>Factors affecting action</h2><ul><li>Organic matter and bacterial content.</li><li>Water temperature and pH (best around pH 7).</li><li>Free residual chlorine concentration.</li><li>Suspended matter.</li></ul><div class=\"call\"><strong>Excel source caution:</strong> The supplied notes state chlorine kills pathogenic organisms but has no effect on spores and certain viruses. Haroon additionally notes that amoebic cysts may resist ordinary chlorination; filtration or boiling helps.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Chlorination: Dose, Residual Chlorine and Methods","lo":"Excel · Principles and methods of chlorination","intro":"Correct chlorination depends on water clarity, chlorine demand, contact time and residual chlorine.","body":"<h2>Principles</h2><ul><li>Water should be clear and free from turbidity.</li><li>Estimate the chlorine demand before dosing.</li><li>Allow at least <strong>1 hour</strong> of contact time.</li><li>Minimum recommended free residual chlorine: <strong>0.5 mg/L after 1 hour</strong>.</li><li>Correct dose = chlorine demand + desired free residual chlorine.</li></ul><h2>Methods</h2><table><tr><th>Method</th><th>Key points</th></tr><tr><td>Chlorine gas</td><td>Cheap, rapid, efficient and easy to apply; requires equipment and careful handling because the gas irritates the eyes.</td></tr><tr><td>Chloramines</td><td>Loose chlorine–ammonia compounds (ratio 4:1 in source); slower action but more persistent residual and less chlorinous taste. Add ammonia first, then chlorine.</td></tr><tr><td>Perchloron / HTH</td><td>Calcium compound with about 60–70% available chlorine; used for water disinfection. Bleaching powder/chloride of lime and sodium hypochlorite are other preparations.</td></tr></table><div class=\"call\"><strong>Haroon Pearl:</strong> Filtration removes particles; chlorination is the disinfection step <span class=\"tag\">WMC 2025; SMC 2024</span>. Free residual chlorine should be at least 0.5 mg/L after 1 hour <span class=\"tag\">KMU; KMC 2026</span>.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Chlorine Demand, Breakpoint and Tests","lo":"Excel · Definitions and tests","intro":"Chlorine demand is the amount consumed before a measurable residual remains; breakpoint marks the start of free residual chlorine.","body":"<h2>Definitions</h2><ul><li><strong>Chlorine demand:</strong> Difference between chlorine added and residual chlorine remaining after a specified contact period (1 hour) at a given temperature and pH.</li><li><strong>Formula:</strong> Chlorine demand = chlorine added − residual chlorine.</li><li><strong>Residual chlorine:</strong> Chlorine remaining in water after contact, available for continued disinfection.</li><li><strong>Breakpoint chlorination:</strong> The point at which chlorine demand has been met; additional chlorine begins to appear as free residual chlorine.</li></ul><figure class=\"visual-aid\"><figcaption><strong>Breakpoint chlorination · Concept</strong></figcaption><div class=\"viz-flow three\"><div class=\"viz-step\"><span class=\"viz-no\">BEFORE</span><strong>Chlorine consumed</strong><small>Demand is being satisfied</small></div><div class=\"viz-step\"><span class=\"viz-no\">BREAKPOINT</span><strong>Demand met</strong><small>Free residual begins to appear</small></div><div class=\"viz-step\"><span class=\"viz-no\">AFTER</span><strong>Free residual rises</strong><small>Further chlorine produces measurable free chlorine</small></div></div></figure><h2>Residual chlorine tests</h2><table><tr><th>Test</th><th>Measures</th></tr><tr><td>Orthotolidine (OT)</td><td>Total chlorine (free + combined), as described in Haroon.</td></tr><tr><td>Orthotolidine arsenite (OTA)</td><td>Separates free and combined chlorine.</td></tr></table><div class=\"call\"><strong>Keep the source figures distinct:</strong> Haroon/Excel recommend at least 0.5 mg/L free residual chlorine after 1 hour. A separate Excel line mentions 0.2 ppm as an effective residual-chlorine figure; it is retained as a separate note and should be checked against the original context rather than substituted for the 0.5 mg/L recommendation.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Household and Emergency Water Purification","lo":"Haroon · Household and emergency purification","intro":"Household and emergency methods are selected according to available equipment and the degree of contamination.","body":"<h2>Household methods</h2><ul><li><strong>Boiling:</strong> Listed by Haroon as the best household method. Kills bacteria and cysts; it is not equivalent to sterilisation and may not destroy spores. It also removes temporary hardness.</li><li><strong>Bleaching powder (chlorinated lime):</strong> Unstable; contains about 33% available chlorine when fresh. Manufactured by reacting chlorine with slaked lime (calcium hydroxide).</li><li><strong>Pasteur–Chamberland filter:</strong> Ceramic filter that removes bacteria but not viruses.</li></ul><h2>Camping and travel</h2><ul><li><strong>Halazone tablets:</strong> 0.5 g for 20 L of water (as stated in Haroon).</li><li><strong>Iodine:</strong> 2 drops of 2% iodine solution per litre.</li></ul><h2>Heavily polluted water</h2><p>Use <strong>superchlorination followed by dechlorination</strong>.</p><div class=\"call\"><strong>Haroon Pearl · AMC 2023:</strong> Boiling is the best household water-purification method. Ordinary chlorination may not reliably remove amoebic cysts; filtration or boiling is useful.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Well Disinfection and Swimming-Pool Sanitation","lo":"Haroon · Well disinfection and swimming pools","intro":"Well disinfection uses chlorine-demand testing to estimate the required bleaching powder; swimming pools can transmit eye, ear and skin infections.","body":"<h2>Horrock's apparatus</h2><ul><li>Used to determine the chlorine demand of well water.</li><li><strong>Blue cup:</strong> Measures bleaching powder and prepares the stock solution.</li><li><strong>White cups:</strong> Starch–iodine test; blue colour indicates free chlorine.</li></ul><p><strong>Double-pot method:</strong> Provides continuous chlorination of wells, particularly during emergencies and epidemics.</p><h2>Swimming-pool infections</h2><ul><li>Trachoma.</li><li>Conjunctivitis.</li><li>Otitis media.</li><li>Athlete's foot (fungal infection).</li></ul><div class=\"call\"><strong>Exam recall:</strong> Horrock's apparatus → chlorine demand of well water. Double-pot method → continuous well chlorination. Swimming pools → eye, ear and fungal skin infections.</div>"},{"block":"EXCEL","chapter":"1 · Environment & Water","title":"Water: High-Yield MCQ Review","lo":"Haroon · KMU and affiliated-college past-paper pointers","intro":"Rapid recall of the repeatedly tested distinctions, values and methods from the supplied Haroon notes.","body":"<h2>Sources and pollution</h2><ul><li><strong>Surface water:</strong> Rivers, lakes and ponds; easily exposed to pollution <span class=\"tag\">KIMS 2024</span>.</li><li><strong>Spring:</strong> Groundwater emerging naturally at the surface <span class=\"tag\">KMU</span>.</li><li><strong>Biodegradable pollutant:</strong> Household sewage <span class=\"tag\">NWSM 2025</span>.</li><li><strong>Non-degradable pollutant:</strong> Persistent industrial chemicals/insecticides <span class=\"tag\">KMU 2022</span>.</li><li><strong>Nonpoint source:</strong> Diffuse fertiliser runoff <span class=\"tag\">KMU 2022</span>.</li></ul><h2>Diseases and chemical hazards</h2><ul><li><strong>Waterborne bacterial diseases:</strong> Typhoid, cholera and dysentery.</li><li><strong>Amoebic cysts:</strong> May resist ordinary chlorination.</li><li><strong>Blue baby syndrome:</strong> Nitrate-rich water used for infant formula <span class=\"tag\">KMC 2026</span>.</li><li><strong>Fluoride &gt;1.5 mg/L:</strong> Dental fluorosis <span class=\"tag\">KMC 2024</span>.</li><li><strong>Scabies:</strong> Water-washed disease; improve water access and hygiene <span class=\"tag\">GMC 2024</span>.</li></ul><h2>Quality and purification</h2><ul><li><strong>Turbidity:</strong> Quickest/easiest physical assessment.</li><li><strong>E. coli:</strong> Recent faecal contamination; target 0/100 mL.</li><li><strong>Nitrites:</strong> Recent organic pollution; nitrates may indicate older pollution.</li><li><strong>BOD:</strong> Quantitative indicator of organic pollution.</li><li><strong>Slow sand size:</strong> 0.2–0.3 mm; <strong>rapid sand:</strong> 0.6–2.0 mm.</li><li><strong>Slow sand cleaning:</strong> Scraping; <strong>rapid sand:</strong> Backwashing.</li><li><strong>Free residual chlorine:</strong> At least 0.5 mg/L after 1 hour.</li></ul><div class=\"call\"><strong>Past-paper note:</strong> The college/year tags above are transcribed from the supplied Haroon notes; they are retained as source labels, not independently verified past-paper citations.</div>"}]
+const $=id=>document.getElementById(id);
+
+function readJSON(key,fallback){
+ try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw);}
+ catch{return fallback;}
+}
+function readText(key,fallback){
+ try{const raw=localStorage.getItem(key);return raw===null?fallback:raw;}
+ catch{return fallback;}
+}
+function showStorageStatus(message){
+ const el=$("storageStatus");
+ if(!el)return;
+ el.textContent=message||"";
+ el.hidden=!message;
+}
+function writeJSON(key,value){
+ try{localStorage.setItem(key,JSON.stringify(value));showStorageStatus("");return true;}
+ catch(error){
+  showStorageStatus("Your browser could not save this change. Local storage may be full; clear older pen marks or browser site data, then try again.");
+  return false;
+ }
+}
+function writeText(key,value){
+ try{localStorage.setItem(key,String(value));return true;}
+ catch{return false;}
+}
+function slug(value){
+ return String(value).normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+}
+lessons.forEach(lesson=>{
+ lesson.id="block-"+slug(lesson.block)+"-"+slug(lesson.chapter)+"-"+slug(lesson.title);
+});
+function isTrackable(lesson){return !/content pending|block j · overview/i.test(lesson.title);}
+const trackableLessons=lessons.filter(isTrackable);
+
+function migrateIndexedMap(value){
+ const source=value&&typeof value==="object"&&!Array.isArray(value)?value:{};
+ const migrated={};
+ Object.entries(source).forEach(([key,item])=>{if(!/^\d+$/.test(key))migrated[key]=item;});
+ Object.entries(source).forEach(([key,item])=>{
+  if(!/^\d+$/.test(key))return;
+  const lesson=lessons[Number(key)];
+  if(lesson&&migrated[lesson.id]===undefined)migrated[lesson.id]=item;
+ });
+ return migrated;
+}
+const savedHighlights=migrateIndexedMap(readJSON("excel-reader-highlights",{}));
+const penStrokes=migrateIndexedMap(readJSON("excel-pen-strokes",{}));
+writeJSON("excel-reader-highlights",savedHighlights);
+writeJSON("excel-pen-strokes",penStrokes);
+
+const oldCompleted=readJSON("excel-completed",[]);
+const completed=new Set((Array.isArray(oldCompleted)?oldCompleted:[]).map(value=>{
+ if(typeof value==="number")return lessons[value]&&lessons[value].id;
+ return value;
+}).filter(id=>typeof id==="string"&&trackableLessons.some(lesson=>lesson.id===id)));
+writeJSON("excel-completed",[...completed]);
+
+let readingFontSize=15;
+const readingHint=document.querySelector(".tool-hint");
+const readingHintBase=readingHint?readingHint.textContent:"";
+function setReadingFontSize(next){readingFontSize=Math.max(12,Math.min(22,next));$("paperStage").style.zoom=String(readingFontSize/15);if(readingHint)readingHint.textContent=readingHintBase+" · Current text size: "+readingFontSize+"px";}
+document.addEventListener("keydown",event=>{
+ const target=event.target,isEditing=target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+ if(isEditing||!(event.ctrlKey||event.metaKey)||event.altKey)return;
+ const increase=event.key==="+"||event.key==="="||event.key==="Add"||event.code==="Equal"||event.code==="NumpadAdd";
+ const decrease=event.key==="-"||event.key==="_"||event.key==="Subtract"||event.code==="Minus"||event.code==="NumpadSubtract";
+ if(increase){event.preventDefault();event.stopPropagation();setReadingFontSize(readingFontSize+1);}
+ else if(decrease){event.preventDefault();event.stopPropagation();setReadingFontSize(readingFontSize-1);}
+ else if(event.key==="0"||event.code==="Digit0"||event.code==="Numpad0"){event.preventDefault();event.stopPropagation();setReadingFontSize(15);}
+},true);
+setReadingFontSize(readingFontSize);
+const savedCurrentIdRaw=readText("excel-current-id","");
+const savedCurrentRaw=readText("excel-current","");
+const savedCurrent=savedCurrentRaw===""?null:Number(savedCurrentRaw);
+const savedCurrentId=savedCurrentIdRaw||(Number.isInteger(savedCurrent)&&lessons[savedCurrent]?lessons[savedCurrent].id:null);
+const blockOrder={EXCEL:0};
+lessons.sort((a,b)=>(blockOrder[a.block]??99)-(blockOrder[b.block]??99));
+const defaultCurrent=Math.max(0,lessons.findIndex(lesson=>lesson.block==="EXCEL"&&lesson.title==="Excel Room · Environment & Water"));
+let current=savedCurrentId?Math.max(0,lessons.findIndex(lesson=>lesson.id===savedCurrentId)):defaultCurrent;
+writeText("excel-current",String(current));
+writeText("excel-current-id",lessons[current]?.id||"");
+let highlightMode=false,penMode=false,eraserMode=false,highlightColor="sun",penColor="#315d49",penWidth=2.5;
+let activeStroke=null,activeEraser=false,penDrawQueued=false,selectedWebText="",navSearchOpenState=null;
+const penColors={ink:"#315d49",blue:"#477cb8",berry:"#a85d73",charcoal:"#4a514d"};
+const MAX_STROKES_PER_HEADING=24,MAX_POINTS_PER_STROKE=450,MIN_POINT_DISTANCE=2.5;
+
+function renderNav(){
+ const tree=$("tree");
+ const search=$("treeSearch");
+ const query=(search?search.value:"").trim().toLocaleLowerCase();
+ const wasSearching=tree.dataset.searching==="true";
+ let openBlocks,openChapters;
+ if(query&&!wasSearching){
+  navSearchOpenState={blocks:[...tree.querySelectorAll(".block-group[open]")].map(d=>d.dataset.block),chapters:[...tree.querySelectorAll(".chapter-group[open]")].map(d=>d.dataset.key)};
+  openBlocks=new Set();openChapters=new Set();
+ }else if(!query&&wasSearching&&navSearchOpenState){
+  openBlocks=new Set(navSearchOpenState.blocks);openChapters=new Set(navSearchOpenState.chapters);
+  navSearchOpenState=null;
+ }else{
+  openBlocks=new Set([...tree.querySelectorAll(".block-group[open]")].map(d=>d.dataset.block));
+  openChapters=new Set([...tree.querySelectorAll(".chapter-group[open]")].map(d=>d.dataset.key));
+ }
+ tree.dataset.searching=query?"true":"false";
+ const doneCount=trackableLessons.filter(lesson=>completed.has(lesson.id)).length;
+ const pct=Math.round(trackableLessons.length?doneCount/trackableLessons.length*100:0);
+ $("navProgressLabel").textContent=doneCount+" of "+trackableLessons.length+" headings completed";
+ $("navProgressPct").textContent=pct+"%";
+ $("navProgressBar").style.width=pct+"%";
+ tree.replaceChildren();
+ let resultsCount=0;
+ const blocks=[...new Set(lessons.map(x=>x.block))];
+ blocks.forEach(block=>{
+  const blockLessons=lessons.map((lesson,index)=>({lesson,index})).filter(x=>x.lesson.block===block);
+  const chapters=[...new Set(blockLessons.map(x=>x.lesson.chapter))];
+  const chapterMatches=chapters.map(chapter=>{
+   const entries=blockLessons.filter(x=>x.lesson.chapter===chapter);
+   const matches=query?entries.filter(({lesson})=>{
+    const searchable=(lesson.title+" "+lesson.chapter+" "+lesson.intro+" "+lesson.body.replace(/<[^>]*>/g," ")).toLocaleLowerCase();
+    return searchable.includes(query);
+   }):entries;
+   return {chapter,entries,matches};
+  }).filter(x=>!query||x.matches.length);
+  if(query&&!chapterMatches.length)return;
+  resultsCount+=chapterMatches.reduce((total,x)=>total+x.matches.length,0);
+  const bd=document.createElement("details");
+  bd.className="block-group";
+  bd.dataset.block=block;
+  const blockIsCurrent=blockLessons.some(x=>x.index===current);
+  bd.open=query||openBlocks.has(block)||blockIsCurrent;
+  const bs=document.createElement("summary");
+  bs.className="tree-block-toggle";
+  const blockChevron=document.createElement("span");
+  blockChevron.className="tree-chevron";
+  blockChevron.setAttribute("aria-hidden","true");
+  const blockName=document.createElement("span");
+  blockName.className="tree-block-name";
+  blockName.textContent=block==="EXCEL"?"EXCEL ROOM":"BLOCK "+block;
+  const blockCount=document.createElement("span");
+  blockCount.className="tree-block-count";
+  const visibleTopics=chapterMatches.length;
+  const headingCount=chapterMatches.reduce((total,x)=>total+x.matches.filter(e=>isTrackable(e.lesson)).length,0);
+  blockCount.textContent=visibleTopics+" topics · "+headingCount+" headings";
+  bs.append(blockChevron,blockName,blockCount);
+  bd.append(bs);
+  chapterMatches.forEach(({chapter,entries,matches})=>{
+   const key=block+"|"+chapter;
+   const cd=document.createElement("details");
+   cd.className="chapter-group";
+   cd.dataset.key=key;
+   const chapterIsCurrent=entries.some(x=>x.index===current);
+   cd.open=!!query||openChapters.has(key)||chapterIsCurrent;
+   const cs=document.createElement("summary");
+   const sectionChevron=document.createElement("span");
+   sectionChevron.className="tree-chevron";
+   sectionChevron.setAttribute("aria-hidden","true");
+   const sectionNumber=document.createElement("span");
+   sectionNumber.className="tree-section-number";
+   const numberMatch=chapter.match(/^\s*(\d+)/);
+   sectionNumber.textContent=numberMatch?numberMatch[1].padStart(2,"0"):"—";
+   sectionNumber.setAttribute("aria-hidden","true");
+   const main=document.createElement("span");
+   main.className="tree-section-main";
+   const name=document.createElement("span");
+   name.className="tree-section-name";
+   name.textContent=chapter.replace(/^\s*\d+\s*[·—:-]\s*/,"");
+   const sectionTotal=entries.filter(x=>isTrackable(x.lesson)).length;
+   const sectionDone=entries.filter(x=>isTrackable(x.lesson)&&completed.has(x.lesson.id)).length;
+   const sectionPct=Math.round(sectionTotal?sectionDone/sectionTotal*100:0);
+   const meta=document.createElement("span");
+   meta.className="tree-section-meta";
+   meta.textContent=sectionTotal?sectionDone+" of "+sectionTotal+" headings completed":"Content coming soon";
+   const meter=document.createElement("span");
+   meter.className="tree-section-meter";
+   const fill=document.createElement("span");
+   fill.style.width=sectionPct+"%";
+   meter.append(fill);
+   main.append(name,meta,meter);
+   const count=document.createElement("span");
+   count.className="tree-section-count";
+   count.textContent=sectionTotal?sectionDone+"/"+sectionTotal:"—";
+   cs.append(sectionChevron,sectionNumber,main,count);
+   cd.append(cs);
+   const list=document.createElement("div");
+   list.className="lesson-list";
+   matches.forEach(({lesson,index})=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="item"+(completed.has(lesson.id)?" done":"")+(index===current?" active":"");
+    if(index===current)button.setAttribute("aria-current","page");
+    button.setAttribute("aria-label","Open "+lesson.title+(completed.has(lesson.id)?", completed":""));
+    const marker=document.createElement("span");
+    marker.className="tree-item-index";
+    marker.textContent=completed.has(lesson.id)?"✓":String(entries.findIndex(x=>x.index===index)+1).padStart(2,"0");
+    marker.setAttribute("aria-hidden","true");
+    const title=document.createElement("span");
+    title.className="tree-item-title";
+    title.textContent=lesson.title;
+    button.append(marker,title);
+    button.onclick=()=>{
+     current=index;
+     if(search)search.value="";
+     setDrawer(false);
+     render();
+    };
+    list.append(button);
+   });
+   cd.append(list);
+   bd.append(cd);
+  });
+  tree.append(bd);
+ });
+ const status=$("treeSearchStatus");
+ if(query){
+  status.textContent=resultsCount+" matching headings";
+  if(!resultsCount){
+   const empty=document.createElement("div");
+   empty.className="tree-empty";
+   empty.textContent="No matching headings. Try another term.";
+   tree.append(empty);
+  }
+ }else status.textContent=chaptersStatusText();
+ function chaptersStatusText(){
+  const topicCount=[...new Set(trackableLessons.map(x=>x.chapter))].length;
+  return topicCount+" topics · "+trackableLessons.length+" headings";
+ }
+}
+function formatLessonMarkup(markup){
+ const template=document.createElement('template');
+ template.innerHTML=markup;
+ const targets=template.content.querySelectorAll('li,p,td,th');
+ targets.forEach(element=>{
+  const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
+  const nodes=[];let node;
+  while((node=walker.nextNode())){
+   if(node.parentElement&&node.parentElement.closest('.tag,.reader-highlight'))continue;
+   if(node.nodeValue.includes('; '))nodes.push(node);
+  }
+  nodes.forEach(textNode=>{
+   const parts=textNode.nodeValue.split('; ');
+   if(parts.length<2||!textNode.parentNode)return;
+   const fragment=document.createDocumentFragment();
+   parts.forEach((part,index)=>{
+    if(index)fragment.append(document.createTextNode(';'));
+    fragment.append(document.createTextNode(part));
+    if(index<parts.length-1){
+     const br=document.createElement('br');
+     br.className='fact-break';
+     fragment.append(br);
+    }
+   });
+   textNode.parentNode.replaceChild(fragment,textNode);
+  });
+ });
+ return template.innerHTML;
+}
+function mergeSavedLessonVisuals(savedMarkup,latestMarkup){
+ if(!latestMarkup||!latestMarkup.includes("visual-aid"))return savedMarkup;
+ const saved=document.createElement("template");
+ saved.innerHTML=savedMarkup||"";
+ const latest=document.createElement("template");
+ latest.innerHTML=latestMarkup;
+ const existing=new Set([...saved.content.querySelectorAll(".visual-aid")].map(fig=>fig.getAttribute("aria-label")||fig.textContent.trim().slice(0,100)));
+ latest.content.querySelectorAll(".visual-aid").forEach(fig=>{
+  const key=fig.getAttribute("aria-label")||fig.textContent.trim().slice(0,100);
+  if(!existing.has(key)){saved.content.appendChild(fig.cloneNode(true));existing.add(key);}
+ });
+ return saved.innerHTML;
+}
+function render(){
+ const d=lessons[current],trackable=isTrackable(d),doneCount=trackableLessons.filter(lesson=>completed.has(lesson.id)).length;
+ selectedWebText="";hideSelectionMenu();
+ document.title=d.title+" · Excel Study Room";
+ $("crumb").textContent="EXCEL ROOM / "+d.chapter;
+ $("eyebrow").textContent="EXCEL ROOM · "+d.chapter;
+ $("title").textContent=d.title;$("intro").textContent=d.intro;$("lo").textContent=d.lo;
+ const mcqReview=/High-Yield MCQ Review/i.test(d.title);
+ $("lesson").classList.toggle("mcq-review",mcqReview);
+ const savedMarkup=savedHighlights[d.id];
+ $("lesson").innerHTML=formatLessonMarkup(savedMarkup?mergeSavedLessonVisuals(savedMarkup,d.body):d.body);
+ const blockLessons=lessons.map((lesson,index)=>({lesson,index})).filter(item=>item.lesson.block===d.block);
+ const blockPosition=blockLessons.findIndex(item=>item.index===current)+1;
+ $("count").textContent=blockPosition+" of "+blockLessons.length+" headings · Block "+d.block;
+ $("penCanvas").classList.toggle("drawing",penMode);$("penCanvas").classList.toggle("erasing",eraserMode);
+ $("penCanvas").style.pointerEvents=(penMode||eraserMode)?"auto":"none";
+ $("penToggle").classList.toggle("active",penMode);$("penToggle").setAttribute("aria-pressed",String(penMode));
+ $("highlightToggle").classList.toggle("active",highlightMode);$("highlightToggle").setAttribute("aria-pressed",String(highlightMode));
+ $("eraserToggle").classList.toggle("active",eraserMode);$("eraserToggle").setAttribute("aria-pressed",String(eraserMode));
+ $("completeRow").hidden=!trackable;
+ $("prev").disabled=current===0;$("next").disabled=current===lessons.length-1;
+ $("mark").textContent=completed.has(d.id)?"✓ Heading completed — undo":"Mark heading complete ✓";
+ $("bar").style.width=(blockLessons.length?blockPosition/blockLessons.length*100:0)+"%";
+ $("progressLabel").textContent="Block "+d.block+" · heading progress";
+ $("progressPct").textContent=blockPosition+" / "+blockLessons.length;
+ writeText("excel-current",current);
+ writeText("excel-current-id",lessons[current]?.id||"");
+ renderNav();
+ requestAnimationFrame(resizePenCanvas);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function saveHighlights(){
+ const lesson=lessons[current];
+ savedHighlights[lesson.id]=$("lesson").innerHTML;
+ writeJSON("excel-reader-highlights",savedHighlights);
+}
+function removeHighlightAtPoint(clientX,clientY){
+ const canvas=$("penCanvas"),previousPointerEvents=canvas.style.pointerEvents;
+ canvas.style.pointerEvents="none";
+ const target=document.elementFromPoint(clientX,clientY);
+ canvas.style.pointerEvents=previousPointerEvents;
+ const mark=target&&target.closest?target.closest(".reader-highlight"):null;
+ if(!mark||!$("lesson").contains(mark))return false;
+ const parent=mark.parentNode;
+ while(mark.firstChild)parent.insertBefore(mark.firstChild,mark);
+ parent.removeChild(mark);
+ parent.normalize();
+ saveHighlights();
+ return true;
+}
+function erasePenAtPoint(clientX,clientY){
+ const stage=$("paperStage"),rect=stage.getBoundingClientRect();
+ if(rect.width<=0||rect.height<=0)return false;
+ const x=clientX-rect.left,y=clientY-rect.top;
+ const strokes=getCurrentStrokes();
+ let bestIndex=-1,bestDistance=Infinity;
+ const segmentDistance=(px,py,ax,ay,bx,by)=>{
+  const dx=bx-ax,dy=by-ay;
+  const lengthSquared=dx*dx+dy*dy;
+  const t=lengthSquared?Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/lengthSquared)):0;
+  return Math.hypot(px-(ax+t*dx),py-(ay+t*dy));
+ };
+ strokes.forEach((stroke,index)=>{
+  const points=stroke.points||[];
+  if(!points.length)return;
+  let distance=Infinity;
+  if(points.length===1){
+   distance=Math.hypot(x-points[0].x*rect.width,y-points[0].y*rect.height);
+  }else{
+   for(let i=1;i<points.length;i++){
+    const a=points[i-1],b=points[i];
+    distance=Math.min(distance,segmentDistance(x,y,a.x*rect.width,a.y*rect.height,b.x*rect.width,b.y*rect.height));
+   }
+  }
+  const hitRadius=Math.max(11,(Number(stroke.width)||2)/2+7);
+  if(distance<=hitRadius&&distance<bestDistance){bestDistance=distance;bestIndex=index;}
+ });
+ if(bestIndex<0)return false;
+ strokes.splice(bestIndex,1);
+ persistPen();
+ schedulePenDraw();
+ return true;
+}
+function eraseAnnotationAtPoint(clientX,clientY){
+ if(removeHighlightAtPoint(clientX,clientY))return true;
+ return erasePenAtPoint(clientX,clientY);
+}
+function clearCurrentPageAnnotations(){
+ const lesson=lessons[current];
+ const hasHighlights=!!$("lesson").querySelector(".reader-highlight");
+ const hasLines=Array.isArray(penStrokes[lesson.id])&&penStrokes[lesson.id].length>0;
+ if(!hasHighlights&&!hasLines){
+  showStorageStatus("There are no saved highlights or pen lines on this heading.");
+  return;
+ }
+ if(!confirm("Remove every highlight and pen line from “"+lesson.title+"”? This affects only this heading."))return;
+ delete savedHighlights[lesson.id];
+ delete penStrokes[lesson.id];
+ activeStroke=null;activeEraser=false;
+ const highlightsSaved=writeJSON("excel-reader-highlights",savedHighlights);
+ const penSaved=writeJSON("excel-pen-strokes",penStrokes);
+ $("lesson").innerHTML=formatLessonMarkup(lesson.body);
+ schedulePenDraw();
+ if(!highlightsSaved||!penSaved){
+  showStorageStatus("The page was cleared on screen, but the browser could not save both changes. Some annotations may return after refresh.");
+  return;
+ }
+ showStorageStatus("All highlights and pen lines removed from this heading.");
+ setEraserMode(false);
+}
+function applySelectionHighlight(){
+ if(!highlightMode)return;
+ const selection=window.getSelection();
+ if(!selection||selection.isCollapsed||!selection.toString().trim())return;
+ const range=selection.getRangeAt(0);
+ const root=$("lesson");
+ if(!root.contains(range.commonAncestorContainer))return;
+
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const nodes=[];let node;
+ while((node=walker.nextNode())){
+  if(!range.intersectsNode(node))continue;
+  if(node.parentElement&&node.parentElement.closest(".reader-highlight,.tag,button"))continue;
+  const start=node===range.startContainer?range.startOffset:0;
+  const end=node===range.endContainer?range.endOffset:node.nodeValue.length;
+  const safeStart=Math.max(0,Math.min(start,node.nodeValue.length));
+  const safeEnd=Math.max(safeStart,Math.min(end,node.nodeValue.length));
+  if(safeEnd>safeStart)nodes.push({node,start:safeStart,end:safeEnd});
+ }
+ let applied=false;
+ for(let i=nodes.length-1;i>=0;i--){
+  const item=nodes[i],value=item.node.nodeValue,fragment=document.createDocumentFragment();
+  if(item.start)fragment.append(document.createTextNode(value.slice(0,item.start)));
+  const mark=document.createElement("span");
+  mark.className="reader-highlight hl-"+highlightColor;
+  mark.textContent=value.slice(item.start,item.end);
+  fragment.append(mark);
+  if(item.end<value.length)fragment.append(document.createTextNode(value.slice(item.end)));
+  if(item.node.parentNode){item.node.parentNode.replaceChild(fragment,item.node);applied=true;}
+ }
+ selection.removeAllRanges();
+ if(applied)saveHighlights();
+}
+function refreshAnnotationModes(){
+ $("highlightPanel").hidden=!highlightMode;
+ $("penPanel").hidden=!penMode;
+ $("eraserPanel").hidden=!eraserMode;
+ $("highlightToggle").classList.toggle("active",highlightMode);
+ $("highlightToggle").setAttribute("aria-pressed",String(highlightMode));
+ $("penToggle").classList.toggle("active",penMode);
+ $("penToggle").setAttribute("aria-pressed",String(penMode));
+ $("eraserToggle").classList.toggle("active",eraserMode);
+ $("eraserToggle").setAttribute("aria-pressed",String(eraserMode));
+ const canvas=$("penCanvas");
+ canvas.classList.toggle("drawing",penMode);
+ canvas.classList.toggle("erasing",eraserMode);
+ canvas.style.pointerEvents=(penMode||eraserMode)?"auto":"none";
+}
+function setHighlightMode(active){
+ highlightMode=active;penMode=false;eraserMode=false;activeEraser=false;
+ refreshAnnotationModes();
+}
+function setPenMode(active){
+ penMode=active;highlightMode=false;eraserMode=false;activeEraser=false;
+ refreshAnnotationModes();
+ if(active)requestAnimationFrame(resizePenCanvas);
+}
+function setEraserMode(active){
+ eraserMode=active;highlightMode=false;penMode=false;activeEraser=false;
+ refreshAnnotationModes();
+ if(active)requestAnimationFrame(resizePenCanvas);
+}
+function getCurrentStrokes(){
+ const id=lessons[current].id;
+ if(!Array.isArray(penStrokes[id]))penStrokes[id]=[];
+ return penStrokes[id];
+}
+function persistPen(){writeJSON("excel-pen-strokes",penStrokes);}
+function drawPen(){
+ const canvas=$("penCanvas"),stage=$("paperStage");if(!canvas||!stage)return;
+ const rect=stage.getBoundingClientRect(),ratio=Math.min(2,Math.max(1,window.devicePixelRatio||1));
+ const ctx=canvas.getContext("2d");
+ ctx.setTransform(ratio,0,0,ratio,0,0);
+ ctx.clearRect(0,0,canvas.width/ratio,canvas.height/ratio);
+ (penStrokes[lessons[current].id]||[]).forEach(stroke=>{
+  if(!stroke.points||!stroke.points.length)return;
+  ctx.strokeStyle=stroke.color;ctx.fillStyle=stroke.color;ctx.lineWidth=stroke.width;ctx.lineCap="round";ctx.lineJoin="round";
+  if(stroke.points.length===1){
+   const point=stroke.points[0];ctx.beginPath();ctx.arc(point.x*rect.width,point.y*rect.height,stroke.width/2,0,Math.PI*2);ctx.fill();return;
+  }
+  ctx.beginPath();
+  stroke.points.forEach((point,index)=>{
+   const x=point.x*rect.width,y=point.y*rect.height;
+   if(index===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+ });
+}
+function schedulePenDraw(){
+ if(penDrawQueued)return;
+ penDrawQueued=true;
+ requestAnimationFrame(()=>{penDrawQueued=false;drawPen();});
+}
+function resizePenCanvas(){
+ const canvas=$("penCanvas"),stage=$("paperStage");if(!canvas||!stage)return;
+ const rect=stage.getBoundingClientRect(),ratio=Math.min(2,Math.max(1,window.devicePixelRatio||1));
+ if(rect.width<=0||rect.height<=0)return;
+ canvas.width=Math.max(1,Math.round(rect.width*ratio));canvas.height=Math.max(1,Math.round(rect.height*ratio));
+ canvas.style.width=rect.width+"px";canvas.style.height=rect.height+"px";
+ drawPen();
+}
+
+function hideSelectionMenu(){
+ const menu=$("selectionMenu");if(menu)menu.hidden=true;
+}
+function showSelectionMenu(event){
+ const selection=window.getSelection();
+ if(!selection||selection.isCollapsed)return;
+ const range=selection.getRangeAt(0),root=$("lesson");
+ if(!root.contains(range.commonAncestorContainer))return;
+ const value=selection.toString().replace(/\s+/g," ").trim();
+ if(!value)return;
+ selectedWebText=value.slice(0,1500);
+ $("selectionPreview").textContent="“"+(selectedWebText.length>105?selectedWebText.slice(0,105)+"…":selectedWebText)+"”";
+ const menu=$("selectionMenu");
+ menu.hidden=false;
+ menu.style.left=Math.max(10,Math.min(event.clientX,window.innerWidth-295))+"px";
+ menu.style.top=Math.max(10,Math.min(event.clientY,window.innerHeight-100))+"px";
+ requestAnimationFrame(()=>{
+  const rect=menu.getBoundingClientRect();
+  menu.style.left=Math.max(10,Math.min(event.clientX,window.innerWidth-rect.width-10))+"px";
+  menu.style.top=Math.max(10,Math.min(event.clientY,window.innerHeight-rect.height-10))+"px";
+ });
+}
+$("lesson").addEventListener("mouseup",applySelectionHighlight);
+$("lesson").addEventListener("touchend",()=>{if(highlightMode)setTimeout(applySelectionHighlight,0);});
+$("lesson").addEventListener("contextmenu",event=>{
+ const selection=window.getSelection();
+ if(!selection||selection.isCollapsed)return;
+ const range=selection.getRangeAt(0);
+ if(!$("lesson").contains(range.commonAncestorContainer))return;
+ event.preventDefault();showSelectionMenu(event);
+});
+$("searchWebAction").addEventListener("click",()=>{
+ if(!selectedWebText)return;
+ const url="https://www.bing.com/search?q="+encodeURIComponent(selectedWebText);
+ window.open(url,"_blank","noopener,noreferrer");
+ hideSelectionMenu();selectedWebText="";
+});
+document.addEventListener("pointerdown",event=>{
+ if(!$("selectionMenu").hidden&&!$("selectionMenu").contains(event.target))hideSelectionMenu();
+});
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){
+  hideSelectionMenu();
+  const search=$("treeSearch");
+  if(search&&search.value){
+   search.value="";
+   renderNav();
+   return;
+  }
+  if($("sidebar").classList.contains("open"))setDrawer(false);
+  return;
+ }
+ const target=event.target;
+ const isEditing=target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+ const inSearch=target&&target.closest&&target.closest("#sidebar");
+ if(isEditing)return;
+ if((event.ctrlKey||event.metaKey)&&!event.altKey&&event.key.toLowerCase()==="k"){
+  event.preventDefault();
+  setDrawer(true);
+  requestAnimationFrame(()=>$("treeSearch").focus());
+  return;
+ }
+ if((event.ctrlKey||event.metaKey)&&!event.altKey&&event.key==="Home"){
+  event.preventDefault();
+  goHome();
+  return;
+ }
+ if(event.altKey||event.ctrlKey||event.metaKey||inSearch)return;
+ const shortcut=event.key.toLowerCase(),activeLesson=lessons[current];
+ const runShortcut=id=>{const button=$(id);if(button&&!button.disabled){event.preventDefault();button.click();}};
+ if(shortcut==="m"&&activeLesson){
+  if(event.shiftKey&&completed.has(activeLesson.id))runShortcut("mark");
+  else if(!event.shiftKey&&!completed.has(activeLesson.id))runShortcut("mark");
+  return;
+ }
+ if(event.shiftKey)return;
+ const shortcutButtons={f:"fullscreenToggle",h:"highlightToggle",p:"penToggle",e:"eraserToggle",t:"theme"};
+ if(shortcutButtons[shortcut]){runShortcut(shortcutButtons[shortcut]);return;}
+ let direction=0;
+ if(event.key==="ArrowRight"||event.key==="PageDown")direction=1;
+ else if(event.key==="ArrowLeft"||event.key==="PageUp")direction=-1;
+ if(!direction)return;
+ const next=Math.max(0,Math.min(lessons.length-1,current+direction));
+ if(next===current)return;
+ event.preventDefault();
+ current=next;
+ render();
+});
+window.addEventListener("scroll",hideSelectionMenu,true);
+window.addEventListener("resize",()=>{hideSelectionMenu();requestAnimationFrame(resizePenCanvas);});
+
+ $("highlightToggle").onclick=()=>setHighlightMode(!highlightMode);
+$("penToggle").onclick=()=>setPenMode(!penMode);
+$("eraserToggle").onclick=()=>setEraserMode(!eraserMode);
+$("clearPageAnnotations").onclick=clearCurrentPageAnnotations;
+document.querySelectorAll("[data-highlight]").forEach(button=>button.onclick=()=>{
+ highlightColor=button.dataset.highlight;
+ document.querySelectorAll("[data-highlight]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+});
+document.querySelectorAll("[data-pen]").forEach(button=>button.onclick=()=>{
+ penColor=penColors[button.dataset.pen];
+ document.querySelectorAll("[data-pen]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+});
+$("penSize").addEventListener("input",event=>{
+ penWidth=Number(event.target.value);$("penSizeValue").textContent=penWidth;
+});
+$("undoPen").onclick=()=>{
+ const strokes=getCurrentStrokes();strokes.pop();persistPen();schedulePenDraw();
+};
+$("clearPen").onclick=()=>{
+ const strokes=getCurrentStrokes();if(!strokes.length)return;
+ if(!confirm("Clear all pen marks on this heading?"))return;
+ penStrokes[lessons[current].id]=[];persistPen();schedulePenDraw();
+};
+$("penCanvas").addEventListener("pointerdown",event=>{
+ if(eraserMode){
+  event.preventDefault();
+  activeEraser=true;
+  $("penCanvas").setPointerCapture(event.pointerId);
+  eraseAnnotationAtPoint(event.clientX,event.clientY);
+  return;
+ }
+ if(!penMode)return;
+ const rect=$("paperStage").getBoundingClientRect();
+ if(rect.width<=0||rect.height<=0)return;
+ const strokes=getCurrentStrokes();
+ if(strokes.length>=MAX_STROKES_PER_HEADING){
+  showStorageStatus("This heading has reached its pen-mark limit. Undo or clear older strokes to draw more.");
+  return;
+ }
+ event.preventDefault();
+ activeStroke={color:penColor,width:penWidth,points:[{x:(event.clientX-rect.left)/rect.width,y:(event.clientY-rect.top)/rect.height}]};
+ strokes.push(activeStroke);
+ $("penCanvas").setPointerCapture(event.pointerId);
+ schedulePenDraw();
+});
+$("penCanvas").addEventListener("pointermove",event=>{
+ if(eraserMode&&activeEraser){
+  eraseAnnotationAtPoint(event.clientX,event.clientY);
+  return;
+ }
+ if(!activeStroke||!penMode)return;
+ const rect=$("paperStage").getBoundingClientRect();
+ if(rect.width<=0||rect.height<=0)return;
+ const x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;
+ const last=activeStroke.points[activeStroke.points.length-1];
+ const dx=(x-last.x)*rect.width,dy=(y-last.y)*rect.height;
+ if(dx*dx+dy*dy<MIN_POINT_DISTANCE*MIN_POINT_DISTANCE)return;
+ if(activeStroke.points.length>=MAX_POINTS_PER_STROKE)return;
+ activeStroke.points.push({x:Number(x.toFixed(4)),y:Number(y.toFixed(4))});
+ schedulePenDraw();
+});
+function finishPenStroke(){
+ if(activeEraser){activeEraser=false;return;}
+ if(!activeStroke)return;
+ activeStroke=null;persistPen();schedulePenDraw();
+}
+$("penCanvas").addEventListener("pointerup",finishPenStroke);
+$("penCanvas").addEventListener("pointercancel",finishPenStroke);
+$("penCanvas").addEventListener("lostpointercapture",finishPenStroke);
+
+$("prev").onclick=()=>{if(current>0){current--;render();}};
+$("next").onclick=()=>{if(current<lessons.length-1){current++;render();}};
+$("mark").onclick=()=>{
+ const lesson=lessons[current];if(!isTrackable(lesson))return;
+ if(completed.has(lesson.id))completed.delete(lesson.id);else completed.add(lesson.id);
+ writeJSON("excel-completed",[...completed]);render();
+};
+function setDrawer(open){
+ const side=$("sidebar"),backdrop=$("drawerBackdrop"),toggle=$("menuToggle");
+ side.classList.toggle("open",open);backdrop.classList.toggle("open",open);
+ document.body.classList.toggle("drawer-open",open);
+ toggle.setAttribute("aria-expanded",String(open));
+ toggle.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu");
+ toggle.textContent=open?"×":"☰";
+ if(open){
+  requestAnimationFrame(()=>{
+   const active=side.querySelector(".item.active");
+   if(active)active.scrollIntoView({block:"nearest"});
+  });
+ }else{
+  toggle.focus({preventScroll:true});
+ }
+}
+$("menuToggle").onclick=()=>setDrawer(!$("sidebar").classList.contains("open"));
+$("sideClose").onclick=()=>setDrawer(false);
+$("drawerBackdrop").onclick=()=>setDrawer(false);
+$("treeSearch").addEventListener("input",renderNav);
+function setTheme(theme){
+ const mode=["light","dark","luxe","neon","glass","obsidian"].includes(theme)?theme:"light";
+ const labels={light:"Light",dark:"Dark",luxe:"Luxe",neon:"Neon",glass:"Aurora Glass",obsidian:"Obsidian Aurora"};
+ const icons={light:"☀",dark:"☾",luxe:"✦",neon:"✧",glass:"◈",obsidian:"✺"};
+ document.documentElement.dataset.theme=mode;
+ const button=$("theme");
+ if(button){
+  button.textContent=icons[mode]+" "+labels[mode];
+  button.setAttribute("aria-label","Current theme: "+labels[mode]+". Click to switch appearance.");
+  button.title="Current appearance: "+labels[mode]+". Click to cycle Light, Dark, Luxe, Neon, Aurora Glass and Obsidian Aurora.";
+ }
+}
+function getFullscreenElement(){
+ return document.fullscreenElement||document.webkitFullscreenElement||null;
+}
+function updateFullscreenButton(){
+ const active=!!getFullscreenElement();
+ const button=$("fullscreenToggle");
+ if(!button)return;
+ button.textContent="⛶";
+ button.setAttribute("aria-pressed",String(active));
+ button.setAttribute("aria-label",active?"Exit fullscreen":"Enter fullscreen");
+ button.title=active?"Exit fullscreen (Esc)":"Enter fullscreen";
+}
+async function toggleFullscreen(){
+ const status=$("fullscreenStatus");
+ if(status){status.hidden=true;status.textContent="";}
+ try{
+  if(getFullscreenElement()){
+   if(document.exitFullscreen)await document.exitFullscreen();
+   else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+   else throw new Error("Fullscreen exit is not supported by this browser.");
+  }else{
+   const root=document.documentElement;
+   if(root.requestFullscreen)await root.requestFullscreen();
+   else if(root.webkitRequestFullscreen)root.webkitRequestFullscreen();
+   else throw new Error("Fullscreen is not supported by this browser.");
+  }
+ }catch(error){
+  if(status){
+   status.textContent=error&&error.message?error.message:"Fullscreen could not be changed. Try again.";
+   status.hidden=false;
+  }
+ }
+ updateFullscreenButton();
+}
+$("fullscreenToggle").addEventListener("click",toggleFullscreen);
+document.addEventListener("fullscreenchange",updateFullscreenButton);
+document.addEventListener("webkitfullscreenchange",updateFullscreenButton);
+updateFullscreenButton();
+
+$("theme").onclick=()=>{
+ const modes=["light","dark","luxe","neon","glass","obsidian"];
+ const currentMode=document.documentElement.dataset.theme||"light";
+ const nextMode=modes[(modes.indexOf(currentMode)+1)%modes.length];
+ setTheme(nextMode);
+ writeText("excel-theme",nextMode);
+};
+const savedTheme=readText("excel-theme","light");
+setTheme(["light","dark","luxe","neon","glass","obsidian"].includes(savedTheme)?savedTheme:"light");
+
+if("ResizeObserver" in window){
+ const observer=new ResizeObserver(()=>requestAnimationFrame(resizePenCanvas));
+ observer.observe($("paperStage"));
+}
+
+render();
+
+</script>
+</body>
+</html>
