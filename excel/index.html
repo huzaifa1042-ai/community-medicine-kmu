@@ -643,6 +643,24 @@ h1{font-size:clamp(39px,5.3vw,60px);line-height:1.08;letter-spacing:-.025em;marg
 .quick-fact-detail{margin:0;color:var(--ink);font-size:13px;line-height:1.6}
 
 [data-theme=neon] .disease-recall,[data-theme=glass] .disease-recall,[data-theme=obsidian] .disease-recall{background:var(--paper);border-color:var(--line)}
+/* Sidebar reliability fixes */
+.side{height:100vh;height:100dvh;max-height:100dvh;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+.side-head{top:0}
+@media(min-width:901px){
+ .side{position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;transform:none!important;visibility:visible;pointer-events:auto}
+ .tree{flex:1 1 auto;min-height:0;overflow:visible}
+ .drawer-backdrop{display:none!important}
+ body.drawer-open{overflow:auto}
+}
+@media(max-width:900px){
+ .side{position:fixed;inset:0 auto 0 0;width:min(360px,92vw);height:100vh;height:100dvh;max-height:100dvh;transform:translate3d(-105%,0,0);visibility:hidden;pointer-events:none;transition:transform .24s ease,visibility .24s ease;z-index:1001;padding-top:max(19px,env(safe-area-inset-top));padding-bottom:max(19px,env(safe-area-inset-bottom))}
+ .side.open{transform:translate3d(0,0,0);visibility:visible;pointer-events:auto}
+ .drawer-backdrop{z-index:1000}
+ .drawer-backdrop.open{visibility:visible;pointer-events:auto}
+ .menu-btn{display:grid}
+ .main{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){.side{transition:none}}
 @media(max-width:760px){h1{font-size:clamp(35px,8vw,46px)}.wrap{width:min(100% - 30px,720px)}.disease-recall{padding:16px}.quick-fact-detail{font-size:12px}}
 
 </style>
@@ -1487,23 +1505,27 @@ $("mark").onclick=()=>{
 };
 function setDrawer(open){
  const side=$("sidebar"),backdrop=$("drawerBackdrop"),toggle=$("menuToggle");
- side.classList.toggle("open",open);backdrop.classList.toggle("open",open);
- document.body.classList.toggle("drawer-open",open);
- toggle.setAttribute("aria-expanded",String(open));
- toggle.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu");
- toggle.textContent=open?"×":"☰";
- if(open){
+ const mobile=window.matchMedia("(max-width: 900px)").matches;
+ const shouldOpen=mobile&&!!open;
+ side.classList.toggle("open",shouldOpen);backdrop.classList.toggle("open",shouldOpen);
+ document.body.classList.toggle("drawer-open",shouldOpen);
+ toggle.setAttribute("aria-expanded",String(shouldOpen));
+ toggle.setAttribute("aria-label",shouldOpen?"Close navigation menu":"Open navigation menu");
+ toggle.textContent=shouldOpen?"×":"☰";
+ if(shouldOpen){
   requestAnimationFrame(()=>{
    const active=side.querySelector(".item.active");
    if(active)active.scrollIntoView({block:"nearest"});
   });
- }else{
+ }else if(mobile){
   toggle.focus({preventScroll:true});
  }
 }
 $("menuToggle").onclick=()=>setDrawer(!$("sidebar").classList.contains("open"));
 $("sideClose").onclick=()=>setDrawer(false);
 $("drawerBackdrop").onclick=()=>setDrawer(false);
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&$("sidebar").classList.contains("open"))setDrawer(false);});
+window.addEventListener("resize",()=>{if(!window.matchMedia("(max-width: 900px)").matches)setDrawer(false);});
 $("treeSearch").addEventListener("input",renderNav);
 function setTheme(theme){
  const mode=["light","dark","luxe","neon","glass","obsidian"].includes(theme)?theme:"light";
