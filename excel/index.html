@@ -1081,33 +1081,6 @@ function renderDiseaseRecall(lesson){
  $("lesson").insertAdjacentElement("afterend",box);
 }
 
-function renderDiseaseRecall(lesson){
- const names=diseaseNamesByLesson[lesson.title];
- const old=document.querySelector(".disease-recall");
- if(old)old.remove();
- if(!names||!names.length)return;
- const box=document.createElement("section");
- box.className="disease-recall";
- box.setAttribute("aria-label","Disease names to know");
- const head=document.createElement("div");
- head.className="disease-recall-head";
- const title=document.createElement("strong");
- title.textContent="Disease Names to Know";
- const note=document.createElement("span");
- note.textContent="Names only";
- head.append(title,note);
- const list=document.createElement("div");
- list.className="disease-name-list";
- names.forEach(name=>{
-  const item=document.createElement("span");
-  item.className="disease-name";
-  item.textContent=name;
-  list.append(item);
- });
- box.append(head,list);
- $("lesson").insertAdjacentElement("afterend",box);
-}
-
 function render(){
  const d=lessons[current],trackable=isTrackable(d),doneCount=trackableLessons.filter(lesson=>completed.has(lesson.id)).length;
  selectedWebText="";hideSelectionMenu();
