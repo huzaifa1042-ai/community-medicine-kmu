@@ -614,6 +614,33 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
  :root[data-theme=obsidian] body::before,:root[data-theme=obsidian] body::after{animation:none!important;translate:none!important}
 }
 
+
+/* Excel Room page layout refinement */
+@media(min-width:901px){
+ .side{width:292px;transform:translateX(0);padding:22px 15px}
+ .main{margin-left:292px}
+ .drawer-backdrop{display:none}
+ .menu-btn{display:none}
+ .wrap{width:min(1120px,calc(100% - 64px));margin:48px auto 76px}
+}
+@media(max-width:900px){
+ .side{width:min(360px,92vw);transform:translateX(-105%)}
+ .side.open{transform:translateX(0)}
+ .main{margin-left:0}
+ .menu-btn{display:grid}
+}
+.wrap{max-width:1120px}
+h1{font-size:clamp(39px,5.3vw,60px);line-height:1.08;letter-spacing:-.025em;margin:17px 0 16px}
+.paper{padding:clamp(24px,4.2vw,46px);border-radius:20px}
+.disease-recall{margin:26px 0 4px;padding:19px 21px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:13px;background:color-mix(in srgb,var(--soft) 42%,var(--paper))}
+.disease-recall-head{display:flex;align-items:center;gap:10px;margin:0 0 13px}
+.disease-recall-head strong{font:650 16px/1.3 system-ui,sans-serif;color:var(--green);letter-spacing:.01em}
+.disease-recall-head span{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.disease-name-list{display:flex;flex-wrap:wrap;gap:8px}
+.disease-name{display:inline-flex;align-items:center;min-height:33px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-size:13px;font-weight:650;line-height:1.3}
+[data-theme=neon] .disease-recall,[data-theme=glass] .disease-recall,[data-theme=obsidian] .disease-recall{background:var(--paper);border-color:var(--line)}
+@media(max-width:760px){h1{font-size:clamp(35px,8vw,46px)}.wrap{width:min(100% - 30px,720px)}.disease-recall{padding:16px}.disease-name{font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -651,6 +678,7 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
       <span class="muted small top-title" id="crumb">EXCEL ROOM / ENVIRONMENT &amp; WATER</span>
     </div>
     <div class="top-actions">
+      <a class="btn map-room-link" href="../map/" title="Open visual Map Room">Map Room ↗</a>
       <span class="muted small fullscreen-status" id="fullscreenStatus" role="status" aria-live="polite" hidden></span>
       <div class="annotation-tools">
         <div class="study-tools" id="studyTools" aria-label="Annotation tools">
@@ -1014,6 +1042,35 @@ function mergeSavedLessonVisuals(savedMarkup,latestMarkup){
  });
  return saved.innerHTML;
 }
+
+const diseaseNamesByLesson={"Biological Hazards and Water-Related Diseases":["Cholera","Typhoid fever","Bacillary dysentery","Amoebiasis","Giardiasis","Cryptosporidiosis","Viral hepatitis A","Viral hepatitis E","Poliomyelitis","Dracunculiasis","Schistosomiasis","Leptospirosis"],"Chemical Hazards in Drinking Water":["Fluorosis","Arsenicosis","Methemoglobinemia","Minamata disease","Itai-itai disease"],"Health Risks from Hospital Waste":["Hepatitis B","Hepatitis C","HIV infection","Tuberculosis","Gastroenteritis","Enteric fever","Cholera"],"Occupational Hazards: Classification and Effects":["Occupational dermatitis","Occupational asthma","Pneumoconiosis","Poisoning","Noise-induced hearing loss","Decompression sickness"],"Physical Hazards: Effects and Prevention":["Heat cramps","Heat exhaustion","Heat stroke","Frostbite","Noise-induced hearing loss","Caisson disease","Barotrauma","Welder's flash","Radiation dermatitis","Cataract"],"Chemical Hazards, Dust and Particle Size":["Silicosis","Asbestosis","Coal workers' pneumoconiosis","Byssinosis","Bagassosis","Farmer's lung","Occupational asthma","Contact dermatitis","Lead poisoning","Mercury poisoning","Benzene toxicity","Carbon monoxide poisoning"],"Pneumoconiosis: Types and Dust Associations":["Silicosis","Coal workers' pneumoconiosis","Asbestosis","Siderosis","Stannosis","Berylliosis","Byssinosis","Bagassosis","Farmer's lung"],"Silicosis: Exposure, Features and Prevention":["Silicosis"],"Coal Workers' Pneumoconiosis and Asbestosis":["Coal workers' pneumoconiosis","Progressive massive fibrosis","Asbestosis","Malignant mesothelioma","Lung carcinoma"],"Byssinosis, Bagassosis and Farmer's Lung":["Byssinosis","Bagassosis","Farmer's lung"],"Other Occupational Diseases and Exposures":["Raynaud phenomenon","Vibration white finger","Occupational asthma","Contact dermatitis","Caisson disease","Welder's flash","Noise-induced hearing loss","Occupational cancer"],"Mechanical, Biological and Agricultural Hazards":["Tetanus","Brucellosis","Anthrax","Leptospirosis","Rabies","Q fever"],"Psychosocial Hazards and Work Stress":["Burnout","Occupational stress","Depression","Anxiety disorders"],"Lead Poisoning (Plumbism)":["Lead poisoning","Plumbism"],"Other Treatment Technologies":["Hepatitis B","Hepatitis C","HIV infection","Tuberculosis","Enteric infections"]};
+function renderDiseaseRecall(lesson){
+ const names=diseaseNamesByLesson[lesson.title];
+ const old=document.querySelector(".disease-recall");
+ if(old)old.remove();
+ if(!names||!names.length)return;
+ const box=document.createElement("section");
+ box.className="disease-recall";
+ box.setAttribute("aria-label","Disease names to know");
+ const head=document.createElement("div");
+ head.className="disease-recall-head";
+ const title=document.createElement("strong");
+ title.textContent="Disease Names to Know";
+ const note=document.createElement("span");
+ note.textContent="Names only";
+ head.append(title,note);
+ const list=document.createElement("div");
+ list.className="disease-name-list";
+ names.forEach(name=>{
+  const item=document.createElement("span");
+  item.className="disease-name";
+  item.textContent=name;
+  list.append(item);
+ });
+ box.append(head,list);
+ $("lesson").insertAdjacentElement("afterend",box);
+}
+
 function render(){
  const d=lessons[current],trackable=isTrackable(d),doneCount=trackableLessons.filter(lesson=>completed.has(lesson.id)).length;
  selectedWebText="";hideSelectionMenu();
@@ -1025,6 +1082,7 @@ function render(){
  $("lesson").classList.toggle("mcq-review",mcqReview);
  const savedMarkup=savedHighlights[d.id];
  $("lesson").innerHTML=formatLessonMarkup(savedMarkup?mergeSavedLessonVisuals(savedMarkup,d.body):d.body);
+ renderDiseaseRecall(d);
  const blockLessons=lessons.map((lesson,index)=>({lesson,index})).filter(item=>item.lesson.block===d.block);
  const blockPosition=blockLessons.findIndex(item=>item.index===current)+1;
  $("count").textContent=blockPosition+" of "+blockLessons.length+" headings · Block "+d.block;
@@ -1472,8 +1530,9 @@ $("theme").onclick=()=>{
  const nextMode=modes[(modes.indexOf(currentMode)+1)%modes.length];
  setTheme(nextMode);
  writeText("excel-theme",nextMode);
+ writeText("medicalHubTheme",nextMode);
 };
-const savedTheme=readText("excel-theme","light");
+const savedTheme=readText("medicalHubTheme",readText("excel-theme","light"));
 setTheme(["light","dark","luxe","neon","glass","obsidian"].includes(savedTheme)?savedTheme:"light");
 
 if("ResizeObserver" in window){
