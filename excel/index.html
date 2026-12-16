@@ -617,11 +617,14 @@ h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color
 
 /* Excel Room page layout refinement */
 @media(min-width:901px){
- .side-close{display:none}
- .side{width:292px;transform:translateX(0);padding:22px 15px}
- .main{margin-left:292px}
+ .side{width:292px;transform:translateX(0);padding:22px 15px;transition:transform .24s ease}
+ .side.collapsed{transform:translateX(-105%)!important;visibility:hidden;pointer-events:none}
+ .main{margin-left:292px;transition:margin-left .24s ease}
+ body.sidebar-collapsed .main{margin-left:0}
  .drawer-backdrop{display:none}
  .menu-btn{display:none}
+ body.sidebar-collapsed .menu-btn{display:grid}
+ .side-close{display:grid;place-items:center}
  .wrap{width:min(1120px,calc(100% - 64px));margin:48px auto 76px}
 }
 @media(max-width:900px){
@@ -1506,7 +1509,14 @@ $("mark").onclick=()=>{
 function setDrawer(open){
  const side=$("sidebar"),backdrop=$("drawerBackdrop"),toggle=$("menuToggle");
  const mobile=window.matchMedia("(max-width: 900px)").matches;
- const shouldOpen=mobile&&!!open;
+ if(!mobile){
+  side.classList.toggle("collapsed",!open);
+  document.body.classList.toggle("sidebar-collapsed",!open);
+  toggle.setAttribute("aria-expanded",String(!!open));
+  toggle.setAttribute("aria-label",open?"Hide navigation menu":"Show navigation menu");
+  return;
+ }
+ const shouldOpen=!!open;
  side.classList.toggle("open",shouldOpen);backdrop.classList.toggle("open",shouldOpen);
  document.body.classList.toggle("drawer-open",shouldOpen);
  toggle.setAttribute("aria-expanded",String(shouldOpen));
@@ -1517,15 +1527,19 @@ function setDrawer(open){
    const active=side.querySelector(".item.active");
    if(active)active.scrollIntoView({block:"nearest"});
   });
- }else if(mobile){
+ }else{
   toggle.focus({preventScroll:true});
  }
 }
-$("menuToggle").onclick=()=>setDrawer(!$("sidebar").classList.contains("open"));
+$("menuToggle").onclick=()=>setDrawer(window.matchMedia("(max-width: 900px)").matches?!$("sidebar").classList.contains("open"):document.body.classList.contains("sidebar-collapsed"));
 $("sideClose").onclick=()=>setDrawer(false);
 $("drawerBackdrop").onclick=()=>setDrawer(false);
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&$("sidebar").classList.contains("open"))setDrawer(false);});
-window.addEventListener("resize",()=>{if(!window.matchMedia("(max-width: 900px)").matches)setDrawer(false);});
+window.addEventListener("resize",()=>{
+ const mobile=window.matchMedia("(max-width: 900px)").matches;
+ if(mobile){$("sidebar").classList.remove("collapsed");document.body.classList.remove("sidebar-collapsed");}
+ else{ $("sidebar").classList.remove("open");$("drawerBackdrop").classList.remove("open");document.body.classList.remove("drawer-open");}
+});
 $("treeSearch").addEventListener("input",renderNav);
 function setTheme(theme){
  const mode=["light","dark","luxe","neon","glass","obsidian"].includes(theme)?theme:"light";
