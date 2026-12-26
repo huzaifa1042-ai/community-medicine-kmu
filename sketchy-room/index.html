@@ -255,6 +255,25 @@ footer{margin-top:22px;color:var(--muted);font-size:10px;letter-spacing:.08em}
  .top-actions .btn{padding:6px 7px;font-size:9px}
 }
 
+/* Compact header tools with an on-demand settings popover. */
+.annotation-tools{position:relative;display:flex;align-items:center}
+.annotation-toolbar{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--line);border-radius:11px;background:var(--paper);box-shadow:var(--shadow)}
+.annotation-toolbar .annotation-btn{width:32px;height:32px;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);font-size:19px;cursor:pointer}
+.annotation-toolbar .annotation-btn:hover,.annotation-toolbar .annotation-btn.active{background:var(--soft);border-color:var(--line);color:var(--green)}
+.annotation-controls-panel{position:absolute;top:calc(100% + 10px);right:0;z-index:80;display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:310px;max-width:min(520px,calc(100vw - 24px));padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.annotation-controls-panel[hidden]{display:none!important}
+.annotation-control{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;font-weight:700;white-space:nowrap}
+.annotation-control input[type=color]{width:28px;height:28px;padding:0;border:0;background:transparent;cursor:pointer}
+.annotation-control input[type=range]{width:76px;accent-color:var(--green)}
+.annotation-action{border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer}
+.annotation-action:hover{border-color:var(--green);color:var(--green)}
+.annotation-hint{flex-basis:100%;margin:0;color:var(--muted);font-size:10px}
+@media(max-width:760px){
+ .annotation-toolbar{gap:2px;padding:3px}
+ .annotation-toolbar .annotation-btn{width:29px;height:29px}
+ .annotation-controls-panel{right:-60px;gap:9px;padding:10px;min-width:280px}
+ .annotation-control input[type=range]{width:60px}
+}
 /* Screen-awake toggle */
 .awake-btn{width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:20px;line-height:1}
 .awake-btn.active{color:var(--green);background:var(--soft);border-color:var(--green);box-shadow:0 0 0 2px color-mix(in srgb,var(--green) 12%,transparent)}
@@ -288,7 +307,21 @@ footer{margin-top:22px;color:var(--muted);font-size:10px;letter-spacing:.08em}
   <div class="subject-switch" role="group" aria-label="Choose subject">
    <button id="pharmaTab" class="active" type="button" aria-pressed="true">Pharmacology</button><button id="microTab" type="button" aria-pressed="false">Microbiology</button>
   </div>
-  <div class="annotation-toolbar" id="annotationToolbar" aria-label="Study annotation tools"><button class="annotation-btn" id="highlightTool" type="button" title="Highlight selected text" aria-pressed="false">🖍 Highlighter</button><button class="annotation-btn" id="pencilTool" type="button" title="Draw on this topic" aria-pressed="false">✎ Pencil</button><button class="annotation-btn" id="eraserTool" type="button" title="Erase highlights or pencil marks" aria-pressed="false">⌫ Eraser</button><label class="annotation-color" title="Highlighter color"><span>Highlight</span><input id="highlightColor" type="color" value="#ffe66d"></label><label class="annotation-color" title="Pencil color"><span>Pen</span><input id="pencilColor" type="color" value="#65a8ff"></label><label class="annotation-size" title="Pencil thickness"><span>Size</span><input id="pencilSize" type="range" min="1" max="8" value="3"></label><button class="annotation-btn" id="undoAnnotation" type="button" title="Undo last pencil stroke">↶ Undo</button><button class="annotation-btn" id="clearAnnotations" type="button" title="Clear annotations on this topic">Clear</button><span class="annotation-hint" id="annotationHint">Select text to highlight · draw with pencil</span></div>
+  <div class="annotation-tools">
+   <div class="annotation-toolbar" id="annotationToolbar" aria-label="Study annotation tools">
+    <button class="annotation-btn" id="highlightTool" type="button" title="Highlighter" aria-label="Highlighter" aria-pressed="false">🖍</button>
+    <button class="annotation-btn" id="pencilTool" type="button" title="Pen" aria-label="Pen" aria-pressed="false">✎</button>
+    <button class="annotation-btn" id="eraserTool" type="button" title="Eraser" aria-label="Eraser" aria-pressed="false">⌫</button>
+   </div>
+   <div class="annotation-controls-panel" id="annotationControlsPanel" hidden>
+    <label class="annotation-control"><span>Highlight colour</span><input id="highlightColor" type="color" value="#ffe66d"></label>
+    <label class="annotation-control"><span>Pen colour</span><input id="pencilColor" type="color" value="#65a8ff"></label>
+    <label class="annotation-control"><span>Size</span><input id="pencilSize" type="range" min="1" max="8" value="3"></label>
+    <button class="annotation-action" id="undoAnnotation" type="button" title="Undo last pen stroke">↶ Undo</button>
+    <button class="annotation-action" id="clearAnnotations" type="button" title="Clear annotations on this topic">Clear</button>
+    <span class="annotation-hint" id="annotationHint">Choose a tool to begin</span>
+   </div>
+  </div>
   <button class="btn fullscreen-btn" id="fullscreenToggle" type="button" aria-pressed="false" aria-label="Enter fullscreen" title="Enter fullscreen">⛶</button>
   <button class="btn awake-btn" id="awakeToggle" type="button" aria-pressed="false" aria-label="Keep screen awake" title="Keep screen awake">◉</button>
   <button class="btn" id="theme" type="button">◐ Theme</button>
@@ -1156,7 +1189,7 @@ function activeAnnotationId(){return subject+'-'+activeTopic}
 function saveAnnotationData(){try{localStorage.setItem('sketchy-pen-strokes',JSON.stringify(annotationStrokes));localStorage.setItem('sketchy-highlights',JSON.stringify(annotationHighlights))}catch{document.getElementById('annotationHint').textContent='Storage is full; annotations may not persist.'}}
 function saveActiveHighlights(){const article=activeArticle();if(article){annotationHighlights[activeAnnotationId()]=article.innerHTML;saveAnnotationData()}}
 function restoreActiveHighlights(){const article=activeArticle(),saved=annotationHighlights[activeAnnotationId()];if(article&&saved&&article.innerHTML!==saved)article.innerHTML=saved}
-function setAnnotationMode(mode){annotationMode=annotationMode===mode?'':mode;highlightTool.classList.toggle('active',annotationMode==='highlight');pencilTool.classList.toggle('active',annotationMode==='pencil');eraserTool.classList.toggle('active',annotationMode==='eraser');highlightTool.setAttribute('aria-pressed',String(annotationMode==='highlight'));pencilTool.setAttribute('aria-pressed',String(annotationMode==='pencil'));eraserTool.setAttribute('aria-pressed',String(annotationMode==='eraser'));annotationCanvas.classList.toggle('drawing',annotationMode==='pencil');annotationCanvas.classList.toggle('erasing',annotationMode==='eraser');annotationCanvas.style.pointerEvents=annotationMode==='pencil'||annotationMode==='eraser'?'auto':'none';document.getElementById('annotationHint').textContent=annotationMode==='highlight'?'Select text in the notes to highlight':annotationMode==='pencil'?'Draw over the notes · scroll with tool off':annotationMode==='eraser'?'Tap a highlight or drag over a pen line':'Select text to highlight · draw with pencil';}
+function setAnnotationMode(mode){annotationMode=annotationMode===mode?'':mode;document.getElementById('annotationControlsPanel').hidden=!annotationMode;highlightTool.classList.toggle('active',annotationMode==='highlight');pencilTool.classList.toggle('active',annotationMode==='pencil');eraserTool.classList.toggle('active',annotationMode==='eraser');highlightTool.setAttribute('aria-pressed',String(annotationMode==='highlight'));pencilTool.setAttribute('aria-pressed',String(annotationMode==='pencil'));eraserTool.setAttribute('aria-pressed',String(annotationMode==='eraser'));annotationCanvas.classList.toggle('drawing',annotationMode==='pencil');annotationCanvas.classList.toggle('erasing',annotationMode==='eraser');annotationCanvas.style.pointerEvents=annotationMode==='pencil'||annotationMode==='eraser'?'auto':'none';document.getElementById('annotationHint').textContent=annotationMode==='highlight'?'Select text in the notes to highlight':annotationMode==='pencil'?'Draw over the notes · scroll with tool off':annotationMode==='eraser'?'Tap a highlight or drag over a pen line':'Select text to highlight · draw with pencil';}
 function applySketchHighlight(){if(annotationMode!=='highlight')return;const selection=window.getSelection(),article=activeArticle();if(!selection||selection.isCollapsed||!article)return;const range=selection.getRangeAt(0);if(!article.contains(range.commonAncestorContainer))return;const walker=document.createTreeWalker(article,NodeFilter.SHOW_TEXT),nodes=[];let node;while((node=walker.nextNode())){if(!range.intersectsNode(node)||node.parentElement.closest('.reader-highlight,button'))continue;const start=node===range.startContainer?range.startOffset:0,end=node===range.endContainer?range.endOffset:node.nodeValue.length;if(end>start)nodes.push({node,start,end})}for(let i=nodes.length-1;i>=0;i--){const x=nodes[i],frag=document.createDocumentFragment();if(x.start)frag.append(document.createTextNode(x.node.nodeValue.slice(0,x.start)));const mark=document.createElement('mark');mark.className='reader-highlight';mark.style.setProperty('--annotation-highlight',document.getElementById('highlightColor').value);mark.textContent=x.node.nodeValue.slice(x.start,x.end);frag.append(mark);if(x.end<x.node.nodeValue.length)frag.append(document.createTextNode(x.node.nodeValue.slice(x.end)));x.node.parentNode?.replaceChild(frag,x.node)}selection.removeAllRanges();saveActiveHighlights()}
 function resizeAnnotationCanvas(){const main=document.querySelector('.main'),rect=main.getBoundingClientRect(),ratio=Math.min(1.5,window.devicePixelRatio||1);annotationCanvas.width=Math.max(1,Math.round(rect.width*ratio));annotationCanvas.height=Math.max(1,Math.round(main.scrollHeight*ratio));annotationCanvas.style.width=rect.width+'px';annotationCanvas.style.height=main.scrollHeight+'px';annotationCtx.setTransform(ratio,0,0,ratio,0,0);drawAnnotationStrokes()}
 function drawAnnotationStrokes(){const main=document.querySelector('.main'),rect=main.getBoundingClientRect();annotationCtx.clearRect(0,0,annotationCanvas.width,annotationCanvas.height);(annotationStrokes[activeAnnotationId()]||[]).forEach(stroke=>{if(!stroke.points.length)return;annotationCtx.strokeStyle=stroke.color;annotationCtx.lineWidth=stroke.width;annotationCtx.lineCap='round';annotationCtx.lineJoin='round';annotationCtx.beginPath();stroke.points.forEach((p,i)=>{const x=p.x*rect.width,y=p.y*main.scrollHeight;if(i)annotationCtx.lineTo(x,y);else annotationCtx.moveTo(x,y)});annotationCtx.stroke()})}
