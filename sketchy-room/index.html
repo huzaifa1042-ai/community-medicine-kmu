@@ -217,6 +217,44 @@ footer{margin-top:22px;color:var(--muted);font-size:10px;letter-spacing:.08em}
  :root[data-theme=bloom] .main{margin-top:12px}
 }
 
+/* Match the compact, grouped controller layout used in the other study rooms. */
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;flex-wrap:nowrap}
+.annotation-toolbar{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;margin:0;padding:4px;border:1px solid var(--line);border-radius:11px;background:var(--paper);box-shadow:var(--shadow);position:relative;z-index:12}
+.annotation-btn{width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);font-size:0;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.annotation-btn:hover,.annotation-btn.active{background:var(--soft);border-color:var(--line);color:var(--green)}
+#highlightTool::before{content:"✎";font-size:17px}
+#pencilTool::before{content:"╱";font-size:20px}
+#eraserTool::before{content:"▱";font-size:19px}
+#undoAnnotation::before{content:"↶";font-size:19px}
+#clearAnnotations::before{content:"⌫";font-size:17px}
+.annotation-color,.annotation-size{display:flex;align-items:center;gap:3px;padding:0 3px;color:var(--muted);font-size:9px;font-weight:700;white-space:nowrap}
+.annotation-color span{display:none}
+.annotation-color input{width:20px;height:20px;padding:0;border:0;background:transparent;cursor:pointer}
+.annotation-size input{width:42px;accent-color:var(--green)}
+.annotation-hint{display:none}
+.fullscreen-btn{width:34px;height:34px;display:grid;place-items:center;padding:0;border-radius:9px;font-size:17px;line-height:1}
+.awake-btn{width:34px;height:34px;padding:0;border-radius:9px}
+@media(max-width:760px){
+ .top{padding:0 12px;gap:6px}
+ .top-actions{gap:4px}
+ .annotation-toolbar{gap:2px;padding:3px}
+ .annotation-btn{width:27px;height:27px}
+ .annotation-color,.annotation-size{padding:0 1px}
+ .annotation-color input{width:17px;height:17px}
+ .annotation-size input{width:30px}
+ .fullscreen-btn,.awake-btn{width:30px;height:30px}
+}
+@media(max-width:520px){
+ .top-left{gap:7px}
+ .top-actions{gap:3px}
+ .subject-switch{gap:2px;padding:3px}
+ .subject-switch button{padding:6px 6px;font-size:9px}
+ .annotation-toolbar{gap:1px;padding:2px}
+ .annotation-btn{width:24px;height:26px}
+ .annotation-size{display:none}
+ .top-actions .btn{padding:6px 7px;font-size:9px}
+}
+
 /* Screen-awake toggle */
 .awake-btn{width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:20px;line-height:1}
 .awake-btn.active{color:var(--green);background:var(--soft);border-color:var(--green);box-shadow:0 0 0 2px color-mix(in srgb,var(--green) 12%,transparent)}
@@ -249,9 +287,8 @@ footer{margin-top:22px;color:var(--muted);font-size:10px;letter-spacing:.08em}
  <div class="top-actions">
   <div class="subject-switch" role="group" aria-label="Choose subject">
    <button id="pharmaTab" class="active" type="button" aria-pressed="true">Pharmacology</button><button id="microTab" type="button" aria-pressed="false">Microbiology</button>
-   
-  <div class="annotation-toolbar" id="annotationToolbar" aria-label="Study annotation tools"><button class="annotation-btn" id="highlightTool" type="button" title="Highlight selected text" aria-pressed="false">🖍 Highlighter</button><button class="annotation-btn" id="pencilTool" type="button" title="Draw on this topic" aria-pressed="false">✎ Pencil</button><button class="annotation-btn" id="eraserTool" type="button" title="Erase highlights or pencil marks" aria-pressed="false">⌫ Eraser</button><label class="annotation-color" title="Highlighter color"><span>Highlight</span><input id="highlightColor" type="color" value="#ffe66d"></label><label class="annotation-color" title="Pencil color"><span>Pen</span><input id="pencilColor" type="color" value="#65a8ff"></label><label class="annotation-size" title="Pencil thickness"><span>Size</span><input id="pencilSize" type="range" min="1" max="8" value="3"></label><button class="annotation-btn" id="undoAnnotation" type="button" title="Undo last pencil stroke">↶ Undo</button><button class="annotation-btn" id="clearAnnotations" type="button" title="Clear annotations on this topic">Clear</button><span class="annotation-hint" id="annotationHint">Select text to highlight · draw with pencil</span></div>
   </div>
+  <div class="annotation-toolbar" id="annotationToolbar" aria-label="Study annotation tools"><button class="annotation-btn" id="highlightTool" type="button" title="Highlight selected text" aria-pressed="false">🖍 Highlighter</button><button class="annotation-btn" id="pencilTool" type="button" title="Draw on this topic" aria-pressed="false">✎ Pencil</button><button class="annotation-btn" id="eraserTool" type="button" title="Erase highlights or pencil marks" aria-pressed="false">⌫ Eraser</button><label class="annotation-color" title="Highlighter color"><span>Highlight</span><input id="highlightColor" type="color" value="#ffe66d"></label><label class="annotation-color" title="Pencil color"><span>Pen</span><input id="pencilColor" type="color" value="#65a8ff"></label><label class="annotation-size" title="Pencil thickness"><span>Size</span><input id="pencilSize" type="range" min="1" max="8" value="3"></label><button class="annotation-btn" id="undoAnnotation" type="button" title="Undo last pencil stroke">↶ Undo</button><button class="annotation-btn" id="clearAnnotations" type="button" title="Clear annotations on this topic">Clear</button><span class="annotation-hint" id="annotationHint">Select text to highlight · draw with pencil</span></div>
   <button class="btn fullscreen-btn" id="fullscreenToggle" type="button" aria-pressed="false" aria-label="Enter fullscreen" title="Enter fullscreen">⛶</button>
   <button class="btn awake-btn" id="awakeToggle" type="button" aria-pressed="false" aria-label="Keep screen awake" title="Keep screen awake">◉</button>
   <button class="btn" id="theme" type="button">◐ Theme</button>
