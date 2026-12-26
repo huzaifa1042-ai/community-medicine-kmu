@@ -122,40 +122,51 @@ footer{margin-top:22px;color:var(--muted);font-size:10px;letter-spacing:.08em}
  content:"";position:fixed;inset:0;display:block;pointer-events:none;z-index:0
 }
 :root[data-theme=obsidian] body::before{
- inset:-18%;opacity:.62;filter:blur(24px);will-change:transform;transform:translate3d(0,0,0);
+ inset:-22%;opacity:.76;filter:blur(30px);will-change:transform;transform:translate3d(0,0,0);
  background:
- radial-gradient(ellipse 38% 25% at 18% 38%,rgba(72,112,207,.31),transparent 75%),
- radial-gradient(ellipse 34% 23% at 74% 25%,rgba(126,91,190,.27),transparent 76%),
- radial-gradient(ellipse 43% 27% at 53% 72%,rgba(53,137,156,.22),transparent 78%),
- radial-gradient(ellipse 29% 20% at 88% 78%,rgba(178,143,204,.16),transparent 75%);
- animation:obsidian-cloud-glide 34s ease-in-out infinite alternate
+ radial-gradient(ellipse 48% 30% at 12% 36%,rgba(48,105,222,.34),transparent 76%),
+ radial-gradient(ellipse 42% 28% at 76% 18%,rgba(133,72,208,.31),transparent 76%),
+ radial-gradient(ellipse 48% 26% at 56% 70%,rgba(35,168,178,.27),transparent 78%),
+ radial-gradient(ellipse 34% 25% at 88% 82%,rgba(190,117,218,.22),transparent 76%),
+ radial-gradient(ellipse 40% 24% at 28% 86%,rgba(53,108,187,.22),transparent 78%);
+ animation:obsidian-aurora-float 42s ease-in-out infinite alternate
 }
 :root[data-theme=obsidian] body::after{
- inset:auto -10% -28%;height:58vh;opacity:.16;transform:perspective(900px) rotateX(62deg) scale(1.18) translate3d(0,0,0);
- transform-origin:center bottom;will-change:transform,opacity;
- background-image:linear-gradient(rgba(146,165,219,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(146,165,219,.14) 1px,transparent 1px);
- background-size:72px 72px;
- -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.85),transparent 82%);
- mask-image:linear-gradient(to top,rgba(0,0,0,.85),transparent 82%);
- animation:obsidian-depth-glide 24s ease-in-out infinite alternate
+ inset:-12% -18%;opacity:.5;filter:blur(38px);will-change:transform;transform:translate3d(0,0,0);
+ background:
+ radial-gradient(ellipse 52% 17% at 24% 42%,rgba(61,156,221,.24),transparent 78%),
+ radial-gradient(ellipse 48% 20% at 68% 54%,rgba(143,82,218,.25),transparent 78%),
+ radial-gradient(ellipse 42% 18% at 45% 78%,rgba(45,193,173,.18),transparent 78%);
+ animation:obsidian-aurora-sway 56s ease-in-out infinite alternate
 }
 :root[data-theme=obsidian] body>:not(script):not(style){position:relative;z-index:1}
 :root[data-theme=obsidian] .top,:root[data-theme=obsidian] header,:root[data-theme=obsidian] .side,
 :root[data-theme=obsidian] .toolbar,:root[data-theme=obsidian] .study-tools{
- background:rgba(5,7,12,.78);backdrop-filter:blur(18px) saturate(125%);
- -webkit-backdrop-filter:blur(18px) saturate(125%);border-color:rgba(183,198,235,.13)
+ background:rgba(5,7,12,.72);backdrop-filter:blur(18px) saturate(135%);
+ -webkit-backdrop-filter:blur(18px) saturate(135%);border-color:rgba(183,198,235,.13)
 }
 :root[data-theme=obsidian] .paper,:root[data-theme=obsidian] .article,:root[data-theme=obsidian] .overview,
 :root[data-theme=obsidian] .card,:root[data-theme=obsidian] .visual-aid,:root[data-theme=obsidian] .memory-card,
 :root[data-theme=obsidian] .call,:root[data-theme=obsidian] .chapter,:root[data-theme=obsidian] .tool-panel{
- background:linear-gradient(145deg,rgba(17,20,31,.9),rgba(7,9,15,.88));
- border-color:rgba(174,190,232,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 18px 52px rgba(0,0,0,.28)
+ background:linear-gradient(145deg,rgba(17,20,31,.84),rgba(7,9,15,.82));
+ border-color:rgba(174,190,232,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 18px 52px rgba(0,0,0,.28);
+ backdrop-filter:blur(9px) saturate(120%);-webkit-backdrop-filter:blur(9px) saturate(120%)
 }
 :root[data-theme=obsidian] .btn:hover,:root[data-theme=obsidian] button:hover{
  border-color:rgba(170,190,245,.42);box-shadow:0 0 22px rgba(104,133,218,.1)
 }
-@keyframes obsidian-cloud-glide{0%{transform:translate3d(-2.5%,1%,0) scale(1)}50%{transform:translate3d(2%, -1%,0) scale(1.035)}100%{transform:translate3d(4%,2%,0) scale(1.015)}}
-@keyframes obsidian-depth-glide{0%{transform:perspective(900px) rotateX(62deg) scale(1.18) translate3d(0,0,0);opacity:.12}100%{transform:perspective(900px) rotateX(62deg) scale(1.22) translate3d(0,-18px,0);opacity:.2}}
+/* Slow overlapping color veils drift, stretch and blend like floating northern lights. */
+@keyframes obsidian-aurora-float{
+ 0%{transform:translate3d(-3%,-1%,0) scale(1) rotate(-2deg)}
+ 35%{transform:translate3d(2%,3%,0) scale(1.06) rotate(1deg)}
+ 70%{transform:translate3d(5%,-2%,0) scale(1.025) rotate(-1deg)}
+ 100%{transform:translate3d(-1%,4%,0) scale(1.08) rotate(2deg)}
+}
+@keyframes obsidian-aurora-sway{
+ 0%{transform:translate3d(4%,3%,0) scale(1.02) rotate(2deg);opacity:.36}
+ 50%{transform:translate3d(-3%,-2%,0) scale(1.1) rotate(-2deg);opacity:.58}
+ 100%{transform:translate3d(2%,4%,0) scale(1.04) rotate(1deg);opacity:.42}
+}
 @media(prefers-reduced-motion:reduce){
  :root[data-theme=glass] body,:root[data-theme=glass] body::before,:root[data-theme=glass] body::after,
  :root[data-theme=obsidian] body::before,:root[data-theme=obsidian] body::after{animation:none!important;translate:none!important}
