@@ -1079,6 +1079,14 @@ document.addEventListener('keydown',event=>{
 });
 renderSubject('pharma');
 
+// Screen Wake Lock toggle — request only when the user activates the eye icon.
+const awakeButton=document.getElementById('awakeToggle');let screenWakeLock=null,awakeWanted=false;
+function paintAwake(){awakeButton.classList.toggle('active',awakeWanted);awakeButton.setAttribute('aria-pressed',String(awakeWanted));awakeButton.setAttribute('aria-label',awakeWanted?'Screen awake enabled':'Keep screen awake');awakeButton.title=awakeWanted?'Screen awake enabled':'Keep screen awake';awakeButton.textContent=awakeWanted?'◉':'◎'}
+async function requestAwake(){if(!('wakeLock' in navigator)){awakeWanted=false;paintAwake();awakeButton.title='Screen Wake Lock is not supported in this browser';awakeButton.setAttribute('aria-label','Screen Wake Lock not supported');return}try{screenWakeLock=await navigator.wakeLock.request('screen');screenWakeLock.addEventListener('release',()=>{screenWakeLock=null;if(awakeWanted&&document.visibilityState==='visible')requestAwake()});paintAwake()}catch{awakeWanted=false;paintAwake();awakeButton.title='Unable to keep screen awake; check browser permissions'}}
+awakeButton.addEventListener('click',async()=>{awakeWanted=!awakeWanted;if(!awakeWanted){if(screenWakeLock){try{await screenWakeLock.release()}catch{}screenWakeLock=null}paintAwake();return}await requestAwake()});
+document.addEventListener('visibilitychange',()=>{if(awakeWanted&&document.visibilityState==='visible'&&!screenWakeLock)requestAwake()});paintAwake();
+
+
 // Sketchy Room annotation tools: locally saved per topic
 const annotationCanvas=document.getElementById('annotationCanvas'),annotationCtx=annotationCanvas.getContext('2d');
 const annotationToolbar=document.getElementById('annotationToolbar'),highlightTool=document.getElementById('highlightTool'),pencilTool=document.getElementById('pencilTool'),eraserTool=document.getElementById('eraserTool');
