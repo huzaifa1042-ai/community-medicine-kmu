@@ -308,16 +308,7 @@ body.sketch-scene-viewing{overflow:hidden}
  .annotation-toolbar .annotation-btn{flex-basis:30px;width:30px;min-width:30px;height:30px;min-height:30px;font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){.annotation-toolbar .annotation-btn{transition:none!important}}
-/* Sketchy scene image viewer: show each uploaded scene with its matching pharmacology sketch. */
-const sketchSceneImages={"benzodiazepines":"1.1 - Benzodiazepines, flumazenil.png","nonbenzo":"1.2 - Nonbenzodiazepine hypnotics, melatonin, ramelteon.png","barbiturates":"1.3 - Barbiturates.png","ivAnes":"2.1 - Propofol, etomidate, ketamine.png","inhaledAnes":"2.2 - Inhaled anesthetics, dantrolene.png","opioids":"2.3 - Opiates, naloxone, naltrexone.png","ssri":"3.1 - SSRIs, SNRIs, cyproheptadine.png","tca":"3.2 - Tricyclic antidepressants.png","mao":"3.3 - MAO inhibitors.png","atypical":"3.4 - Bupropion, mirtazapine, trazodone.png","lithium":"4.1 - Lithium.png","broadAED":"4.2 - Valproate, topiramate, lamotrigine, levetiracetam.png","narrowAED":"4.3 - Carbamazepine, phenytoin, gabapentin, tiagabine, vigabatrin.png","absence":"4.4 - Ethosuximide.png","fga":"5.1 - First generation antipsychotics.png","sga":"5.2 - Second generation antipsychotics.png","parkinson":"5.3 - Levodopa_carbidopa, entacapone, tolcapone, selegiline, ropinirole, pramipexole, amantadine.png"};
-const sketchSceneBase='https://huzaifa1042-ai.github.io/community-medicine-kmu/sketchy-room/';
-const sketchSceneViewer=document.createElement('div');sketchSceneViewer.className='sketch-scene-lightbox';sketchSceneViewer.hidden=true;sketchSceneViewer.setAttribute('role','dialog');sketchSceneViewer.setAttribute('aria-modal','true');sketchSceneViewer.setAttribute('aria-label','Fullscreen Sketchy scene');sketchSceneViewer.innerHTML='<button type="button" class="sketch-scene-close" aria-label="Close fullscreen image">✕</button><img alt="Sketchy scene enlarged">';document.body.appendChild(sketchSceneViewer);
-const sketchSceneLarge=sketchSceneViewer.querySelector('img');
-function closeSketchScene(){sketchSceneViewer.hidden=true;document.body.classList.remove('sketch-scene-viewing')}
-function openSketchScene(src,alt){sketchSceneLarge.src=src;sketchSceneLarge.alt=alt||'Sketchy scene';sketchSceneViewer.hidden=false;document.body.classList.add('sketch-scene-viewing');sketchSceneViewer.querySelector('button').focus()}
-sketchSceneViewer.addEventListener('click',e=>{if(e.target===sketchSceneViewer||e.target.closest('.sketch-scene-close'))closeSketchScene()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sketchSceneViewer.hidden)closeSketchScene()});
-function renderSketchScene(){const article=document.querySelector('.article:not([hidden])');if(!article)return;document.querySelectorAll('.sketch-scene-frame').forEach(el=>el.remove());const file=subject==='pharma'?sketchSceneImages[activeTopic]:null;if(!file)return;const src=sketchSceneBase+encodeURIComponent(file);const frame=document.createElement('figure');frame.className='sketch-scene-frame';frame.innerHTML='<button class="sketch-scene-expand" type="button" aria-label="Open scene fullscreen" title="View fullscreen">⛶ Fullscreen</button><img class="sketch-scene-image" loading="lazy" alt=""><figcaption>Sketchy visual scene · click image or fullscreen to enlarge</figcaption>';const img=frame.querySelector('img');img.src=src;img.alt=file.replace(/\.png$/,'').replace(/^[0-9.]+\s*-\s*/,'');img.addEventListener('click',()=>openSketchScene(src,img.alt));frame.querySelector('button').addEventListener('click',()=>openSketchScene(src,img.alt));article.prepend(frame)}
+
 
 /* Screen-awake toggle */
 .awake-btn{width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:20px;line-height:1}
@@ -339,6 +330,17 @@ function renderSketchScene(){const article=document.querySelector('.article:not(
 #annotationCanvas.erasing{pointer-events:auto;cursor:cell}
 :root[data-theme=obsidian] .annotation-toolbar{background:rgba(8,10,16,.94);border-color:rgba(160,180,230,.22);box-shadow:0 8px 24px rgba(0,0,0,.24)}
 @media(max-width:680px){.annotation-hint{width:100%;margin-left:0}.annotation-toolbar{gap:6px}.annotation-btn{padding:7px 8px}}
+
+/* Sketchy scene image presentation */
+.sketch-scene-frame{position:relative;margin:0 0 22px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:0 12px 32px rgba(0,0,0,.1);text-align:center}
+.sketch-scene-image{display:block;width:100%;max-height:78vh;object-fit:contain;border-radius:10px;cursor:zoom-in;background:var(--soft)}
+.sketch-scene-frame figcaption{margin-top:8px;color:var(--muted);font-size:11px}
+.sketch-scene-expand{display:block;margin:0 0 8px auto;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--soft);color:var(--ink);cursor:pointer;font:inherit;font-size:11px}
+.sketch-scene-lightbox{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:3vh 3vw;background:rgba(0,0,0,.94)}
+.sketch-scene-lightbox[hidden]{display:none}
+.sketch-scene-lightbox img{max-width:94vw;max-height:92vh;object-fit:contain}
+.sketch-scene-close{position:absolute;top:16px;right:18px;border:1px solid #ffffff55;border-radius:50%;width:42px;height:42px;background:#171923;color:white;font-size:22px;cursor:pointer}
+@media(max-width:760px){.sketch-scene-frame{padding:8px}.sketch-scene-image{max-height:65vh}}
 </style>
 </head>
 <body>
@@ -1249,5 +1251,14 @@ document.getElementById('undoAnnotation').addEventListener('click',()=>{const st
 document.getElementById('clearAnnotations').addEventListener('click',()=>{if(!confirm('Clear highlights and pencil marks from this topic only?'))return;delete annotationStrokes[activeAnnotationId()];delete annotationHighlights[activeAnnotationId()];saveAnnotationData();const article=activeArticle();if(article){const original=article.id;const template=article.cloneNode(true);template.querySelectorAll('.reader-highlight').forEach(mark=>mark.replaceWith(document.createTextNode(mark.textContent)));template.querySelectorAll('mark.reader-highlight').forEach(mark=>mark.remove());article.innerHTML=template.innerHTML}drawAnnotationStrokes()});
 document.addEventListener('mouseup',applySketchHighlight);document.addEventListener('touchend',()=>{if(annotationMode==='highlight')setTimeout(applySketchHighlight,0)});
 const originalRenderSubject=renderSubject;renderSubject=function(next){originalRenderSubject(next);restoreActiveHighlights();requestAnimationFrame(resizeAnnotationCanvas);requestAnimationFrame(renderSketchScene)};renderSketchScene();
-window.addEventListener('resize',()=>requestAnimationFrame(resizeAnnotationCanvas));window.addEventListener('load',()=>{restoreActiveHighlights();resizeAnnotationCanvas()});</script>
+window.addEventListener('resize',()=>requestAnimationFrame(resizeAnnotationCanvas));window.addEventListener('load',()=>{restoreActiveHighlights();resizeAnnotationCanvas()});const sketchSceneImages={"benzodiazepines":"1.1 - Benzodiazepines, flumazenil.png","nonbenzo":"1.2 - Nonbenzodiazepine hypnotics, melatonin, ramelteon.png","barbiturates":"1.3 - Barbiturates.png","ivAnes":"2.1 - Propofol, etomidate, ketamine.png","inhaledAnes":"2.2 - Inhaled anesthetics, dantrolene.png","opioids":"2.3 - Opiates, naloxone, naltrexone.png","ssri":"3.1 - SSRIs, SNRIs, cyproheptadine.png","tca":"3.2 - Tricyclic antidepressants.png","mao":"3.3 - MAO inhibitors.png","atypical":"3.4 - Bupropion, mirtazapine, trazodone.png","lithium":"4.1 - Lithium.png","broadAED":"4.2 - Valproate, topiramate, lamotrigine, levetiracetam.png","narrowAED":"4.3 - Carbamazepine, phenytoin, gabapentin, tiagabine, vigabatrin.png","absence":"4.4 - Ethosuximide.png","fga":"5.1 - First generation antipsychotics.png","sga":"5.2 - Second generation antipsychotics.png","parkinson":"5.3 - Levodopa_carbidopa, entacapone, tolcapone, selegiline, ropinirole, pramipexole, amantadine.png"};
+const sketchSceneBase='https://huzaifa1042-ai.github.io/community-medicine-kmu/sketchy-room/';
+const sketchSceneViewer=document.createElement('div');sketchSceneViewer.className='sketch-scene-lightbox';sketchSceneViewer.hidden=true;sketchSceneViewer.setAttribute('role','dialog');sketchSceneViewer.setAttribute('aria-modal','true');sketchSceneViewer.setAttribute('aria-label','Fullscreen Sketchy scene');sketchSceneViewer.innerHTML='<button type="button" class="sketch-scene-close" aria-label="Close fullscreen image">✕</button><img alt="Sketchy scene enlarged">';document.body.appendChild(sketchSceneViewer);
+const sketchSceneLarge=sketchSceneViewer.querySelector('img');
+function closeSketchScene(){sketchSceneViewer.hidden=true;document.body.classList.remove('sketch-scene-viewing')}
+function openSketchScene(src,alt){sketchSceneLarge.src=src;sketchSceneLarge.alt=alt||'Sketchy scene';sketchSceneViewer.hidden=false;document.body.classList.add('sketch-scene-viewing');sketchSceneViewer.querySelector('button').focus()}
+sketchSceneViewer.addEventListener('click',e=>{if(e.target===sketchSceneViewer||e.target.closest('.sketch-scene-close'))closeSketchScene()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sketchSceneViewer.hidden)closeSketchScene()});
+function renderSketchScene(){const article=document.querySelector('.article:not([hidden])');if(!article)return;document.querySelectorAll('.sketch-scene-frame').forEach(el=>el.remove());const file=subject==='pharma'?sketchSceneImages[activeTopic]:null;if(!file)return;const src=sketchSceneBase+encodeURIComponent(file);const frame=document.createElement('figure');frame.className='sketch-scene-frame';frame.innerHTML='<button class="sketch-scene-expand" type="button" aria-label="Open scene fullscreen" title="View fullscreen">⛶ Fullscreen</button><img class="sketch-scene-image" loading="lazy" alt=""><figcaption>Sketchy visual scene · click image or fullscreen to enlarge</figcaption>';const img=frame.querySelector('img');img.src=src;img.alt=file.replace(/\.png$/,'').replace(/^[0-9.]+\s*-\s*/,'');img.addEventListener('click',()=>openSketchScene(src,img.alt));frame.querySelector('button').addEventListener('click',()=>openSketchScene(src,img.alt));article.prepend(frame)}
+</script>
 </body></html>
