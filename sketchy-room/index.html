@@ -324,7 +324,7 @@ body.sketch-scene-viewing{overflow:hidden}
 .annotation-color input{width:25px;height:25px;padding:0;border:0;background:transparent;cursor:pointer}
 .annotation-size input{width:64px;accent-color:var(--green)}
 .annotation-hint{font-size:10px;color:var(--muted);margin-left:auto}
-.reader-highlight{background:var(--annotation-highlight,#ffe66d);color:#171717;border-radius:3px;padding:0 .05em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.reader-highlight{background:var(--annotation-highlight,#ffeb00);color:#171717;border-radius:3px;padding:0 .05em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 #annotationCanvas{position:absolute;left:0;top:0;width:100%;height:100%;z-index:8;pointer-events:none;touch-action:none}
 #annotationCanvas.drawing{pointer-events:auto;cursor:crosshair}
 #annotationCanvas.erasing{pointer-events:auto;cursor:cell}
@@ -361,7 +361,7 @@ body.sketch-scene-viewing{overflow:hidden}
     <button class="annotation-btn" id="eraserTool" type="button" title="Eraser" aria-label="Eraser" aria-pressed="false">⌫</button>
    </div>
    <div class="annotation-controls-panel" id="annotationControlsPanel" hidden>
-    <label class="annotation-control"><span>Highlight colour</span><input id="highlightColor" type="color" value="#ffe66d"></label>
+    <label class="annotation-control"><span>Highlight colour</span><input id="highlightColor" type="color" value="#ffeb00"></label>
     <label class="annotation-control"><span>Pen colour</span><input id="pencilColor" type="color" value="#65a8ff"></label>
     <label class="annotation-control"><span>Size</span><input id="pencilSize" type="range" min="1" max="8" value="3"></label>
     <button class="annotation-action" id="undoAnnotation" type="button" title="Undo last pen stroke">↶ Undo</button>
