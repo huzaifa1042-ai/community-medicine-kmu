@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f4ee"><title>Forensic Medicine · Study Room</title>
+<style>
+
+:root{color-scheme:light;--bg:#f5f4ee;--paper:#fffefa;--ink:#202a25;--muted:#78827b;--line:#e6e8df;--green:#315d49;--soft:#e8f0e9;--gold:#b68b4a;--shadow:0 12px 35px rgba(30,45,35,.06)}
+[data-theme=dark]{color-scheme:dark;--bg:#151b18;--paper:#1e2722;--ink:#edf1eb;--muted:#a3afa6;--line:#344139;--green:#a6c7ae;--soft:#293a30;--gold:#d6b478;--shadow:none}
+[data-theme=neon]{color-scheme:dark;--bg:#070812;--paper:#101326;--ink:#f1efff;--muted:#a6a5c7;--line:#29284b;--green:#56e7ff;--soft:#1a1b3a;--gold:#ffd66b;--shadow:0 14px 42px rgba(0,0,0,.42)}
+[data-theme=neon] .top,[data-theme=neon] .side{background:#0b0d1b;border-color:#29284b}
+[data-theme=neon] .paper,[data-theme=neon] .visual-aid,[data-theme=neon] .memory-card,[data-theme=neon] .viz-step,[data-theme=neon] .compare-panel{background:linear-gradient(145deg,#12162b,#17142b);border-color:#38345f;box-shadow:0 0 18px rgba(86,231,255,.07)}
+[data-theme=neon] .btn:hover,[data-theme=neon] .tool-btn:hover,[data-theme=neon] .item.active{box-shadow:0 0 0 1px rgba(86,231,255,.45),0 0 18px rgba(86,231,255,.12)}
+[data-theme=neon] .visual-aid>figcaption strong,[data-theme=neon] .viz-no,[data-theme=neon] .memory-kicker{color:#c78bff}
+[data-theme=neon] .home-btn{color:#56e7ff}
+[data-theme=neon] .bar,[data-theme=neon] .side-progress span{background:linear-gradient(90deg,#56e7ff,#b56cff,#ffd66b)}
+*{box-sizing:border-box}button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
+.app{min-height:100vh;display:block}
+.side{position:fixed;z-index:30;inset:0 auto 0 0;width:min(360px,92vw);height:100vh;min-height:100vh;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-right:1px solid var(--line);padding:24px 17px;transform:translateX(-105%);transition:transform .24s ease;box-shadow:var(--shadow)}
+.side.open{transform:translateX(0)}
+.drawer-backdrop{position:fixed;z-index:20;inset:0;background:rgba(8,14,10,.42);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+.drawer-backdrop.open{opacity:1;visibility:visible}
+body.drawer-open{overflow:hidden}
+.brand{font:600 22px Georgia,serif;margin:0 0 3px}.muted{color:var(--muted)}.small{font-size:12px}
+.side-head{position:sticky;top:-24px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 0 14px;background:var(--paper)}
+.side-close{width:34px;height:34px;flex:0 0 34px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
+.side-close:hover{background:var(--soft);color:var(--green)}
+.side-overview{padding:12px 13px;margin:3px 0 14px;border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--soft) 36%,var(--paper))}
+.side-progress-line{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted)}
+.side-progress-line strong{color:var(--green);font-variant-numeric:tabular-nums}
+.side-progress{height:5px;margin-top:8px;border-radius:99px;overflow:hidden;background:var(--line)}
+.side-progress span{display:block;height:100%;width:0;background:var(--green);border-radius:inherit;transition:width .2s ease}
+.tree-search{display:flex;align-items:center;gap:8px;padding:0 10px;height:42px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--muted)}
+.tree-search:focus-within{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 12%,transparent)}
+.tree-search-icon{font-size:20px;line-height:1}
+.tree-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:12px}
+.tree-search input::placeholder{color:var(--muted)}
+.tree-search kbd{white-space:nowrap;border:1px solid var(--line);border-radius:5px;padding:2px 5px;font:10px system-ui,sans-serif;color:var(--muted)}
+.tree-search-status{min-height:18px;margin:7px 3px 3px;font-size:10px;color:var(--muted)}
+.tree{margin-top:4px;padding-bottom:10px}
+.block-group{margin:8px 0}
+.block-group>summary,.chapter-group>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;padding:9px 9px;border-radius:9px;user-select:none}
+summary::-webkit-details-marker{display:none}
+.block-group>summary:hover,.chapter-group>summary:hover{background:var(--soft)}
+.block-group>summary:focus-visible,.chapter-group>summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.tree-chevron{width:7px;height:7px;flex:0 0 7px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(-45deg);transition:transform .16s ease;margin:0 3px 0 1px}
+details[open]>summary .tree-chevron{transform:rotate(45deg)}
+.block-group>summary{background:var(--soft);color:var(--green)}
+.tree-block-name{font-size:11px;font-weight:850;letter-spacing:.13em}
+.tree-block-count{margin-left:auto;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:0}
+.chapter-group{position:relative;margin:5px 0 0 14px;padding-left:9px}
+.chapter-group:before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px solid var(--line)}
+.chapter-group>summary{position:relative;margin-left:0;padding:8px 7px}
+.chapter-group>summary:before{content:"";position:absolute;left:-9px;top:50%;width:9px;border-top:1px solid var(--line)}
+.tree-section-number{display:grid;place-items:center;width:23px;height:23px;flex:0 0 23px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--muted);font-size:10px;font-weight:750;font-variant-numeric:tabular-nums}
+.chapter-group[open]>summary .tree-section-number,.chapter-group>summary:focus-visible .tree-section-number{border-color:color-mix(in srgb,var(--green) 35%,var(--line));color:var(--green)}
+.tree-section-main{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.tree-section-name{font-size:11.5px;line-height:1.35;font-weight:680;color:var(--ink)}
+.tree-section-meta{font-size:9.5px;color:var(--muted);line-height:1.2}
+.tree-section-meter{height:3px;margin-top:2px;background:var(--line);border-radius:9px;overflow:hidden}
+.tree-section-meter span{display:block;height:100%;background:var(--green);border-radius:9px}
+.tree-section-count{flex:0 0 auto;color:var(--muted);font-size:9px;font-variant-numeric:tabular-nums}
+.lesson-list{position:relative;margin:3px 0 7px 18px;padding:3px 0 5px 13px;border-left:1px solid var(--line)}
+.item{position:relative;display:flex;align-items:flex-start;gap:8px;width:100%;border:0;text-align:left;padding:7px 8px;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:11px;line-height:1.4;cursor:pointer}
+.item:before{content:"";position:absolute;left:-14px;top:15px;width:13px;border-top:1px solid var(--line)}
+.item:hover{background:var(--soft);color:var(--green)}
+.item.active{background:var(--soft);color:var(--green);font-weight:700;box-shadow:inset 2px 0 0 var(--green)}
+.item:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.tree-item-index{flex:0 0 17px;padding-top:1px;color:var(--muted);font-size:9px;font-variant-numeric:tabular-nums}
+.tree-item-title{flex:1;min-width:0}
+.item.done .tree-item-index{color:var(--green);font-weight:850}
+.item.active .tree-item-index{color:var(--green)}
+.side-note{margin:14px 5px 0;padding-top:12px;border-top:1px solid var(--line);font-size:10px;line-height:1.5}
+.tree-empty{margin:12px 5px;padding:13px 11px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:11px;line-height:1.5;text-align:center}
+.main{min-width:0}.top{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;gap:16px}
+.top-left{display:flex;align-items:center;gap:14px;min-width:0}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
+.fullscreen-btn{white-space:nowrap}
+.fullscreen-status{max-width:180px;font-size:10px;line-height:1.25;text-align:right}
+:fullscreen{background:var(--bg);overflow:auto}
+:fullscreen body{min-height:100vh}
+:fullscreen .app{min-height:100vh}
+.menu-btn{width:42px;height:42px;display:grid;place-items:center;font-size:21px;line-height:1;padding:0;border-radius:11px}
+.top-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 13px;border-radius:10px;cursor:pointer;font:inherit;font-size:13px}.btn:disabled{opacity:.35;cursor:not-allowed}.btn.primary{background:var(--green);border-color:var(--green);color:#fff}.btn.subtle{background:var(--soft);border-color:transparent;color:var(--green)}
+.wrap{width:min(900px,calc(100% - 42px));margin:46px auto 70px}.eyebrow{color:var(--green);font-size:11px;letter-spacing:.15em;font-weight:800;text-transform:uppercase}
+h1{font:500 clamp(31px,4.5vw,49px)/1.13 Georgia,serif;margin:14px 0}.intro{color:var(--muted);margin:0 0 24px;max-width:760px}
+.meta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:12px;margin-bottom:18px}.paper{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,40px);min-height:310px;box-shadow:var(--shadow)}
+/* Reading typography: clear hierarchy from lesson title to section and subsection */
+.paper{font-size:15px;line-height:1.75;letter-spacing:.005em}
+.paper h2{position:relative;font:600 clamp(21px,2.5vw,24px)/1.25 Georgia,serif;color:var(--ink);margin:30px 0 14px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.paper h2:first-child{margin-top:0}
+.paper h2:after{content:"";position:absolute;left:0;bottom:-1px;width:48px;height:2px;background:var(--green);border-radius:3px}
+.paper h3{font:650 17px/1.35 system-ui,sans-serif;color:var(--green);margin:23px 0 8px}
+.paper h4{font:650 14px/1.4 system-ui,sans-serif;color:var(--muted);letter-spacing:.045em;text-transform:uppercase;margin:18px 0 6px}
+.paper p{font-size:15px;line-height:1.78;margin:11px 0;color:var(--ink)}
+.paper ul,.paper ol{padding-left:24px;margin:11px 0 17px}
+.paper li{font-size:14.5px;line-height:1.72;padding-left:3px;margin:5px 0}
+.paper li::marker{color:var(--green);font-weight:700}
+.paper ul ul,.paper ol ol,.paper ul ol,.paper ol ul{margin:5px 0 8px;padding-left:21px}
+.paper ul ul li,.paper ol ul li{font-size:14px;color:var(--muted);margin:3px 0}
+.paper ul ul li::marker{color:var(--gold)}
+.paper strong{color:var(--green);font-weight:650}
+.paper table{width:100%;border-collapse:separate;border-spacing:0;display:block;overflow:auto;font-size:13px;line-height:1.55;margin:17px 0 20px;border:1px solid var(--line);border-radius:11px}
+.paper td,.paper th{padding:10px 12px;border:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top;min-width:115px}
+.paper tr:last-child td{border-bottom:0}
+.paper td:last-child,.paper th:last-child{border-right:0}
+.paper th{background:var(--soft);color:var(--green);font-size:11px;letter-spacing:.045em;text-transform:uppercase;font-weight:750}
+.paper tr:nth-child(even) td{background:color-mix(in srgb,var(--soft) 28%,var(--paper))}
+.call{background:var(--soft);border:1px solid color-mix(in srgb,var(--green) 15%,var(--line));border-left:3px solid var(--green);padding:13px 16px;margin:19px 0;border-radius:0 10px 10px 0;font-size:14px;line-height:1.7}
+.call strong{color:var(--green)}
+.tag{display:inline-block;font-size:10px;line-height:1.5;border-radius:20px;background:var(--soft);padding:2px 8px;color:var(--green);margin:2px 3px 2px 0;white-space:nowrap}
+.intro{font-size:15px;line-height:1.65}
+.meta{font-size:11px;letter-spacing:.015em}
+.paper li{margin:8px 0}
+.paper p{max-width:78ch}
+.paper .fact-break{display:block;margin-top:3px}
+.paper td .fact-break,.paper th .fact-break{margin-top:2px}
+.paper.mcq-review{font-size:14px}
+.paper.mcq-review ol{columns:2;column-gap:32px;padding-left:27px}
+.paper.mcq-review ol>li{break-inside:avoid;padding:8px 9px 9px 3px;margin:0 0 6px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.62}
+.paper.mcq-review ol>li::marker{font-size:12px;color:var(--green);font-weight:850}
+.paper.mcq-review .tag{font-size:9.5px}
+@media(max-width:760px){.paper.mcq-review ol{columns:1;column-gap:0}.paper.mcq-review ol>li{font-size:13.5px;padding:8px 4px 9px 2px}.paper{padding:21px 18px;font-size:14.5px}.paper h2{font-size:21px;margin-top:25px}.paper h3{font-size:16px;margin-top:20px}.paper p{font-size:14.5px}.paper li{font-size:14px}.paper td,.paper th{padding:9px 10px}.intro{font-size:14px}}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}.progress{height:4px;background:var(--line);margin-top:12px;border-radius:9px;overflow:hidden}.bar{height:100%;background:var(--green);width:0;transition:width .2s}
+.progress-text{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:7px}.complete-row{display:flex;justify-content:flex-end;margin-top:14px}
+@media(max-width:520px){.top-actions{gap:5px}.fullscreen-status{display:none}.study-tools{gap:3px;padding:3px}.tool-btn{width:28px;height:28px}.edit-tools-toggle,.fullscreen-btn{width:30px;height:30px}.theme-btn{padding:5px 7px;font-size:10px}}
+@media(max-width:760px){.top{padding:0 16px}.wrap{margin:29px auto 45px}.nav .btn{padding:8px 10px}.side{padding:19px 15px}.tree{margin-top:17px}.lesson-list{max-height:55vh;overflow:auto}} 
+
+/* Study tools */
+.annotation-tools{position:relative;display:flex;align-items:center}
+.study-tools{display:flex;align-items:center;gap:5px;padding:4px;border:1px solid var(--line);border-radius:11px;background:var(--paper);box-shadow:var(--shadow)}
+.study-tools[hidden]{display:none!important}
+.edit-tools-toggle{width:32px;height:32px;display:grid;place-items:center;padding:0;font-size:16px;border-radius:9px}
+.tool-btn{width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.tool-btn svg{width:16px;height:16px;display:block}
+.tool-btn:hover{background:var(--soft);border-color:var(--line);color:var(--green)}
+.tool-btn.active{background:var(--soft);border-color:color-mix(in srgb,var(--green) 35%,var(--line));color:var(--green);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--green) 8%,transparent)}
+.fullscreen-btn{width:32px;height:32px;display:grid;place-items:center;padding:0;border-radius:9px;font-size:16px;line-height:1}
+.theme-btn{padding:6px 9px;border-radius:9px;font-size:11px}
+.tool-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;border-radius:10px;font:600 12px system-ui,sans-serif;cursor:pointer;transition:background .16s,border-color .16s}
+.tool-btn:hover{background:var(--soft);border-color:color-mix(in srgb,var(--green) 30%,var(--line))}
+.tool-btn.active{background:var(--soft);border-color:var(--green);color:var(--green);box-shadow:0 0 0 2px color-mix(in srgb,var(--green) 10%,transparent)}
+.tool-panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin:0 0 14px;box-shadow:var(--shadow)}
+.tool-panel[hidden],[hidden]{display:none!important}
+.tool-caption{color:var(--muted);font-size:11px;margin:0 0 8px}
+.palette-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.palette-label{font-size:11px;color:var(--muted);margin-right:3px}
+.swatch{width:25px;height:25px;border-radius:50%;border:2px solid var(--line);cursor:pointer;position:relative}
+.swatch[aria-pressed="true"]{outline:2px solid var(--green);outline-offset:2px}
+.swatch[data-highlight="sun"]{background:#f0d98a}.swatch[data-highlight="sage"]{background:#a9cbb7}.swatch[data-highlight="rose"]{background:#e9b7bd}.swatch[data-highlight="lilac"]{background:#c9bce8}
+.swatch[data-pen="ink"]{background:#315d49}.swatch[data-pen="blue"]{background:#477cb8}.swatch[data-pen="berry"]{background:#a85d73}.swatch[data-pen="charcoal"]{background:#4a514d}
+.pen-options{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.pen-options label{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.pen-options input[type="range"]{width:95px;accent-color:var(--green)}
+.pen-action{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 9px;font-size:11px;cursor:pointer}
+.paper-stage{position:relative}
+.pen-canvas{position:absolute;z-index:5;top:0;left:0;display:block;pointer-events:none;touch-action:none}
+.pen-canvas.drawing{pointer-events:auto;cursor:crosshair}
+.pen-canvas.erasing{pointer-events:auto;cursor:cell}
+.pen-action.danger{border-color:color-mix(in srgb,#b65b5b 35%,var(--line));color:#a34444;background:color-mix(in srgb,#b65b5b 8%,var(--paper))}
+.pen-action.danger:hover{background:color-mix(in srgb,#b65b5b 15%,var(--paper))}
+.reader-highlight{border-radius:2px;padding:0 .025em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hl-sun{background:linear-gradient(transparent 53%,rgba(240,217,138,.50) 53%);border-bottom:1px solid rgba(184,143,54,.64)}
+.hl-sage{background:linear-gradient(transparent 53%,rgba(169,203,183,.52) 53%);border-bottom:1px solid rgba(74,133,97,.56)}
+.hl-rose{background:linear-gradient(transparent 53%,rgba(233,183,189,.50) 53%);border-bottom:1px solid rgba(180,103,116,.56)}
+.hl-lilac{background:linear-gradient(transparent 53%,rgba(201,188,232,.56) 53%);border-bottom:1px solid rgba(132,108,183,.58)}
+.selection-menu{position:fixed;z-index:120;width:min(285px,calc(100vw - 20px));padding:7px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.18);color:var(--ink)}
+.selection-menu-preview{padding:7px 9px 8px;color:var(--muted);font-size:11px;line-height:1.45;border-bottom:1px solid var(--line);margin-bottom:5px;overflow-wrap:anywhere}
+.selection-menu button{display:flex;align-items:center;gap:9px;width:100%;padding:10px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:600 12px system-ui,sans-serif;text-align:left;cursor:pointer}
+.selection-menu button span:last-child{margin-left:auto;color:var(--muted)}
+.selection-menu button:hover,.selection-menu button:focus-visible{outline:none;background:var(--soft);color:var(--green)}
+#storageStatus{margin:4px 0 10px}
+@media(max-width:600px){.tool-panel{padding:10px}.pen-options{gap:9px}.paper-stage .paper{min-height:280px}}
+
+@media(prefers-reduced-motion:reduce){.side,.drawer-backdrop,.side-progress span,.tree-chevron{transition:none}}
+
+/* Small, source-grounded visual aids for Block L */
+.visual-aid{margin:18px 0 22px;padding:14px 15px 12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--soft) 20%,var(--paper))}
+.visual-aid>figcaption{margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.5;letter-spacing:.04em}
+.visual-aid>figcaption strong{color:var(--green);font-size:12px;letter-spacing:0}
+.viz-flow{display:grid;gap:9px}
+.viz-flow.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.viz-flow.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.viz-step{position:relative;min-width:0;padding:12px 10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--paper);text-align:center}
+.viz-step:not(:last-child):after{content:"→";position:absolute;z-index:2;right:-11px;top:44%;color:var(--green);font-size:17px;font-weight:800}
+.viz-no{display:block;margin-bottom:4px;color:var(--gold);font-size:9px;letter-spacing:.08em;font-weight:850}
+.viz-step>strong{display:block;color:var(--green);font-size:12px;line-height:1.35}
+.viz-step small{display:block;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.45}
+.viz-note{margin:10px 1px 0!important;max-width:none!important;color:var(--muted);font-size:10.5px!important;line-height:1.55!important}
+.viz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.viz-chip{display:inline-flex;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font-size:10px;line-height:1.35}
+.well-svg,.pyramid-svg{display:block;width:100%;height:auto;max-height:300px}
+.waste-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.waste-card{display:flex;min-width:0;min-height:135px;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:11px 8px;border:1px solid var(--line);border-radius:10px;background:var(--paper);text-align:center}
+.waste-card strong{font-size:11px;line-height:1.35;color:var(--ink)}
+.waste-card small{font-size:9.5px;line-height:1.45;color:var(--muted)}
+.waste-bag{position:relative;display:block;width:34px;height:37px;border:2px solid currentColor;border-radius:4px 4px 8px 8px;background:var(--bag);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.waste-bag:before{content:"";position:absolute;left:7px;right:7px;top:-3px;border-top:2px solid currentColor}
+.waste-bag.yellow{--bag:#f3d66c;color:#a88415;background:var(--bag)}
+.waste-bag.red{--bag:#d96767;color:#a63f3f;background:var(--bag)}
+.waste-bag.mixed{--bag:#8a9295;color:#586169;background:linear-gradient(90deg,#2d3337 0 50%,#7f9fc4 50%)}
+.waste-box{display:block;width:34px;height:34px;border:2px solid #9d7c20;border-radius:5px;background:repeating-linear-gradient(135deg,#f3d66c 0 5px,#f9e8a4 5px 10px)}
+.visit-timeline{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.visit-timeline:before{content:"";position:absolute;left:10%;right:10%;top:16px;border-top:2px solid var(--line)}
+.visit-point{position:relative;display:flex;min-width:0;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.visit-point b{z-index:1;display:grid;place-items:center;width:33px;height:33px;border:2px solid var(--green);border-radius:50%;background:var(--paper);color:var(--green);font-size:10px}
+.visit-point strong{font-size:11px;color:var(--ink)}
+.visit-point small{font-size:9.5px;color:var(--muted);line-height:1.4}
+.danger-strip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:11px}
+.danger-strip strong{width:100%;font-size:11px;color:var(--green)}
+.danger-strip span{padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--paper);font-size:10px;color:var(--ink)}
+.threshold-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.threshold-card{display:flex;min-height:95px;flex-direction:column;justify-content:space-between;gap:5px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.threshold-card small{color:var(--muted);font-size:9.5px;line-height:1.4}
+.threshold-card strong{color:var(--green);font-size:15px;line-height:1.2}
+.threshold-card em{color:var(--muted);font-size:10px;font-style:normal}
+.control-stack{display:grid;gap:6px}
+.control-stack>div{display:grid;grid-template-columns:27px minmax(130px,.8fr) minmax(0,1.5fr);align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.control-stack b{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--soft);color:var(--green);font-size:11px}
+.control-stack strong{font-size:11px;color:var(--green)}
+.control-stack small{font-size:10px;color:var(--muted);line-height:1.4}
+.control-stack .least{border-style:dashed}
+.snake-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.snake-panel{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.snake-panel>strong{display:block;margin-bottom:6px;font-size:11px;letter-spacing:.08em}
+.snake-panel.do>strong{color:var(--green)}
+.snake-panel.avoid>strong{color:#b46e47}
+.snake-panel ol,.snake-panel ul{margin:0;padding-left:19px}
+.snake-panel li{margin:5px 0;font-size:10.5px;line-height:1.45}
+.viz-legend{display:flex;justify-content:center;gap:16px;color:var(--muted);font-size:10px}
+.viz-legend span{display:flex;align-items:center;gap:5px}
+.viz-legend i{display:inline-block;width:9px;height:9px;border-radius:2px}
+.legend-male{background:var(--green)}.legend-female{background:var(--gold)}
+@media(max-width:760px){
+ .viz-flow.four,.waste-grid,.threshold-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .viz-flow.three{grid-template-columns:1fr}
+ .viz-flow.three .viz-step:not(:last-child):after{content:"↓";right:calc(50% - 5px);top:auto;bottom:-17px}
+ .viz-flow.four .viz-step:nth-child(2):after{display:none}
+ .waste-card{min-height:125px}
+ .threshold-card{min-height:88px}
+}
+@media(max-width:520px){
+ .visual-aid{padding:12px 10px}
+ .visit-timeline{gap:4px}
+ .visit-point strong{font-size:10px}
+ .visit-point small{font-size:9px}
+ .control-stack>div{grid-template-columns:26px 1fr}
+ .control-stack small{grid-column:2}
+ .snake-grid{grid-template-columns:1fr}
+ .well-svg{min-height:130px}
+}
+
+
+/* Premium white-paper theme: a third appearance alongside Light and Dark */
+:root[data-theme=luxe]{
+ color-scheme:light;
+ --bg:#f7f7f5;--paper:#ffffff;--ink:#243044;--muted:#788293;
+ --line:#e7e2d8;--green:#1e6258;--soft:#f1f5f3;--gold:#b89560;
+ --shadow:0 16px 42px rgba(35,46,61,.075)
+}
+:root[data-theme=luxe] body{font-family:ui-sans-serif,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.82;letter-spacing:.006em}
+:root[data-theme=luxe] .top{height:68px;background:rgba(255,255,255,.96);border-bottom:1px solid #e8e0d2;box-shadow:0 3px 18px rgba(35,46,61,.035)}
+:root[data-theme=luxe] .wrap{width:min(930px,calc(100% - 42px));margin:50px auto 82px}
+:root[data-theme=luxe] h1{font:500 clamp(36px,5vw,56px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.025em;color:#1f2e42;margin:17px 0}
+:root[data-theme=luxe] .eyebrow{color:#9b7b49;font-size:11px;letter-spacing:.19em}
+:root[data-theme=luxe] .intro{max-width:790px;font-size:17px;line-height:1.75;color:#6c7786}
+:root[data-theme=luxe] .meta{font-size:12px;color:#858b96}
+:root[data-theme=luxe] .paper{padding:clamp(28px,4.5vw,48px);border-radius:22px;border-color:#e9e4dc;box-shadow:0 16px 44px rgba(38,48,64,.055);font-size:16px;line-height:1.85}
+:root[data-theme=luxe] .paper h2{font:600 clamp(23px,2.6vw,27px)/1.25 Georgia,"Times New Roman",serif;color:#26384d;margin:34px 0 16px;padding-bottom:12px;border-bottom:1px solid #e9e3d8}
+:root[data-theme=luxe] .paper h2:after{width:58px;height:2px;background:#b89560}
+:root[data-theme=luxe] .paper h3{font:650 18px/1.4 ui-sans-serif,"Segoe UI",sans-serif;color:#315c58}
+:root[data-theme=luxe] .paper p{font-size:16px;line-height:1.82}
+:root[data-theme=luxe] .paper li{font-size:15.5px;line-height:1.8;margin:9px 0}
+:root[data-theme=luxe] .paper td{font-size:14px;line-height:1.65}
+:root[data-theme=luxe] .paper th{font-size:11px;letter-spacing:.075em}
+:root[data-theme=luxe] .btn{border-color:#e5dfd4;background:#fff;color:#344258;border-radius:11px}
+:root[data-theme=luxe] .btn:hover{border-color:#cdb78f;background:#fbfaf7}
+:root[data-theme=luxe] .btn.primary{background:#1e6258;border-color:#1e6258;color:#fff}
+:root[data-theme=luxe] .btn.subtle{background:#edf3ef;color:#1e6258}
+:root[data-theme=luxe] .study-tools{background:#fff;border-color:#e7e1d6}:root[data-theme=luxe] .tool-btn{background:transparent;border-color:transparent}
+:root[data-theme=luxe] .tool-btn.active{background:#edf3ef;border-color:#a9c6bc;color:#1d6258}
+:root[data-theme=luxe] .side{background:#fff;border-right-color:#e9e3d8}
+:root[data-theme=luxe] .block-group>summary{background:#f2f5f2;color:#315e55}
+:root[data-theme=luxe] .item.active{background:#edf3ef;color:#1e6258;box-shadow:inset 2px 0 0 #b89560}
+:root[data-theme=luxe] .progress,.side-progress{background:#ebe7df}
+:root[data-theme=luxe] .bar,:root[data-theme=luxe] .side-progress span{background:#b89560}
+:root[data-theme=luxe] .visual-aid{background:linear-gradient(145deg,#fff 0%,#fbfaf7 100%);border-color:#e6dfd2;box-shadow:0 8px 24px rgba(35,46,61,.035)}
+:root[data-theme=luxe] .visual-aid>figcaption strong{color:#1e6258}
+:root[data-theme=luxe] .viz-step,:root[data-theme=luxe] .memory-card,:root[data-theme=luxe] .compare-panel{background:#fff;border-color:#e7e1d6}
+:root[data-theme=luxe] .viz-no,:root[data-theme=luxe] .memory-kicker{color:#a5824e}
+:root[data-theme=luxe] .home-btn{color:#1e6258}
+@media(max-width:760px){
+ :root[data-theme=luxe] .wrap{margin:33px auto 54px}
+ :root[data-theme=luxe] .intro{font-size:15.5px}
+ :root[data-theme=luxe] .paper{padding:24px 20px;font-size:15px}
+ :root[data-theme=luxe] .paper p{font-size:15px}
+ :root[data-theme=luxe] .paper li{font-size:14.5px}
+}
+
+/* Visual memory aids: small offline diagrams and comparison cards */
+.visual-aid{margin:19px 0 23px;padding:15px 16px 13px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--soft) 22%,var(--paper))}
+.visual-aid>figcaption{margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.5;letter-spacing:.035em}
+.visual-aid>figcaption strong{color:var(--green);font-size:12px;letter-spacing:0}
+.viz-flow{display:grid;gap:9px}
+.viz-flow.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.viz-flow.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.viz-step{position:relative;min-width:0;padding:12px 10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--paper);text-align:center}
+.viz-step:not(:last-child):after{content:"→";position:absolute;z-index:2;right:-11px;top:44%;color:var(--green);font-size:17px;font-weight:800}
+.viz-no{display:block;margin-bottom:4px;color:var(--gold);font-size:9px;letter-spacing:.08em;font-weight:850}
+.viz-step>strong{display:block;color:var(--green);font-size:12px;line-height:1.35}
+.viz-step small{display:block;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.45}
+.viz-note{margin:10px 1px 0!important;max-width:none!important;color:var(--muted);font-size:10.5px!important;line-height:1.55!important}
+.viz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.viz-chip{display:inline-flex;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font-size:10px;line-height:1.35}
+.memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.memory-grid.three-col{grid-template-columns:repeat(3,minmax(0,1fr))}
+.memory-card{display:flex;min-width:0;flex-direction:column;gap:5px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.memory-card strong{font-size:12px;color:var(--ink);line-height:1.4}
+.memory-card small{font-size:10.5px;line-height:1.5;color:var(--muted)}
+.memory-kicker{font-size:9px;letter-spacing:.09em;color:var(--gold);font-weight:850}
+.compare-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.compare-panel{min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.compare-panel>b,.compare-panel> b:first-child{display:block;color:var(--green);font-size:12px;margin-bottom:6px}
+.compare-panel small{display:block;color:var(--muted);font-size:10.5px;line-height:1.55}
+.compare-panel ul{padding-left:18px;margin:6px 0 0}
+.compare-panel li{font-size:10.5px;line-height:1.45;margin:4px 0}
+.mini-flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:8px 0}
+.mini-flow span{flex:1 1 auto;min-width:0;padding:7px 6px;border-radius:7px;background:var(--soft);color:var(--ink);font-size:9.5px;line-height:1.35;text-align:center}
+.mini-flow i{color:var(--gold);font-style:normal;font-weight:800}
+.noise-scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.noise-scale>div{display:flex;min-height:110px;flex-direction:column;gap:7px;padding:10px 8px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.noise-scale b{font-size:13px;color:var(--green)}
+.noise-scale span{font-size:10px;line-height:1.4;color:var(--muted)}
+.triage-list{display:grid;gap:6px}
+.triage-row{display:grid;grid-template-columns:68px 1fr minmax(0,1.5fr);align-items:center;gap:10px;padding:8px 11px;border-radius:8px;background:var(--paper);border:1px solid var(--line)}
+.triage-row b{font-size:10px;letter-spacing:.07em}
+.triage-row strong{font-size:11px;color:var(--ink)}
+.triage-row small{font-size:10px;color:var(--muted)}
+.triage-row.red b{color:#bd4545}.triage-row.amber b{color:#aa822d}.triage-row.green b{color:#38825c}.triage-row.black b{color:#515965}
+.stage-line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.stage-line>div{position:relative;padding:10px 8px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.stage-line b{display:grid;place-items:center;width:22px;height:22px;margin-bottom:7px;border-radius:50%;background:var(--soft);color:var(--green);font-size:10px}
+.stage-line strong{display:block;font-size:10.5px;color:var(--ink);line-height:1.4}
+.stage-line small{display:block;margin-top:5px;font-size:9.5px;color:var(--muted);line-height:1.45}
+.transition-stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.transition-stages>div{padding:9px 7px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.transition-stages b{display:grid;place-items:center;width:23px;height:23px;margin-bottom:6px;border-radius:7px;background:var(--soft);color:var(--green);font-size:10px}
+.transition-stages strong{display:block;font-size:10px;line-height:1.35;color:var(--ink)}
+.transition-stages small{display:block;margin-top:5px;font-size:9px;line-height:1.4;color:var(--muted)}
+.macro-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.macro-cards>div{display:flex;flex-direction:column;gap:7px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.macro-cards b{font-size:9px;letter-spacing:.07em;color:var(--muted)}
+.macro-cards strong{font-size:16px;color:var(--green)}
+.macro-cards small{font-size:10px;line-height:1.45;color:var(--muted)}
+.macro-bar{height:7px;border-radius:20px;background:var(--line);overflow:hidden}
+.macro-bar i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--green),var(--gold))}
+.vitamin-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.vitamin-grid>div{display:flex;flex-direction:column;gap:4px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.vitamin-grid b{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:var(--soft);color:var(--green);font-size:11px}
+.vitamin-grid strong{font-size:10px;color:var(--ink);line-height:1.35}
+.vitamin-grid small{font-size:9px;line-height:1.4;color:var(--muted)}
+.iodine-targets,.emergency-timing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.iodine-targets>div,.emergency-timing>div{display:flex;flex-direction:column;gap:5px;padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.iodine-targets span,.emergency-timing b{font-size:10px;color:var(--muted)}
+.iodine-targets b,.emergency-timing strong{font-size:14px;color:var(--green)}
+.gomez-scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.gomez-scale>div{padding:11px 8px;border:1px solid var(--line);border-radius:9px;background:var(--paper);text-align:center}
+.gomez-scale b{display:block;color:var(--gold);font-size:12px}
+.gomez-scale strong{display:block;margin-top:5px;font-size:10px;color:var(--ink)}
+.pasteur-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pasteur-grid>div{display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.pasteur-grid b{font-size:10px;color:var(--muted)}
+.pasteur-grid strong{font-size:17px;color:var(--green)}
+.pasteur-grid span{font-size:11px;color:var(--ink)}
+.delay-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.delay-flow>div{display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.delay-flow b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--green);font-size:11px}
+.delay-flow strong{font-size:11px;color:var(--ink)}
+.delay-flow small{font-size:10px;line-height:1.5;color:var(--muted)}
+.gobi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.gobi-grid>div{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.gobi-grid b{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border-radius:8px;background:var(--soft);color:var(--green);font-size:11px}
+.gobi-grid strong{font-size:10px;line-height:1.35;color:var(--ink)}
+.entitlement-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
+.entitlement-strip>div{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.entitlement-strip b{font-size:9px;letter-spacing:.07em;color:var(--muted)}
+.entitlement-strip strong{font-size:13px;color:var(--green)}
+.entitlement-strip small{font-size:9.5px;line-height:1.4;color:var(--muted)}
+.lung-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lung-grid>div{display:flex;flex-direction:column;gap:5px;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.lung-grid b{font-size:9px;letter-spacing:.08em;color:var(--gold)}
+.lung-grid strong{font-size:11px;color:var(--green)}
+.lung-grid small{font-size:10px;line-height:1.45;color:var(--muted)}
+.snake-family-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.snake-family-grid>div{padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--paper);text-align:center}
+.snake-family-grid b{display:block;font-size:9px;letter-spacing:.07em;color:var(--gold)}
+.snake-family-grid strong{display:block;margin:6px 0;font-size:11px;color:var(--ink)}
+.snake-family-grid span{display:inline-block;padding:5px 8px;border-radius:7px;background:var(--soft);font-size:10px;color:var(--green)}
+.home-btn{width:39px;height:39px;padding:0;display:grid;place-items:center;flex:0 0 39px}
+.home-btn svg{width:19px;height:19px}
+@media(max-width:760px){
+ .viz-flow.four,.waste-grid,.threshold-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .viz-flow.three{grid-template-columns:1fr}
+ .viz-flow.three .viz-step:not(:last-child):after{content:"↓";right:calc(50% - 5px);top:auto;bottom:-17px}
+ .viz-flow.four .viz-step:nth-child(2):after{display:none}
+ .noise-scale{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .noise-scale>div:last-child{grid-column:span 2}
+ .transition-stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vitamin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gobi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ .visual-aid{padding:12px 10px}
+ .memory-grid,.memory-grid.three-col,.compare-panels,.macro-cards,.iodine-targets,.emergency-timing,.gomez-scale,.pasteur-grid,.delay-flow,.entitlement-strip,.lung-grid,.snake-family-grid,.stage-line{grid-template-columns:1fr}
+ .triage-row{grid-template-columns:58px 1fr}.triage-row small{grid-column:2}
+ .gobi-grid{grid-template-columns:1fr 1fr}
+ .home-btn{width:35px;height:35px;flex-basis:35px}
+}
+
+.home-btn{width:36px;height:36px;flex:0 0 36px;display:flex;align-items:center;justify-content:center;padding:0;line-height:0}.home-btn svg{width:19px;height:19px;display:block;flex:none;margin:0}.lo-reference{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin:18px 2px 4px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--soft) 22%,var(--paper));color:var(--muted);font-size:11px;line-height:1.55}.lo-reference-label{flex:0 0 auto;color:var(--green);font-size:10px;font-weight:750;letter-spacing:.07em;text-transform:uppercase}.lo-reference #lo{min-width:0}
+
+/* Compact, always-visible annotation icons at the far right of the header. */
+.study-tools{display:flex;align-items:center;gap:3px;padding:3px;border:0;background:transparent;box-shadow:none}
+.study-tools .tool-btn{width:31px;height:31px;min-width:31px;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);font-size:0;line-height:1}
+.study-tools .tool-btn svg{width:19px;height:19px}
+.study-tools .tool-btn:hover{background:var(--soft);border-color:var(--line);color:var(--green)}
+.study-tools .tool-btn.active{background:var(--soft);border-color:color-mix(in srgb,var(--green) 35%,var(--line));color:var(--green);box-shadow:none}
+@media(max-width:520px){.study-tools{gap:1px;padding:1px}.study-tools .tool-btn{width:28px;height:28px;min-width:28px}}
+
+
+/* Aurora Glass: luminous, animated glassmorphism theme */
+:root[data-theme=glass]{
+ color-scheme:dark;
+ --bg:#08111f;--paper:rgba(18,30,49,.64);--ink:#f2f7ff;--muted:#a9bad0;
+ --line:rgba(190,218,255,.19);--green:#8ce8df;--soft:rgba(116,190,220,.13);--gold:#f4d49a;
+ --shadow:0 24px 70px rgba(0,0,0,.34)
+}
+:root[data-theme=glass] body{
+ background:linear-gradient(-45deg,#07111f,#17234b,#123c4b,#351d4b,#102d3b);
+ background-size:400% 400%;animation:aurora-drift 22s ease-in-out infinite;
+ color:var(--ink);font-family:ui-sans-serif,"Segoe UI",system-ui,sans-serif
+}
+:root[data-theme=glass] .app{position:relative;z-index:1}
+:root[data-theme=glass] body:before,:root[data-theme=glass] body:after{
+ content:"";position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(2px);
+ opacity:.58;will-change:transform
+}
+:root[data-theme=glass] body:before{
+ width:58vw;height:58vw;min-width:420px;min-height:420px;top:-23vw;left:-14vw;
+ background:radial-gradient(circle at 42% 45%,rgba(69,221,211,.45),rgba(69,221,211,0) 68%);
+ animation:aurora-orb-one 26s ease-in-out infinite alternate
+}
+:root[data-theme=glass] body:after{
+ width:62vw;height:62vw;min-width:460px;min-height:460px;right:-24vw;bottom:-32vw;
+ background:radial-gradient(circle at 50% 50%,rgba(173,105,255,.43),rgba(173,105,255,0) 68%);
+ animation:aurora-orb-two 31s ease-in-out infinite alternate
+}
+@keyframes aurora-drift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes aurora-orb-one{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(28vw,18vh,0) scale(1.18)}}
+@keyframes aurora-orb-two{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-24vw,-18vh,0) scale(1.12)}}
+:root[data-theme=glass] .top,:root[data-theme=glass] .side,:root[data-theme=glass] .paper,
+:root[data-theme=glass] .study-tools,:root[data-theme=glass] .tool-panel,
+:root[data-theme=glass] .selection-menu,:root[data-theme=glass] .visual-aid,
+:root[data-theme=glass] .viz-step,:root[data-theme=glass] .memory-card,
+:root[data-theme=glass] .compare-panel,:root[data-theme=glass] .noise-scale>div,
+:root[data-theme=glass] .stage-line>div,:root[data-theme=glass] .transition-stages>div,
+:root[data-theme=glass] .macro-cards>div,:root[data-theme=glass] .vitamin-grid>div,
+:root[data-theme=glass] .iodine-targets>div,:root[data-theme=glass] .emergency-timing>div,
+:root[data-theme=glass] .pasteur-grid>div,:root[data-theme=glass] .delay-flow>div,
+:root[data-theme=glass] .entitlement-strip>div,:root[data-theme=glass] .lung-grid>div,
+:root[data-theme=glass] .snake-family-grid>div,:root[data-theme=glass] .triage-row{
+ background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045));
+ border:1px solid rgba(220,240,255,.2);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 18px 48px rgba(0,0,0,.2);
+ -webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%)
+}
+:root[data-theme=glass] .top{background:rgba(7,16,31,.48);border-color:rgba(220,240,255,.16)}
+:root[data-theme=glass] .side{background:rgba(8,19,36,.78);border-color:rgba(220,240,255,.16)}
+:root[data-theme=glass] .side-head{background:transparent}
+:root[data-theme=glass] .paper{border-radius:25px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 30px 80px rgba(0,0,0,.3)}
+:root[data-theme=glass] h1{color:#fff;text-shadow:0 5px 28px rgba(100,220,255,.2);letter-spacing:-.025em}
+:root[data-theme=glass] .eyebrow,:root[data-theme=glass] .paper h3,:root[data-theme=glass] .paper strong,
+:root[data-theme=glass] .paper h2,:root[data-theme=glass] .viz-step>strong,
+:root[data-theme=glass] .compare-panel>b,:root[data-theme=glass] .memory-card strong{color:#a8f4e9}
+:root[data-theme=glass] .paper h2{border-color:rgba(220,240,255,.16)}
+:root[data-theme=glass] .paper h2:after{background:linear-gradient(90deg,#80f0df,#c5a6ff)}
+:root[data-theme=glass] .paper p,:root[data-theme=glass] .paper li{color:#edf4ff}
+:root[data-theme=glass] .paper th{background:rgba(115,218,216,.13);color:#b8fff4}
+:root[data-theme=glass] .paper tr:nth-child(even) td{background:rgba(255,255,255,.045)}
+:root[data-theme=glass] .paper td,:root[data-theme=glass] .paper th{border-color:rgba(220,240,255,.13)}
+:root[data-theme=glass] .btn,:root[data-theme=glass] .pen-action,:root[data-theme=glass] .tree-search{
+ background:rgba(255,255,255,.09);color:#f2f7ff;border-color:rgba(220,240,255,.2);
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)
+}
+:root[data-theme=glass] .btn:hover,:root[data-theme=glass] .tool-btn:hover{background:rgba(255,255,255,.17);border-color:rgba(168,244,233,.5)}
+:root[data-theme=glass] .btn.primary{background:linear-gradient(120deg,#187d83,#6552a5);border-color:transparent;color:#fff}
+:root[data-theme=glass] .btn.subtle,:root[data-theme=glass] .block-group>summary,
+:root[data-theme=glass] .item.active,:root[data-theme=glass] .side-overview{background:rgba(123,225,220,.13);color:#a8f4e9}
+:root[data-theme=glass] .item{color:#c0cee0}
+:root[data-theme=glass] .item.active{box-shadow:inset 3px 0 0 #9af2e5}
+:root[data-theme=glass] .tree-section-name,:root[data-theme=glass] .viz-step>strong{color:#f0f8ff}
+:root[data-theme=glass] .bar,:root[data-theme=glass] .side-progress span{background:linear-gradient(90deg,#65e8d5,#9b8cff,#f1d49c)}
+:root[data-theme=glass] .call{background:rgba(105,218,209,.1);border-color:rgba(142,232,223,.3);color:#edf8ff}
+:root[data-theme=glass] .tag,:root[data-theme=glass] .viz-chip{background:rgba(255,255,255,.1);border-color:rgba(220,240,255,.17);color:#d8fff7}
+:root[data-theme=glass] .home-btn{color:#a8f4e9}
+:root[data-theme=glass] .swatch[aria-pressed=true]{outline-color:#a8f4e9}
+:root[data-theme=glass] .progress,:root[data-theme=glass] .side-progress{background:rgba(255,255,255,.12)}
+:root[data-theme=glass] .lo-reference{background:rgba(255,255,255,.07);border-color:rgba(220,240,255,.16)}
+@media(prefers-reduced-motion:reduce){
+ :root[data-theme=glass] body,:root[data-theme=glass] body:before,:root[data-theme=glass] body:after{animation:none!important}
+}
+
+
+:root[data-theme=glass] body::before,:root[data-theme=glass] body::after{
+ inset:0;width:auto;height:auto;min-width:0;min-height:0;border-radius:0
+}
+/* Aurora Glass — slow, layered light with translucent glass surfaces */
+:root[data-theme=glass] body{
+ background:linear-gradient(125deg,#07111f,#14213d,#123b45,#241b43,#0b1d2d);
+ background-size:360% 360%;animation:glass-luxe-flow 34s ease-in-out infinite;
+ background-attachment:fixed
+}
+:root[data-theme=glass] body::before,:root[data-theme=glass] body::after{
+ content:"";position:fixed;display:block;pointer-events:none;z-index:0;border-radius:50%;
+ filter:blur(42px);will-change:transform,opacity
+}
+:root[data-theme=glass] body::before{
+ width:72vw;height:72vw;min-width:440px;min-height:440px;top:-32vw;left:-18vw;
+ background:radial-gradient(ellipse at 48% 48%,rgba(99,238,222,.34),rgba(77,180,222,.16) 34%,transparent 70%);
+ animation:glass-cloud-one 38s ease-in-out infinite alternate
+}
+:root[data-theme=glass] body::after{
+ width:76vw;height:76vw;min-width:480px;min-height:480px;right:-30vw;bottom:-38vw;
+ background:radial-gradient(ellipse at 48% 48%,rgba(174,126,255,.34),rgba(77,139,224,.14) 38%,transparent 70%);
+ animation:glass-cloud-two 46s ease-in-out infinite alternate
+}
+:root[data-theme=glass] body>:not(script):not(style){position:relative;z-index:1}
+:root[data-theme=glass] .top,:root[data-theme=glass] header,:root[data-theme=glass] .side,
+:root[data-theme=glass] .toolbar,:root[data-theme=glass] .study-tools{
+ background:rgba(10,20,38,.64);backdrop-filter:blur(22px) saturate(145%);
+ -webkit-backdrop-filter:blur(22px) saturate(145%);border-color:rgba(205,231,255,.2)
+}
+:root[data-theme=glass] .paper,:root[data-theme=glass] .article,:root[data-theme=glass] .overview,
+:root[data-theme=glass] .card,:root[data-theme=glass] .visual-aid,:root[data-theme=glass] .memory-card,
+:root[data-theme=glass] .call,:root[data-theme=glass] .chapter,:root[data-theme=glass] .tool-panel{
+ background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(180,218,255,.045));
+ border-color:rgba(211,234,255,.2);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 18px 48px rgba(0,0,0,.17);
+ backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%)
+}
+@keyframes glass-luxe-flow{0%,100%{background-position:0% 42%}50%{background-position:100% 58%}}
+@keyframes glass-cloud-one{0%{transform:translate3d(0,0,0) scale(.92);opacity:.68}100%{transform:translate3d(24vw,20vh,0) scale(1.18);opacity:1}}
+@keyframes glass-cloud-two{0%{transform:translate3d(0,0,0) scale(1.06);opacity:.72}100%{transform:translate3d(-22vw,-18vh,0) scale(.9);opacity:1}}
+
+/* Obsidian Aurora — jet-black studio atmosphere, slow light curtains and a subtle depth grid */
+:root[data-theme=obsidian]{
+ color-scheme:dark;--bg:#030407;--paper:rgba(10,12,18,.88);--ink:#f1f2f7;--muted:#8d93a4;
+ --line:rgba(190,205,235,.13);--green:#b7c7ff;--soft:rgba(125,148,210,.12);
+ --gold:#d7c3a0;--red:#ff9eae;--shadow:0 22px 65px rgba(0,0,0,.48)
+}
+:root[data-theme=obsidian] body{
+ background-color:#030407;
+ background-image:radial-gradient(ellipse at 50% 115%,rgba(26,34,63,.48),transparent 52%),
+ radial-gradient(ellipse at 10% 0%,rgba(29,48,91,.2),transparent 42%),
+ linear-gradient(180deg,#020306 0%,#05070d 52%,#030407 100%);
+ background-attachment:fixed;color:var(--ink);isolation:isolate
+}
+:root[data-theme=obsidian] body::before,:root[data-theme=obsidian] body::after{
+ content:"";position:fixed;inset:0;display:block;pointer-events:none;z-index:0
+}
+:root[data-theme=obsidian] body::before{
+ inset:-28% -20%;opacity:.7;filter:blur(38px);will-change:transform,background-position;
+ background:
+ radial-gradient(ellipse 34% 19% at 18% 42%,rgba(72,112,207,.27),transparent 75%),
+ radial-gradient(ellipse 30% 17% at 72% 28%,rgba(126,91,190,.24),transparent 76%),
+ radial-gradient(ellipse 40% 20% at 55% 70%,rgba(53,137,156,.18),transparent 78%),
+ radial-gradient(ellipse 25% 15% at 88% 76%,rgba(178,143,204,.13),transparent 75%);
+ animation:obsidian-cloud-drift 52s ease-in-out infinite alternate
+}
+:root[data-theme=obsidian] body::after{
+ inset:auto -20% -34%;height:70vh;opacity:.2;transform:perspective(850px) rotateX(62deg) scale(1.5);
+ transform-origin:center bottom;
+ background-image:linear-gradient(rgba(146,165,219,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(146,165,219,.16) 1px,transparent 1px);
+ background-size:64px 64px;
+ -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 82%);
+ mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 82%);
+ animation:obsidian-depth-float 28s ease-in-out infinite alternate
+}
+:root[data-theme=obsidian] body>:not(script):not(style){position:relative;z-index:1}
+:root[data-theme=obsidian] .top,:root[data-theme=obsidian] header,:root[data-theme=obsidian] .side,
+:root[data-theme=obsidian] .toolbar,:root[data-theme=obsidian] .study-tools{
+ background:rgba(5,7,12,.78);backdrop-filter:blur(18px) saturate(125%);
+ -webkit-backdrop-filter:blur(18px) saturate(125%);border-color:rgba(183,198,235,.13)
+}
+:root[data-theme=obsidian] .paper,:root[data-theme=obsidian] .article,:root[data-theme=obsidian] .overview,
+:root[data-theme=obsidian] .card,:root[data-theme=obsidian] .visual-aid,:root[data-theme=obsidian] .memory-card,
+:root[data-theme=obsidian] .call,:root[data-theme=obsidian] .chapter,:root[data-theme=obsidian] .tool-panel{
+ background:linear-gradient(145deg,rgba(17,20,31,.9),rgba(7,9,15,.88));
+ border-color:rgba(174,190,232,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 18px 52px rgba(0,0,0,.28)
+}
+:root[data-theme=obsidian] .btn:hover,:root[data-theme=obsidian] button:hover{
+ border-color:rgba(170,190,245,.42);box-shadow:0 0 22px rgba(104,133,218,.1)
+}
+@keyframes obsidian-cloud-drift{
+ 0%{transform:translate3d(-3%,0,0) scale(1);background-position:0% 40%,100% 0%,40% 100%,100% 100%}
+ 50%{transform:translate3d(2%,2%,0) scale(1.07);background-position:35% 55%,55% 20%,65% 55%,70% 85%}
+ 100%{transform:translate3d(4%,-2%,0) scale(1.02);background-position:70% 30%,0% 65%,15% 20%,30% 20%}
+}
+@keyframes obsidian-depth-float{0%{translate:0 0;opacity:.12}100%{translate:0 -22px;opacity:.24}}
+@media(prefers-reduced-motion:reduce){
+ :root[data-theme=glass] body,:root[data-theme=glass] body::before,:root[data-theme=glass] body::after,
+ :root[data-theme=obsidian] body::before,:root[data-theme=obsidian] body::after{animation:none!important;translate:none!important}
+}
+
+
+:root{--bg:#f5f4ee;--paper:#fffefa;--ink:#202a25;--muted:#78827b;--line:#e6e8df;--green:#315d49;--soft:#e8f0e9;--gold:#b68b4a}
+[data-theme=dark]{color-scheme:dark;--bg:#151b18;--paper:#1e2722;--ink:#edf1eb;--muted:#a3afa6;--line:#344139;--green:#a6c7ae;--soft:#293a30;--gold:#d6b478}
+[data-theme=neon]{color-scheme:dark;--bg:#070812;--paper:#101326;--ink:#f1efff;--muted:#a6a5c7;--line:#29284b;--green:#56e7ff;--soft:#1a1b3a;--gold:#ffd66b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.app{min-height:100vh}.topbar{height:68px;position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 22px}
+.brand{font-weight:800;letter-spacing:-.03em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin-top:3px}
+.actions{margin-left:auto;display:flex;gap:8px;align-items:center}.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:650}.btn:hover{border-color:var(--green);background:var(--soft)}
+.layout{display:flex;min-height:calc(100vh - 68px)}.sidebar{width:310px;flex:0 0 310px;background:var(--paper);border-right:1px solid var(--line);padding:18px 14px;transition:width .22s,flex-basis .22s;overflow:auto}.sidebar.hidden{width:0;flex-basis:0;padding-left:0;padding-right:0;border:0;overflow:hidden}
+.sidehead{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 14px}.muted{color:var(--muted)}.search{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:14px}
+.navitem{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:11px 10px;border-radius:9px;cursor:pointer;font-size:13px;line-height:1.35}.navitem:hover{background:var(--soft)}.navitem.active{background:var(--soft);color:var(--green);font-weight:750}.navitem .num{font-size:10px;color:var(--muted);margin-right:8px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;padding:clamp(18px,4vw,54px)}.crumb{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:750}.slidehead{max-width:920px;margin:15px auto 20px;width:100%}.slidehead h1{font-size:clamp(27px,4vw,48px);letter-spacing:-.045em;line-height:1.08;margin:10px 0 0}.slide{max-width:920px;width:100%;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.4vw,42px);box-shadow:var(--shadow,0 12px 35px rgba(30,45,35,.06));min-height:300px}
+.content{font-size:clamp(14px,1.35vw,17px);line-height:1.75;white-space:normal}.content p{margin:0 0 10px}.content .sub{color:var(--green);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;margin:20px 0 6px}.content .bullet{padding-left:18px;position:relative;margin:5px 0}.content .bullet:before{content:"";position:absolute;left:2px;top:.8em;width:5px;height:5px;border-radius:50%;background:var(--gold)}.content .fire{color:var(--gold);font-weight:750}.content .plain{margin:7px 0}.progressline{height:4px;background:var(--line);border-radius:9px;overflow:hidden}.progressline span{display:block;height:100%;background:var(--green);width:0;transition:width .2s}.foot{max-width:920px;width:100%;margin:18px auto 0;display:flex;align-items:center;justify-content:space-between;gap:12px}.counter{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.navbuttons{display:flex;gap:8px}.navbuttons .btn{padding:12px 18px}.done{background:var(--soft);color:var(--green);border-color:var(--green)}.empty{color:var(--muted);padding:20px;text-align:center}
+@media(max-width:760px){.sidebar{position:fixed;z-index:10;top:68px;bottom:0;left:0;box-shadow:var(--shadow)}.sidebar.hidden{display:none}.main{padding:22px 14px}.topbar{padding:0 12px}.actions .optional{display:none}.slide{border-radius:15px}}
+</style></head><body data-theme="light"><div class="app">
+<header class="topbar"><button class="btn" id="toggleSide" title="Toggle sidebar (S)">☰</button><div class="brand">THE STUDY ROOM<small>KMU · FORENSIC MEDICINE</small></div><div class="actions"><button class="btn optional" id="themeBtn">Theme: Light</button><button class="btn optional" id="fullBtn">⛶ Fullscreen</button></div></header>
+<div class="layout"><aside class="sidebar" id="sidebar"><div class="sidehead"><strong>Study contents</strong><span class="muted" id="count"></span></div><input class="search" id="search" placeholder="Search topics…" aria-label="Search topics"><div id="nav"></div></aside>
+<main class="main"><div class="slidehead"><div class="crumb">FORENSIC MEDICINE / HAROON NOTES</div><h1 id="heading"></h1></div><article class="slide"><div class="content" id="content"></div></article><div class="foot"><div style="min-width:130px;flex:1"><div class="progressline"><span id="progress"></span></div><div class="counter" id="counter" style="margin-top:8px"></div></div><div class="navbuttons"><button class="btn" id="prev">← Previous</button><button class="btn" id="mark">Mark done</button><button class="btn" id="next">Next →</button></div></div></main></div></div>
+<script>
+const slides=[{"title":"CORROSIVE POISONS AND MINERAL ACIDS","section":true,"body":"KMU LOs: Classify corrosive poisons. Describe the appearance, uses, mechanisms, fatal doses and periods, clinical features, treatment, postmortem findings and medicolegal importance of the mineral acids (Block K LOs 91–101, 383)"},{"title":"1. Corrosive Poisons (General Principles)","section":false,"body":"Definition and Classification\nDefinition: Substances that destroy living tissue on contact.\nStrong Acids: Mineral (H₂SO₄, HNO₃, HCl); organic (oxalic, carbolic, acetic, salicylic); vegetable (HCN).\nStrong Alkalis: Caustic soda, caustic potash, ammonia and carbonates.\nMechanism of Action\nAcids: Remove water and coagulate proteins (coagulative necrosis). A scab forms and limits further absorption.\nMineral acid toxicity: Mainly local tissue damage; phenol and oxalic acid additionally cause systemic toxicity. 🔥 KIMS - 2023\nAlkalis: Dissolve tissue, causing liquefactive (colliquative) necrosis.\nClinical Features\nImmediate Dangers: Asphyxia from glottic oedema, followed by shock and possible perforation.\nDelayed Complications: Oesophageal and pyloric strictures.\nTreatment\nAirway: Severe glottic oedema or laryngospasm needs a tracheostomy.\nGastric Lavage and Emetics: Contraindicated because of perforation risk. Carbolic acid: Soft-tube lavage is the exception. 🔥 GMC - 2023; KMU - 2022; SMC - 2023\nNeutralisation: Magnesium oxide, milk of magnesia, milk and egg white are used for acid exposure. 🔥 KIMS - 2023 Avoid carbonates and bicarbonates: CO₂ production ruptures the stomach. Alkali neutralisation: Reacting acids with alkalis produces heat and worsens tissue burns. 🔥 GMC - 2023; KMC - 2023"},{"title":"2. Sulphuric Acid (Oil of Vitriol)","section":false,"body":"Appearance and Uses\nAppearance: Colourless, odourless, heavy, oily liquid; commercial acid is black.\nUses: Batteries, industry, toilet cleaners.\nMechanism of Action\nAction: Intense dehydration and carbonisation of tissue. 🔥 KMU\nFatal Dose and Period\nFatal Dose: Concentrated sulphuric acid typically kills at 10–15 mL; deaths have occurred after 3–5 mL. 🔥 WMC - 2023\nFatal Period: 12–24 hours.\nClinical Features\nBurns: Black, charred skin and mucosa. 🔥 GMC - 2025; GMC - 2026 ×2\nTeeth: Chalky white, enamel destroyed. 🔥 KMU\nVomit: Brownish-black (\"coffee grounds\"), stains clothes dark. 🔥 KIMS - 2022\nUrine: Scanty.\nRespiratory Tract: Sulphuric acid is the most toxic corrosive for the respiratory tract.\nPostmortem Findings\nStomach: Black, friable mucosa resembling wet blotting paper.\nPerforation: Most commonly associated with sulphuric acid among the mineral acids. 🔥 KGMC - 2023\nMedicolegal Importance\nVitriolage (acid throwing): Mineral acids, usually sulphuric acid, are most often used. 🔥 WMC - 2023; GMC - 2026; KMU\nPoisoning: Mainly accidental (industrial workers, children); rarely suicidal or homicidal.\nDisfigurement: Section 336-B PPC (Itlaf-i-Udw); corneal burns cause blindness. 🔥 RMC - 2023\nPermanent disfigurement: Itlaf-i-salahiyyat-i-udw is defined under Section 335 PPC. 🔥 KMU - 2022\nCorrosive assault: Section 336-A PPC defines the offence; Section 336-B specifies punishment. 🔥 WMC - 2023"},{"title":"3. Nitric Acid (Aqua Fortis)","section":false,"body":"Appearance and Uses\nAppearance: Yellow, fuming liquid.\nUse: Separates gold from other metals (gold testing). 🔥 NWSM - 2023\nMechanism of Action\nXanthoproteic Reaction: Oxidises organic matter to picric acid, turning tissues yellow. The colour deepens with alkali. 🔥 KIMS - 2022; KIMS - 2023; KMC - 2024; NWSM - 2022; KMU ×2\nFatal Dose and Period\nFatal Dose: 15–20 mL.\nFatal Period: 3–24 hours.\nClinical Features\nNitric acid fumes: Lacrimation, cough, glottic oedema, chemical pneumonitis and delayed pulmonary oedema on chest X-ray. 🔥 NWSM - 2022; GMC - 2025; NWSM - 2023\nPostmortem Findings\nGastrointestinal Tract: Yellow-stained mucosa; perforation is uncommon. 🔥 AMC - 2023\nMedicolegal Importance\nPoisoning: Mainly accidental; rarely used for vitriolage."},{"title":"4. Hydrochloric Acid (Muriatic Acid)","section":false,"body":"Appearance and Uses\nAppearance: Pale yellow, watery, fuming liquid; less corrosive than the other mineral acids.\nUses: Household cleaning and swimming pools.\nClinical Features\nBurns: Greyish-white, usually less severe than sulphuric acid. 🔥 KMC - 2024\nFumes: Eye, throat and airway irritation, laryngeal spasm, asphyxia.\nVomitus: Coffee-ground appearance.\nFirst aid if swallowed: Dilute with water or milk; avoid emetics and gastric lavage.\nPostmortem Findings\nMucosa: Ash-grey.\nPerforation: Uncommon."},{"title":"5. Other Corrosive Acids","section":false,"body":"Acid\tKey fact\nHydrofluoric acid\tCauses liquefactive necrosis, the one acid with liquefactive necrosis; fluoride binds calcium and magnesium, causing hypocalcaemia 🔥 PIMC - 2024; KGMC - 2023\nBoric acid\tBright red skin rash (\"boiled lobster syndrome\") 🔥 PIMC - 2024"},{"title":"🎯 TOP MCQ POINTERS","section":false,"body":"Corrosive Poisons (General Principles) — mineral acid toxicity: Mainly local tissue damage; phenol and oxalic acid additionally cause systemic toxicity. 🔥 KIMS - 2023\nGastric lavage is contraindicated in corrosives because of — perforation. 🔥 GMC - 2023; KMU - 2022; SMC - 2023\nCorrosive Poisons (General Principles) — neutralisation: Magnesium oxide, milk of magnesia, milk and egg white are used for acid exposure. 🔥 KIMS - 2023\nCorrosive Poisons (General Principles) — alkali neutralisation: Reacting acids with alkalis produces heat and worsens tissue burns. 🔥 GMC - 2023; KMC - 2023\nSulphuric Acid (Oil of Vitriol) — action: Intense dehydration and carbonisation of tissue. 🔥 KMU\nFatal dose of sulphuric acid — 10–15 mL. 🔥 WMC - 2023\nSulphuric Acid (Oil of Vitriol) — burns: Black, charred skin and mucosa. 🔥 GMC - 2025; GMC - 2026 ×2\nSulphuric Acid (Oil of Vitriol) — vomit: Brownish-black (\"coffee grounds\"), stains clothes dark. 🔥 KIMS - 2022\nStomach perforation is common with — sulphuric acid. 🔥 KGMC - 2023\nVitriolage mostly uses — mineral acids. 🔥 WMC - 2023; GMC - 2026; KMU\nAct of disfigurement comes under — Section 336-B. 🔥 RMC - 2023\nPermanent disfigurement — PPC: Itlaf-i-salahiyyat-i-udw is defined under Section 335 PPC. 🔥 KMU - 2022\nCorrosive assault — PPC: Section 336-A PPC defines the offence; Section 336-B specifies punishment. 🔥 WMC - 2023\nCorrosive used to differentiate gold from other metals — nitric acid. 🔥 NWSM - 2023\nNitric Acid (Aqua Fortis) — xanthoproteic reaction: Oxidises organic matter to picric acid, turning tissues yellow. The colour deepens with alkali. 🔥 KIMS - 2022; KIMS - 2023; KMC - 2024; NWSM - 2022; KMU ×2\nNitric acid fumes: Lacrimation, cough, glottic oedema, chemical pneumonitis and delayed pulmonary oedema on chest X-ray. 🔥 NWSM - 2022; GMC - 2025; NWSM - 2023\nNitric acid poisoning at autopsy — Yellow-stained gastrointestinal mucosa; perforation is uncommon. 🔥 AMC - 2023\nHydrochloric Acid (Muriatic Acid) — burns: Greyish-white, usually less severe than sulphuric acid. 🔥 KMC - 2024\nAcid that causes liquefactive necrosis — hydrofluoric acid. 🔥 PIMC - 2024; KGMC - 2023\nHypocalcaemia in acid poisoning — hydrofluoric acid. 🔥 PIMC - 2024; KGMC - 2023\nBoiled lobster syndrome — boric acid. 🔥 PIMC - 2024"},{"title":"ORGANIC ACIDS: CARBOLIC AND OXALIC ACID","section":true,"body":"KMU LOs: Describe the appearance, uses, mechanisms, fatal doses and periods, clinical features, treatment, postmortem findings and medicolegal importance of carbolic and oxalic acids (Block K LOs 107–114)"},{"title":"1. Carbolic Acid (Phenol)","section":false,"body":"Appearance and Uses\nAppearance: Colourless prismatic crystals with a strong phenol odour. Turns pink on exposure to air and light; derived from coal tar.\nUses: Antiseptic, disinfectant, germicide, preservative. 🔥 NWSM - 2022\nMechanism of Action\nAction: Corrosive, local anaesthetic and CNS depressant. Penetrates tissue and coagulates proteins.\nFatal Dose and Period\nFatal Dose: 10–15 g.\nFatal Period: 3–4 hours.\nClinical Features\nBurns: White, bleached, hardened skin and mucosa; absorbed through intact skin. 🔥 NWSM - 2026; KMC - 2024\nVomiting: Often absent because phenol anaesthetises the gastric mucosa. 🔥 NWSM - 2023; NWSM - 2022; KMU\nPupils: Pin-point; differentiate from opium. 🔥 KMU\nUrine: Smoky green (carboluria); turns black on standing due to hydroquinone oxidation. 🔥 KMU - 2022; NWSM - 2022; RMC - 2023; NWSM - 2023; KMU ×2; KMU - 2023\nComa, miosis and nephritis: Follow skin contamination. 🔥 GMC - 2023\nSevere phenol poisoning: Respiratory distress and CNS depression, including cerebral oedema. 🔥 GMC - 2025; GMC - 2026\nChronic Poisoning: Ochronosis, with dark discoloration of cartilage and skin.\nTreatment\nGastric lavage: Allowed (soft rubber tube) with warm water and magnesium sulphate (Epsom salt), egg white or castor oil. 🔥 KMU\nHistorical lavage: Olive oil was used in phenol poisoning. 🔥 KIMS - 2022\nSupportive: As for corrosives.\nPostmortem Findings\nStomach: \"Leathery stomach\": mucosa white, hard and corrugated. 🔥 KIMS - 2023\nOther: Liver and spleen hardened and whitish; degenerative changes in the kidneys.\nPreservation of viscera: Saturated salt water (alcohol dissolves phenol and interferes with analysis).\nMedicolegal Importance\nPoisoning: Suicidal and homicidal poisoning are common; accidental poisoning is rare."},{"title":"2. Oxalic Acid","section":false,"body":"Appearance and Sources\nAppearance: Sour-tasting crystals resembling sugar, magnesium sulphate or zinc sulphate. 🔥 NWSM - 2022\nOther name: Oxalic acid is called acid of sugar. 🔥 KMU\nSources: Ink removers, bleaching agents, rust removers, rhubarb leaves and sorrel.\nForgery: Erases writing (ink stains). 🔥 NWSM - 2023; KMU\nMechanism of Action\nAction: Corrodes local tissue and binds serum calcium to form insoluble calcium oxalate. This causes systemic hypocalcaemia. 🔥 KMU - 2023; KGMC - 2023; KMU\nFatal Dose and Period\nFatal Dose: 15–20 g.\nFatal Period: 1–2 hours.\nClinical Features\nHypocalcaemia: Numbness and tingling of the extremities, then tetany, muscle cramps, Accoucheur's hand, convulsions, cardiac arrhythmias. 🔥 KIMS - 2022\nCharacteristic Triad: Hypocalcaemia, shock and renal damage. 🔥 KMU\nChristison’s description: Oxalic acid poisoning causes rapid collapse. 🔥 KMU\nRenal: Calcium oxalate crystals obstruct tubules, causing acute renal failure and uraemia. 🔥 KMC - 2023; GMC - 2026; KIMS - 2022\nGIT: Repeated vomiting (dark green), constipation then diarrhoea.\nCNS: Depressant effects progress to coma.\nTreatment\nAntidote: IV calcium gluconate; orally calcium lactate, chalk or milk.\nAvoid: Sodium or potassium alkalis (form soluble toxic oxalates).\nPostmortem Findings\nStomach: Bleached, scalded white mucosa, or brown gelatinous material (acid haematin). 🔥 WMC - 2023\nCorrosive organic acid injury: Causes haemorrhagic erosive gastritis. 🔥 GMC - 2026\nKidneys: Envelope-shaped calcium oxalate crystals in the tubules. 🔥 NWSM - 2022; KMU\nPerforation: Rare.\nMedicolegal Importance\nPoisoning: Rarely suicidal; mainly homicidal; accidental in children (washermen's families use it as a cleaning and bleaching agent)."},{"title":"🎯 TOP MCQ POINTERS","section":false,"body":"Carbolic acid (phenol) uses — Antiseptic, disinfectant, germicide, preservative. 🔥 NWSM - 2022\nCarbolic Acid (Phenol) — burns: White, bleached, hardened skin and mucosa; absorbed through intact skin. 🔥 NWSM - 2026; KMC - 2024\nVomiting: Often absent because phenol anaesthetises the gastric mucosa. 🔥 NWSM - 2023; NWSM - 2022; KMU\nCarbolic Acid (Phenol) — pupils: Pin-point; differentiate from opium. 🔥 KMU\nSmoky green urine — carbolic acid. 🔥 KMU - 2022; NWSM - 2022; RMC - 2023; NWSM - 2023; KMU ×2\nSkin contamination, then coma, miosis and acute nephritis — carbolic acid. 🔥 GMC - 2023\nSevere phenol poisoning: Respiratory distress and CNS depression, including cerebral oedema. 🔥 GMC - 2025; GMC - 2026\nCarbolic Acid (Phenol) — gastric lavage: Allowed (soft rubber tube) with warm water and magnesium sulphate (Epsom salt), egg white or castor oil. 🔥 KMU\nHistorical lavage: Olive oil was used in phenol poisoning. 🔥 KIMS - 2022\nPhenol poisoning at autopsy — Leathery stomach with white, hard, corrugated mucosa. 🔥 KIMS - 2023\nOxalic acid — appearance: Sour-tasting crystals resembling sugar, magnesium sulphate or zinc sulphate. 🔥 NWSM - 2022\nOxalic acid — other name: Oxalic acid is called acid of sugar. 🔥 KMU\nCorrosive used to erase writing in forgery — oxalic acid. 🔥 NWSM - 2023; KMU\nOxalic Acid — action: Corrodes local tissue and binds serum calcium to form insoluble calcium oxalate. This causes systemic hypocalcaemia. 🔥 KMU - 2023; KGMC - 2023; KMU ×2\nOxalic Acid — characteristic triad: Hypocalcaemia, shock and renal damage. 🔥 KMU\nChristison’s description: Oxalic acid poisoning causes rapid collapse. 🔥 KMU\nOxalic Acid — renal toxicity: Calcium oxalate crystals obstruct tubules, causing acute renal failure and uraemia. 🔥 KMC - 2023; GMC - 2026; KIMS - 2022 ×2\nOxalic acid poisoning at autopsy — Bleached, scalded white gastric mucosa or brown gelatinous acid haematin. 🔥 WMC - 2023\nOxalic acid ingestion: Can cause haemorrhagic erosive gastritis. 🔥 GMC - 2026\nOxalic acid poisoning at autopsy — Envelope-shaped calcium oxalate crystals in renal tubules. 🔥 NWSM - 2022; KMU"},{"title":"VEGETABLE ACID: CYANIDE","section":true,"body":"KMU LOs: Describe the sources, uses, mechanism, fatal dose and period, clinical features, treatment, postmortem findings and medicolegal importance of cyanide poisoning (Block K LOs 115–118)"},{"title":"1. Hydrocyanic Acid (HCN) and Cyanides","section":false,"body":"Appearance, Sources and Uses\nAppearance: Colourless, volatile solution with a bitter almond smell (prussic acid). 🔥 KMC - 2024\nSources: Bitter almonds, apricot seeds, linseed, burning plastic (fire victims).\nUses: Veterinary practice, photography, electroplating, fertilisers.\nMechanism of Action\nHistotoxic Anoxia: Cyanide inhibits cytochrome oxidase, blocking cellular respiration and oxygen use. 🔥 KMU; KMC - 2023\nFatal Dose and Period\nFatal Dose: 50 mg of pure acid (10–15 bitter almonds).\nFatal Period: Inhalation is instant; with potassium cyanide the patient is unconscious in 2 minutes and dead in 20 minutes. 🔥 GMC - 2023\nCyanide Salts: Onset is delayed by 10–20 minutes because gastric acid is needed to release HCN; this effect is reduced in achlorhydria. 🔥 KMC - 2024; KMC - 2023; KMU - 2023\nClinical Features\nInhaled: Sudden death within a minute, often without a cry.\nIngested: Giddiness, dyspnoea, dilated pupils, convulsions, frothing, spasmodic respiration, cyanosed face; vomiting is scanty.\nChronic: Headache, vomiting, diarrhoea, cachexia, mental disturbance.\nTreatment\nCyanide kit: Amyl nitrite inhalation, then IV sodium nitrite (forms methaemoglobin, which binds cyanide).\nSodium thiosulphate IV: Forms thiocyanate, excreted by the kidneys.\nHydroxocobalamin (vitamin B12a): Forms cyanocobalamin. 🔥 KGMC - 2023\nSupportive: Artificial respiration, oxygen.\nPostmortem Findings\nSmell: Bitter almonds from the body and body cavities.\nColour: Cherry-red or bright pink postmortem staining; fluid bright red blood (oxyhaemoglobin persists in venous blood). 🔥 KIMS - 2022\nRed Blood Cells: Normal in number and structure.\nStomach: Brick-red mucosa with potassium cyanide.\nOther: Cyanosed face, froth at the mouth, petechial haemorrhages in pleura, peritoneum and meninges, early rigor mortis.\nForensic Sample: Collect peripheral blood promptly for cyanide analysis. 🔥 KMC - 2023; KMU - 2023\nMedicolegal Importance\nPoisoning: A common suicidal and homicidal poison; cattle poisoning from linseed."},{"title":"🎯 TOP MCQ POINTERS","section":false,"body":"Hydrocyanic acid (HCN) — appearance: Colourless, volatile solution with a bitter almond smell (prussic acid). 🔥 KMC - 2024\nHydrocyanic Acid (HCN) and Cyanides — histotoxic anoxia: Cyanide inhibits cytochrome oxidase, blocking cellular respiration and oxygen use. 🔥 KMU; KMC - 2023\nUnconscious in 2 minutes, dead in 20 minutes after swallowing a photographic solution — potassium cyanide. 🔥 GMC - 2023\nCyanide salts are ineffective in — achlorhydria (no acid to liberate HCN). 🔥 KMC - 2024; KMC - 2023\nHydrocyanic Acid (HCN) and Cyanides — hydroxocobalamin (vitamin B12a): Forms cyanocobalamin. 🔥 KGMC - 2023\nCyanide poisoning at autopsy — Cherry-red or bright pink staining and fluid bright-red blood. 🔥 KIMS - 2022\nCyanide — postmortem sample: Collect peripheral blood promptly for cyanide analysis. 🔥 KMC - 2023"},{"title":"CORROSIVE ALKALIS AND ACID-ALKALI COMPARISON","section":true,"body":"KMU LOs: Describe common corrosive alkalis, their effects and management. Compare the characteristic findings of corrosive acids (Block K LOs 101–105)"},{"title":"1. Corrosive Alkalis","section":false,"body":"Agents and Uses\nAgents: Caustic soda (NaOH), caustic potash (KOH), ammonia, carbonates.\nUses: Paint emulsions, washing powders.\nMechanism of Action\nLiquefactive necrosis: Alkalis, especially sodium hydroxide, dissolve tissue deeply; acids produce coagulative necrosis. 🔥 KMU - 2023 ×2; AMC - 2023; RMC - 2023; KIMS - 2022\nDepth: Injury often extends deeper than acid burns.\nFatal Dose and Period\nFatal Dose: Caustic soda 5 g; ammonium hydroxide 30 mL.\nFatal Period: Within 24 hours.\nClinical Features\nTaste: Acrid and soapy.\nTongue and lips: Brown and swollen (caustic soda).\nVomit: Alkaline, with dark altered blood and mucosal shreds.\nBowels: Diarrhoea.\nAmmonia Vapours: Sneezing, coughing and cyanosis. Laryngeal oedema cause suffocation, sudden collapse and death. 🔥 KGMC - 2023\nTreatment\nNeutralisation: Dilute acetic acid (vegetable acid), then demulcent drinks.\nAvoid: Gastric lavage and emetics.\nSupportive: IV fluids, tracheostomy for glottic oedema.\nEndoscopy: Stable patients with significant ingestion undergo assessment within the first 24–48 hours. 🔥 AMC - 2023\nEndoscopy: Assess stable caustic-ingestion patients within 12–48 hours, excluding suspected perforation.\nPostmortem Findings\nStomach: Mucosa swollen, slimy, sodden and soapy (soft, translucent).\nGastric perforation: Severe acid and alkali burns both cause perforation, limiting its diagnostic value. 🔥 GMC - 2025\nGastric Perforation: Wall thickening and perforation follow severe acid and alkali ingestion.\nOther: Corrosion of mouth, throat and oesophagus; ammonia vapours inflame the airways.\nOesophageal mucosa: Severe alkali burns cause deep, grey-white necrosis. 🔥 GMC - 2026\nOesophagus: Strong alkalis produce deep, greyish-white mucosal necrosis and later strictures.\nComplications\nStrictures: Oesophageal strictures are very common in survivors.\nPerforation risk: Greatest during tissue sloughing, 3–12 days after caustic ingestion. 🔥 AMC - 2023\nPerforation Risk: Caustic-burn tissue sloughs during days 3–12, increasing oesophageal perforation.\nMedicolegal Importance\nManner of Poisoning: Usually accidental or suicidal."},{"title":"2. Comparison of Corrosive Acids","section":false,"body":"Feature\tSulphuric acid\tNitric acid\tCarbolic acid\tOxalic acid\nBurns\tBlack, charred\tYellow\tWhite, bleached\tWhite, scalded\nUrine\tScanty\t—\tSmoky green\tEnvelope crystals\nSpecific sign\tChalky white teeth\tXanthoproteic reaction\tLeathery stomach\tHypocalcaemia, tetany\nGastric lavage\tContraindicated\tContraindicated\tAllowed (soft tube)\tWith care\nKey use\tVitriolage\tGold testing\tAntiseptic\tInk remover"},{"title":"🎯 TOP MCQ POINTERS","section":false,"body":"Liquefactive necrosis: Alkalis, especially sodium hydroxide, dissolve tissue deeply; acids produce coagulative necrosis. 🔥 KMU - 2023 ×2; AMC - 2023; RMC - 2023; KIMS - 2022\nInhalation of ammonia vapours causes sudden collapse and death due to — suffocation. 🔥 KGMC - 2023\nCorrosive Alkalis — endoscopy: Stable patients with significant ingestion undergo assessment within the first 24–48 hours. 🔥 AMC - 2023\nCorrosive poisoning — gastric perforation: Severe acid and alkali burns both cause perforation, limiting its diagnostic value. 🔥 GMC - 2025\nAlkali burns — oesophageal mucosa: Severe alkali burns cause deep, grey-white necrosis. 🔥 GMC - 2026\nCorrosive Alkalis — perforation risk: Greatest during tissue sloughing, 3–12 days after caustic ingestion. 🔥 AMC - 2023"},{"title":"NON-METALLIC INORGANIC IRRITANTS: PHOSPHORUS, IODINE AND PHOSPHIDES","section":true,"body":"KMU LOs: Describe the forms, uses, mechanisms, clinical features, treatment, postmortem findings and medicolegal importance of phosphorus, iodine and phosphides (Block K LOs 299–303, 305)"},{"title":"1. Phosphorus (the “Lucifer” Element)","section":false,"body":"Forms and Uses\nForms: Two principal toxicological forms, white (yellow) and red.\nAdditional allotrope: Black phosphorus is another allotrope; white and red phosphorus are the two principal toxicological forms. 🔥 WMC - 2025\nForm\tFeatures\tUse\nWhite / yellow\tWaxy, translucent, toxic, luminous (glows in the dark), garlic odour; kept under water (catches fire in air); turns yellow on exposure to air\tFireworks, gunpowder, rodenticide 🔥 WMC - 2025; AMC - 2023\nRed\tInert, non-toxic, odourless, non-luminous\tSafety matches 🔥 WMC - 2025; AMC - 2023\nMechanism of Action\nProtoplasmic Poison: Disrupts metabolism and causes fatty degeneration of the liver, heart and kidneys.\nFatal Dose and Period\nFatal Dose: 120 mg. 🔥 WMC - 2023; WMC - 2024\nFatal Period: 20–24 hours, although death may be delayed for days by liver failure.\nClinical Features\nAcute poisoning, three stages:\n\nPrimary (Irritation): Burning pain in the mouth, throat and stomach, with severe garlic-smelling vomiting. Vomit and faeces glow in the dark (smoking or shooting-star stools). 🔥 GMC - 2025 ×2; WMC - 2025; PIMC - 2024; GMC - 2026; KMU - 2022; KMU; KMU - 2023\nRemission: Symptoms improve temporarily for 2–3 days, creating false reassurance.\nSecondary (Systemic): Jaundice and delayed fulminant hepatic failure, with oliguria, haemorrhage from hypoprothrombinaemia, and seizures. 🔥 NWSM - 2025\nChronic poisoning:\n\nPhossy Jaw: Osteomyelitis and mandibular necrosis, with multiple sinuses discharging foul-smelling pus. 🔥 KMU - 2023; KMC - 2023; KMU; KGMC - 2023; WMC - 2023; RMC - 2023; SMC - 2023\nSequence: Toothache → loosening of teeth → necrosis of gums and jaw.\nTreatment\nGastric lavage strengths: Potassium permanganate 0.5% oxidises phosphorus; copper sulphate 0.1% coats the particles. 🔥 KMU - 2022\nAvoid fats, oils and milk: Phosphorus dissolves in fat and absorption increases. 🔥 KMU\nSupportive: Replace fluid losses intravenously; monitor liver, renal function and coagulation. 🔥 GMC - 2025\nChemical Antidote: Potassium permanganate oxidises phosphorus.\nWhite phosphorus treatment: Lavage with 0.5% potassium permanganate as the chemical antidote; withhold fats, oils and milk. 🔥 WMC - 2023; WMC - 2024\nPostmortem Findings\nStaining and smell: Dark brown staining; garlic odour from stomach and lungs. 🔥 RMC - 2023; KMC - 2023; KMU - 2023\nLividity: Dark-brown postmortem hypostasis is classically associated with phosphorus. 🔥 KMU\nGastrointestinal Tract: Inflammation and ulceration, with luminous contents.\nLiver: Fatty and enlarged (early); shrunken, acute yellow atrophy (late). 🔥 PIMC - 2024; GMC - 2026\nEyes: Scleral icterus reflects severe phosphorus-induced hepatic injury. 🔥 GMC - 2026\nOther: Fatty change in kidney and heart; petechiae on the skin.\nMedicolegal Importance\nAccidental Poisoning: Common among factory workers handling fireworks or matches, and children playing with firecrackers.\nSuicidal or Homicidal Poisoning: Rare."},{"title":"2. Iodine","section":false,"body":"Mechanism of Action\nCorrosive when concentrated; irritant when dilute.\nFatal Dose and Period\nFatal Dose: About 2 g (solid); 30–60 mL (tincture). 🔥 WMC - 2025\nFatal Period: About 24 hours. 🔥 WMC - 2025\nClinical Features\nAcute: Lips and mouth stained yellow-brown; vomit blue if the stomach contains starch or food, otherwise yellowish.\nChronic (iodism): Resembles a common cold (running nose and eyes, sneezing) with an acne-like rash.\nTreatment\nGastric lavage: Starch solution (1%), which forms a blue compound.\nAntidote: Sodium thiosulphate orally."},{"title":"3. Zinc Phosphide / Aluminium Phosphide (Wheat Pills)","section":false,"body":"Sources and Uses\nUses: Rodenticides and fumigants (tablets, \"wheat pills\").\nMechanism of Action\nPhosphine Gas: Released when phosphides react with gastric hydrochloric acid.\nCellular Effect: Inhibits cytochrome oxidase.\nFatal Dose and Period\nFatal Dose: Very small (about 500 mg); a few tablets can kill.\nClinical Features\nOdour: Garlic or fishy.\nEarly: Severe gastrointestinal irritation, chest tightness, cough and breathlessness.\nLater: ARDS, tachycardia, metabolic acidosis, myocarditis, liver and renal failure. 🔥 KMC - 2024\nTreatment\nSupportive: Correct electrolytes and treat complications; there is no specific antidote.\nGastric Decontamination: Early lavage with vegetable oil to reduce phosphine release.\nMedicolegal Importance\nManner of Poisoning: Commonly used for self-poisoning in northern India.\nReported Mortality: Approximately 60% with aluminium phosphide and 2% with zinc phosphide."},{"title":"🎯 TOP MCQ POINTERS","section":false,"body":"Phosphorus — allotropes: Black phosphorus is another allotrope; the two principal toxicological forms are white and red. 🔥 WMC - 2025\nWhite phosphorus on exposure to air — turns yellow. 🔥 WMC - 2025; AMC - 2023\nRed phosphorus is used in — safety matches. 🔥 WMC - 2025; AMC - 2023\nFatal dose of phosphorus — 120 mg. 🔥 WMC - 2023; WMC - 2024\nFatal dose of iodine — 2 g. 🔥 WMC - 2023\nFatal period: About 24 hours, although death may be delayed for days by liver failure. 🔥 WMC - 2024\nPhosphorus (the “Lucifer” Element) — primary stage (irritation): Burning pain in the mouth, throat and stomach, with severe garlic-smelling vomiting. Vomit and faeces glow in the dark (smoking or shooting-star stools). 🔥 GMC - 2025 ×2; WMC - 2025; PIMC - 2024; GMC - 2026; KMU - 2022; KMU\nRat poison, garlic breath, symptom-free interval, then jaundice and bleeding — delayed fulminant hepatic failure (phosphorus). 🔥 NWSM - 2025\nPhosphorus (the “Lucifer” Element) — phossy jaw: Osteomyelitis and mandibular necrosis, with multiple sinuses discharging foul-smelling pus. 🔥 KMU - 2023; KMC - 2023; KMU; KGMC - 2023; WMC - 2023; RMC - 2023; SMC - 2023\nAntidote or lavage for phosphorus — copper sulphate solution. 🔥 KMU - 2022\nAvoid fats, oils and milk: Phosphorus dissolves in fat and absorption increases. 🔥 KMU\nPhosphorus (the “Lucifer” Element) — supportive care: Replace fluid losses intravenously; monitor liver, renal function and coagulation. 🔥 GMC - 2025\nWhite phosphorus treatment: Lavage with 0.5% potassium permanganate as the chemical antidote; withhold fats, oils and milk. 🔥 WMC - 2023; WMC - 2024\nDark brown staining and garlic odour of stomach — phosphorus. 🔥 RMC - 2023; KMC - 2023\nLividity: Dark-brown postmortem hypostasis is classically associated with phosphorus. 🔥 KMU\nWhite phosphorus poisoning at autopsy — Liver is fatty and enlarged early and may show acute yellow atrophy later. 🔥 PIMC - 2024; GMC - 2026\nPhosphorus poisoning — postmortem eye findings: Scleral icterus reflects severe phosphorus-induced hepatic injury. 🔥 GMC - 2026\nIodine poisoning — Historical forensic fatal-dose estimate: about 2 g for the solid or 30–60 mL for the tincture. 🔥 WMC - 2025\nFatal period of iodine — about 24 hours. 🔥 WMC - 2025\nZinc Phosphide / Aluminium Phosphide (Wheat Pills) — late toxicity: ARDS, tachycardia, metabolic acidosis, myocarditis, liver and renal failure. 🔥 KMC - 2024"},{"title":"METALLIC IRRITANTS: ARSENIC, LEAD, MERCURY, COPPER, THALLIUM","section":true,"body":"KMU LOs: Describe the forms, mechanisms, clinical features, treatment, postmortem findings and medicolegal importance of arsenic, lead, mercury and copper poisoning (Block K LOs 292–295)"},{"title":"1. Arsenic (\"King of Poisons\")","section":false,"body":"Forms\nForms: Sankhya (white arsenic; tasteless, odourless), orpiment (yellow), realgar (red). 🔥 KMU\nToxic form: Inorganic trivalent arsenite binds sulphydryl enzymes. 🔥 AMC - 2023; KMU\nFatal Dose and Period\nFatal Dose: 120–200 mg. 🔥 PIMC - 2024; SMC - 2023; KMU\nFatal Period: 12–48 hours (gastrointestinal form); 4–5 days (subacute).\nClinical Features\nAcute poisoning:\n\nGastrointestinal: Pain in the throat, then severe vomiting, \"rice-water\" stools (mimic cholera) and tenesmus. 🔥 SMC - 2023; GMC - 2023; KMU\nCellular effects: Arsenic impairs mitochondrial enzymes and increases vascular permeability, causing shock. 🔥 AMC - 2023\nChronic poisoning, four stages:\n\nNutritional: Wasting.\nCatarrhal: Running nose and eyes.\nSkin (diagnostic): \"Raindrop\" pigmentation (melanosis); hyperkeratosis of palms and soles. 🔥 PIMC - 2024; WMC - 2023; GMC - 2023 ×2; KMU - 2022; NWSM - 2022; NWSM - 2026 ×3; SMC - 2023; WMC - 2024; KMU\nNervous: Peripheral neuritis (tingling, numbness).\nCancer risk: Arsenic causes skin, lung and bladder cancers; asbestos causes mesothelioma. 🔥 KIMS - 2023\n\nMees' lines: Transverse white bands on the nails. 🔥 KGMC - 2023; KIMS - 2023; SMC - 2023; KMU ×2\n\nDetection\nMarsh test: Arsenic. 🔥 KMU\nReinsch test: Heavy metals (As, Sb, Hg, Cu). 🔥 KMU\nForensic specimens: Collect whole nails, hair with roots and long bones in chronic arsenic poisoning. 🔥 AMC - 2023\nTreatment\nGastric lavage.\nBAL (dimercaprol) injection. 🔥 WMC - 2023\nFreshly precipitated hydrated ferric oxide. 🔥 KMU - 2022\nDimercaprol caution: Contraindicated in hepatic insufficiency, except postarsenical jaundice. 🔥 KIMS - 2022\nPostmortem Findings\nStomach: \"Red velvety\" mucosa (generalised inflammation with submucous petechiae). 🔥 KMU - 2023; NWSM - 2023; WMC - 2023; NWSM - 2026; RMC - 2023; KMU\nHeart: Subendocardial haemorrhages (left ventricle).\nPutrefaction: Retarded (body mummifies); rigor mortis lasts longer. 🔥 GMC - 2023\nPersistent residues: Arsenic and endrin remain detectable in decomposed remains. 🔥 KMU\nHighest concentration: Liver. 🔥 KGMC - 2023\nMedicolegal Importance\nHomicidal Poisoning: Arsenic is cheap and tasteless; symptoms resemble cholera.\nChristison’s Saying: Associated with oxalic acid poisoning. 🔥 NWSM - 2023; KMU - 2023"},{"title":"2. Lead (Plumbism / Saturnism)","section":false,"body":"Names and Sources\nNames: Plumbism, saturnism. 🔥 PIMC - 2024\nSources: Batteries, paints, old lead pipes, surma (kohl; lead sulphide), bullet wounds. 🔥 NWSM - 2023; GMC - 2026\nMechanism of Action\nEnzymes: Binds sulfhydryl (–SH) groups.\nHaem synthesis: Inhibited; lead blocks δ-ALA dehydratase and ferrochelatase (altered porphyrin metabolism). 🔥 KGMC - 2023\nFatal Dose and Period\nFatal Dose: About 20 g (lead acetate). 🔥 WMC - 2023; SMC - 2023; KMU\nFatal Period: Uncertain.\nLead acetate fatal period: Historical estimates cite death within 2–3 days after severe acute ingestion. 🔥 KMC - 2023\nClinical Features\nAcute Poisoning (Rare): Gastroenteritis with constipation and black stools from lead sulphide.\nFacial Pallor: Earliest sign of chronic lead poisoning. 🔥 KGMC - 2023; KMU\nChronic poisoning (\"ABCDE\"):\n\nAnaemia: Microcytic, hypochromic. 🔥 NWSM - 2022\nBasophilic stippling: Punctate basophilia of RBCs. 🔥 WMC - 2023; NWSM - 2023; KGMC - 2023; KIMS - 2023; KMU - 2022; RMC - 2023; KMU; KMU - 2023\nColic: \"Dry belly ache\", relieved by pressure, with constipation.\nDeposition: Burtonian line is a blue-black gum line caused by lead sulphide. 🔥 KMC - 2024; PIMC - 2024; GMC - 2025; KIMS - 2023; NWSM - 2022; SMC - 2023; RMC - 2023\nEncephalopathy: Especially in children (pica). 🔥 AMC - 2023\nPalsy: Wrist drop (radial nerve); foot drop. 🔥 NWSM - 2026; SMC - 2023\nX-ray (children): Lead lines at the epiphyseal plates of long bones. 🔥 KGMC - 2023\nReproductive toxicity: Lead exposure causes menstrual disorders, miscarriage and infertility. 🔥 KMU - 2022; NWSM - 2022\nTreatment\nChelators: EDTA, BAL, D-penicillamine. 🔥 PIMC - 2024\nPostmortem Findings\nAcute: Resembles arsenic: gastroenteritis, blue-black gum line, black faeces in the large intestine.\nMedicolegal Importance\nChronic poisoning: Factory workers; old lead pipes. Acute poisoning is rare."},{"title":"3. Mercury (Hydrargyrism)","section":false,"body":"Forms\nLiquid (metallic): Non-toxic if swallowed intact.\nCorrosive sublimate (mercuric chloride, HgCl₂): Highly toxic; the corrosive salt of mercury. 🔥 KGMC - 2023\nMechanism of Action\nEnzymes: Binds sulfhydryl (–SH) groups and causes local corrosive injury.\nChromium poisoning: Hexavalent chromium causes corrosive gastrointestinal injury and metabolic acidosis.\nFatal Dose and Period\nFatal Dose: 1–2 g.\nFatal Period: Hours (high doses); 3–5 days (low doses, nephrotoxicity).\nClinical Features\nAcute poisoning:\n\nMouth: Metallic taste, ptyalism, grey-white corrosion (eschar). 🔥 KMU ×2\nCorrosive mercuric chloride: Causes coffee-ground vomiting from gastrointestinal bleeding. 🔥 KMU\nAcute Mercury Poisoning: Corrosive gastroenteritis produces coffee-ground vomiting.\nKidneys: Toxic nephritis with proximal convoluted tubule (PCT) necrosis. Renal failure is the most common cause of death. 🔥 PIMC - 2024\nGastrointestinal Tract: Ulceration of the caecum and colon (mercury colitis).\nIntestinal excretion: Mercury is excreted into the large intestine. 🔥 KMU - 2022\nMercury Colitis: Corrosive mercury salts cause diphtheritic-like inflammation of the large bowel. 🔥 PIMC - 2024\nIntestinal Excretion: Absorbed mercury is re-excreted through the large bowel.\nMercury vapour: Inhalation causes chemical pneumonitis with pulmonary oedema and congestion. 🔥 GMC - 2026\nChronic poisoning:\n\nGums: Inflammation, ptyalism, blue-black line. 🔥 KIMS - 2022; KMU\nDanbury tremor (Hatter's shake): Coarse intention tremor (hands, tongue, legs). 🔥 KMU - 2023; GMC - 2025; RMC - 2023; NWSM - 2023; KMU\nErethism: Psychic disturbance (shyness, irritability, \"mad as a hatter\"), insomnia and memory loss. 🔥 KMU; NWSM - 2025; NWSM - 2023; AMC - 2023 ×2; KMU - 2022\nErethism: Shyness, insomnia, memory loss, irritability and tremor. 🔥 KMU\nMercuria lentis: Brown granules on the anterior lens capsule cause discolouration. 🔥 KGMC - 2023\nMinamata disease: Organic mercury poisoning.\nHunter–Russell syndrome: Organic mercury causes ataxia, dysarthria and constricted visual fields. 🔥 KIMS - 2023\nHunter–Russell Syndrome: Organic mercury poisoning causes ataxia, dysarthria and visual-field constriction.\nTreatment\nImmediate care: Stabilise airway and circulation; obtain specialist toxicology advice. 🔥 KMC - 2023\nAcute: Stomach wash with egg albumin (egg white); BAL and penicillamine.\nChronic: Remove the source; BAL and penicillamine in low doses.\nPostmortem Findings\ngastrointestinal tract: Grey-white eschar, ulceration, gangrene of caecum and colon.\nOrgans: Congested kidneys; fatty liver and heart."},{"title":"4. Copper","section":false,"body":"Form and Uses\nBlue vitriol (CuSO₄): Used for suicide and as cattle poison.\nMechanism of Action\nEnzyme inhibitor: Powerful.\nFatal Dose and Period\nFatal Dose: About 30 g copper sulphate or verdigris.\nVerdigris: Copper subacetate is fatal at about the same 30 g as the sulphate. 🔥 WMC - 2023\nFatal Period: 12–24 hours, sometimes delayed to 3–5 days or a week.\nClinical Features\nCharacteristic Sign: Blue-green vomitus, turning deep blue when ammonium hydroxide is added. 🔥 KMU - 2023\nOther: Inky urine; jaundice.\nKayser–Fleischer rings: Corneal copper deposition in Wilson disease. 🔥 SMC - 2023\nKidney injury: Acute copper toxicity causes renal tubular necrosis. 🔥 GMC - 2026\nTreatment\nStomach wash: Potassium ferrocyanide (insoluble reddish-brown precipitate).\nChelators: BAL, EDTA or penicillamine. 🔥 KGMC - 2023\nPostmortem Findings\nFindings: Greenish-blue froth from the mouth; greenish-blue gastric mucosa; eroded gut.\nMedicolegal Importance\nChronic poisoning: From cooking in copper vessels."},{"title":"5. Thallium","section":false,"body":"Source\nSource: Rodenticides (rat poison).\nClinical Features\nEarly: gastrointestinal symptoms, then neuropathy and alopecia within days. 🔥 NWSM - 2025\nBarium carbonate: Rodenticide poisoning causes hypokalaemia, flaccid paralysis and ventricular arrhythmias.\nAlopecia: Loss of hair from the scalp and lateral third of the eyebrows. 🔥 KMU - 2022; NWSM - 2023; KMU\nPeripheral neuropathy: Painful paraesthesia; severe cases give flaccid paralysis with hypokalaemia and ventricular ectopics.\nMental confusion.\nNails: Mees' lines (as in arsenic). 🔥 NWSM - 2023; KMU\nTreatment\nSpecific Antidote: Prussian blue."},{"title":"🎯 TOP MCQ POINTERS","section":false,"body":"Arsenic — common forms: White arsenic (Sankhya), yellow orpiment and red realgar. 🔥 KMU\nInorganic trivalent arsenic (arsenite): Binds sulphydryl enzymes. 🔥 AMC - 2023; KMU\nFatal dose of arsenic — 120–200 mg. 🔥 PIMC - 2024; SMC - 2023; KMU\nArsenic (\"King of Poisons\") — gastrointestinal: Pain in the throat, then severe vomiting, \"rice-water\" stools (mimic cholera) and tenesmus. 🔥 SMC - 2023; GMC - 2023; KMU\nCellular effects: Arsenic impairs mitochondrial enzymes and increases vascular permeability, causing shock. 🔥 AMC - 2023\nArsenic (\"King of Poisons\") — skin (diagnostic): \"Raindrop\" pigmentation (melanosis); hyperkeratosis of palms and soles. 🔥 PIMC - 2024; WMC - 2023; GMC - 2023 ×2; KMU - 2022; NWSM - 2022; NWSM - 2026 ×3; SMC - 2023; WMC - 2024; KMU\nCancer risk: Arsenic causes skin, lung and bladder cancers; asbestos causes mesothelioma. 🔥 KIMS - 2023\nMees' lines on the nails — thallium. 🔥 KGMC - 2023; KIMS - 2023; SMC - 2023; KMU ×2\nMarsh test: Arsenic. 🔥 KMU\nRed velvety stomach — arsenic. 🔥 KMU - 2023; NWSM - 2023; WMC - 2023; NWSM - 2026; RMC - 2023; KMU\nRigor mortis lasts longer — arsenic. 🔥 GMC - 2023\nChristison’s saying — Associated with oxalic acid. 🔥 NWSM - 2023\nSurma — lead sulphide. 🔥 NWSM - 2023; GMC - 2026\nLead poisoning: Punctate basophilia; interferes with haem synthesis. 🔥 KGMC - 2023\nFatal dose of lead acetate — 20 g. 🔥 WMC - 2023; SMC - 2023; KMU\nEarliest and most consistent sign of chronic lead poisoning — facial circumoral pallor. 🔥 KGMC - 2023; KMU\nAnaemia with punctate basophilia — plumbism. 🔥 WMC - 2023; NWSM - 2023; KGMC - 2023; KIMS - 2023; KMU - 2022; RMC - 2023; KMU\nBurtonian line (blue line on gums) — lead. 🔥 KMC - 2024; PIMC - 2024; GMC - 2025; KIMS - 2023; NWSM - 2022; SMC - 2023; RMC - 2023\nLead (Plumbism / Saturnism) — palsy: Wrist drop (radial nerve); foot drop. 🔥 NWSM - 2026; SMC - 2023\nLead — reproductive toxicity: Lead exposure causes menstrual disorders, miscarriage and infertility. 🔥 KMU - 2022; NWSM - 2022\nMercury salt with corrosive action — mercuric chloride. 🔥 KGMC - 2023\nMercury (Hydrargyrism) — mouth: Metallic taste, ptyalism, grey-white corrosion (eschar). 🔥 KMU ×2\nMercury affects which part of the renal tubule — PCT. 🔥 PIMC - 2024\nColitis resembling diphtheritic colitis — mercury. 🔥 PIMC - 2024\nMercury (Hydrargyrism) — gums: Inflammation, ptyalism, blue-black line. 🔥 KIMS - 2022; KMU\nChronic mercury poisoning — Danbury tremor: Coarse intention tremor of the hands, tongue and legs. 🔥 KMU - 2023; GMC - 2025; RMC - 2023; NWSM - 2023; KMU\nMercury (Hydrargyrism) — erethism: Psychic disturbance (shyness, irritability, \"mad as a hatter\"), insomnia and memory loss. 🔥 KMU ×2; NWSM - 2025; NWSM - 2023; AMC - 2023 ×2; KMU - 2022\ngastrointestinal symptoms, then painful neuropathy and alopecia after rodenticide — thallium. 🔥 NWSM - 2025\nBaldness of scalp and lateral eyebrows — thallium. 🔥 KMU - 2022; NWSM - 2023; KMU\nThallium — nails: Mees' lines (as in arsenic). 🔥 NWSM - 2023; KMU"},{"title":"ORGANIC VEGETABLE IRRITANTS","section":true,"body":"KMU LOs: Identify common vegetable irritants and describe their active principles, toxic effects, treatment, postmortem findings and medicolegal importance (Block K LOs 305, 307–309)"},{"title":"1. Castor Oil Plant (Ricinus communis / Arandi)","section":false,"body":"Appearance and Active Principle\nSeeds: Glossy, mottled brown (tiger-like stripes).\nActive Principle: Ricin (toxalbumin), found in the seed pulp or cake; cold-drawn oil is non-toxic. 🔥 NWSM - 2026; RMC - 2023; KMU\nMechanism of Action\nRicin: Potent cytotoxin that inhibits protein synthesis and causes haemagglutination.\nFatal Dose and Period\nFatal Dose: About 10 seeds (about 6 mg ricin). 🔥 SMC - 2023\nClinical Features\nLocal: Dermatitis, rhinitis and conjunctivitis on contact.\nIngested: Severe vomiting, purging, abdominal pain and dehydration. 🔥 GMC - 2023\nTreatment\nStomach wash with warm water.\nActivated charcoal and demulcents.\nIV fluids to maintain fluid balance.\nPostmortem Findings\nGastrointestinal Tract: Bowel inflammation, corrosion and haemorrhage; seeds are present in the stomach.\nKidneys: Congested.\nMedicolegal Importance\nAccidental poisoning in children (attractive seeds); the usual manner of death.\n\"Umbrella murder\": Georgi Markov.\nUses: Abortifacient, purgative."},{"title":"2. Croton (Croton tiglium / Jamal Gota)","section":false,"body":"Appearance and Active Principle\nSeeds: Blackish-brown, non-mottled.\nActive Principle: Crotin (toxalbumin).\nMechanism of Action\nAction: Drastic purgative (severe diarrhoea) and vesicant (blisters on skin).\nFatal Dose and Period\nFatal Dose: 4 seeds or about 20 drops of oil. 🔥 WMC - 2025; GMC - 2023\nTreatment\nGastric lavage with warm water, activated charcoal, demulcents and IV fluids.\nAny oral poisoning within 1 hour, alert patient: Activated charcoal is the first decontamination step. 🔥 GMC - 2025\nPostmortem Findings\nBowel inflammation, corrosion and haemorrhage; congested kidneys."},{"title":"3. Abrus precatorius (Rati / Gunchi)","section":false,"body":"Appearance and Active Principle\nSeeds: Small, scarlet red with a black spot.\nActive Principle: Abrin (toxalbumin). 🔥 GMC - 2023\nFatal Dose and Period\nFatal Dose: 1–2 seeds.\nTreatment\nAntidote: Anti-abrin; sodium bicarbonate; the rest is symptomatic.\nPostmortem Findings\nSite of application: Swelling, inflammation and necrosis.\nGastrointestinal Tract: Congested stomach and intestines, with haemorrhagic patches beneath the mucosa.\nMedicolegal Importance\nCattle poisoning (\"Sui\"): Needles made of Abrus paste are inserted under the animal's skin.\nResemblance: Local oedema, necrosis and haemorrhage mimic a viper snake bite. 🔥 RMC - 2023; KMU\nAccidental poisoning: Young children ingest attractive Abrus seeds. 🔥 KMC - 2023"},{"title":"4. Semecarpus anacardium (Bhilawan / Marking Nut)","section":false,"body":"Active Principles and Uses\nActive principles: Semecarpol and bhilawanol. 🔥 NWSM - 2026; KMU\nUse: Washerman's (dhobi's) marking ink.\nMedicolegal Importance\nArtificial bruise: Juice applied to the skin gives blisters and eczematous lesions that mimic a bruise, used to support false charges. 🔥 KMU; KMC - 2023; KMU - 2023\nVitriolage: Thrown on the face to disfigure."},{"title":"5. Calotropis (Madar / Akdo)","section":false,"body":"Active Principles and Effects\nActive principles: Gigantin, calotoxin. 🔥 KMU\nAction: Vegetable mercury — gastrointestinal irritation and excessive salivation.\nEye exposure: Calotropis latex damages the cornea and causes visual loss. 🔥 KMU - 2022; NWSM - 2026\nTannery use: Calotropis procera latex removes hair from animal hides. 🔥 RMC - 2023\nMedicolegal Importance\nCattle Poisoning: Cloth smeared with the poison is introduced into the rectum.\nInfanticide: Juice mixed with milk.\nArtificial bruise: Juice acts as a rubefacient and vesicant."},{"title":"6. Capsicum (Chillies)","section":false,"body":"Active Principle\nActive Principle: Capsaicin. 🔥 WMC - 2023\nMedicolegal Importance\nTorture: Introduced into orifices.\nRobbery: Thrown in the eyes."},{"title":"7. Ergot (Claviceps purpurea)","section":false,"body":"Mechanism of Action\nAction: Oxytocic (contracts the uterus) and vasoconstrictor. 🔥 WMC - 2025\nClinical Features\nChronic poisoning (ergotism): Gangrene of limbs, convulsive seizures.\nMedicolegal Importance\nAbortifacient: Used to procure abortion. 🔥 WMC - 2024"},{"title":"🎯 TOP MCQ POINTERS","section":false,"body":"Ricin: Toxic protein in castor seed pulp or cake; distinct from castor oil. 🔥 NWSM - 2026; RMC - 2023; KMU\nFatal Dose: About 10 seeds (about 6 mg ricin). 🔥 SMC - 2023\nCastor Oil Plant (Ricinus communis / Arandi) — ingestion symptoms: Severe vomiting, purging, abdominal pain and dehydration. 🔥 GMC - 2023\nFatal dose of Croton tiglium — 4 seeds (about 20 drops of oil). 🔥 WMC - 2025; GMC - 2023\nCroton (Croton tiglium / Jamal Gota): Any oral poisoning within 1 hour, alert patient: Activated charcoal is the first decontamination step. 🔥 GMC - 2025\nActive principle in ratti seeds — abrin. 🔥 GMC - 2023\nAbrus poisoning: Local oedema, necrosis and haemorrhage resembling a viper bite. 🔥 RMC - 2023; KMU\nAbrus — accidental poisoning: Young children ingest attractive Abrus seeds. 🔥 KMC - 2023\nSemecarpus (marking nut): Contains semecarpol and bhilawanol. 🔥 NWSM - 2026; KMU\nMarking-nut (Semecarpus anacardium) contact dermatitis — Blisters and eczematous lesions can resemble bruising. 🔥 KMU; KMC - 2023\nCalotropis: Contains gigantin and calotoxin. 🔥 KMU\nCalotropis — eye exposure: Calotropis latex damages the cornea and causes visual loss. 🔥 KMU - 2022; NWSM - 2026\nCalotropis — tannery use: Calotropis procera latex removes hair from animal hides. 🔥 RMC - 2023\nCapsaicin is the active principle of — Capsicum. 🔥 WMC - 2023\nErgot (Claviceps purpurea) — action: Oxytocic (contracts the uterus) and vasoconstrictor. 🔥 WMC - 2025\nVegetable poison used as an abortifacient — ergot. 🔥 WMC - 2024"},{"title":"ORGANIC ANIMAL IRRITANTS: SNAKES, SCORPIONS AND CANTHARIDES","section":true,"body":"KMU LOs: Identify and classify snakes. Describe venom types, snakebite findings and treatment, and the toxic effects of scorpions and cantharides (Block K LOs 310–316)"},{"title":"1. Snakes (Ophidia)","section":false,"body":"Identification and Classification\nFeature\tPoisonous snake\tNon-poisonous snake\nBelly scales\tLarge, cover the whole breadth of the belly\tSmall, do not cover the whole breadth\nHead scales\tSmall\tLarge\nFangs\tLong, canalised\tShort and solid\nBite mark\tTwo fang marks\tU-shaped set of teeth marks\nPupil clue: Both non-venomous snakes and venomous elapids have round pupils. 🔥 SMC - 2023\nSnake group\tVenom\tFeatures\nElapids (cobra, krait)\tNeurotoxic\tHead and neck same width; round pupils; short, fixed, grooved fangs\nVipers (Russell's, saw-scaled)\tVasculotoxic / haemotoxic\tTriangular head wider than the neck; vertical pupils; long, moveable, canalised fangs\nSea snakes\tMyotoxic\tSmall head, flat tail; short, fixed fangs 🔥 KIMS - 2022\nLeast poisonous by fatal dose of dried venom: Russell's viper (large fatal dose); krait is the most potent. 🔥 SMC - 2023\n\nCobra (Naja naja): Hood with spectacle mark; 3rd supralabial shield touches the eye.\n\nKrait (Bungarus): Steel blue with white arches; hexagonal vertebral scales.\n\nRussell's viper: Chain-like spots. Saw-scaled viper: Arrow mark on the head.\n\nMechanism of Action\nVenom: Toxic saliva produced by specialised salivary glands.\nNeurotoxic: Acts like curare at neuromuscular transmission, causing weakness and paralysis. 🔥 KMC - 2024\nVasculotoxic: Damages tissues and blood vessels, causing coagulation disorders.\nMyotoxic: Causes muscle injury, pain and myoglobinuria.\nClinical Features\nBite\tFeatures\nCobra\tPtosis (usually the first sign), respiratory paralysis\nKrait\tNeurotoxic; bite mark often invisible; abdominal pain (mimics appendicitis) 🔥 SMC - 2023\nViper\tSevere local swelling, bleeding gums, haematuria, renal failure 🔥 NWSM - 2026; RMC - 2023\nSea snake\tMuscle pain, myoglobinuria (brown or cola-coloured urine), hyperkalaemia then cardiac arrest\nTreatment\nFirst aid: Immobilise the limb; do not cut or suck. 🔥 GMC - 2025\nAntidote: Polyvalent anti-snake venom (ASV).\nPostmortem Findings\nLocal: Swelling and haemorrhage at the bite site. 🔥 GMC - 2026\nGeneral: Froth from mouth and nose; pulmonary and cerebral oedema; bleeding from the wound and body orifices.\nMedicolegal Importance\nManner of Poisoning: Usually accidental; occasionally homicidal or suicidal."},{"title":"2. Scorpions","section":false,"body":"Mechanism of Action\nVenom: Neurotoxic and haemotoxic; the red scorpion's venom is cardiotoxic.\nClinical Features\nLocal: Intense burning pain at the sting site.\nSystemic scorpion toxicity: Sweating, salivation, vomiting, priapism, cardiovascular instability and pulmonary oedema, especially in children. 🔥 KMC - 2024\nAutonomic Storm: Scorpion envenomation causes sweating, salivation, vomiting and priapism.\nTreatment\nLocal block: At the sting site.\nPrazosin (alpha-blocker): For pulmonary oedema and hypertension."},{"title":"3. Cantharides (Spanish Fly / Blister Beetle)","section":false,"body":"Active Principle\nSpanish fly: Blister beetle containing cantharidin. 🔥 KMC - 2024\nClinical Features\nPriapism: Painful, persistent erection.\nUrinary: Strangury (painful drop-by-drop urine), haematuria.\nPostmortem Findings\nStomach: Shiny green particles (elytra).\nMedicolegal Importance\nAphrodisiac (\"love potion\")."},{"title":"🎯 TOP MCQ POINTERS","section":false,"body":"Snake identification — pupil clue: Both non-venomous snakes and venomous elapids have round pupils. 🔥 SMC - 2023\nSea snakes: Myotoxic; Small head, flat tail; short, fixed fangs 🔥 KIMS - 2022\nIdentification and Classification: Least poisonous by fatal dose of dried venom: Russell's viper (large fatal dose); krait is the most potent. 🔥 SMC - 2023\nNeurotoxic snake venom: Disrupts neuromuscular transmission → weakness and paralysis. 🔥 KMC - 2024\nSnakes (Ophidia) — krait: Neurotoxic; bite mark often invisible; abdominal pain (mimics appendicitis) 🔥 SMC - 2023\nSnakes (Ophidia) — viper: Severe local swelling, bleeding gums, haematuria, renal failure 🔥 NWSM - 2026; RMC - 2023\nSnakes (Ophidia) — first aid: Immobilise the limb; do not cut or suck. 🔥 GMC - 2025\nSnakebite autopsy finding — Swelling and haemorrhage at the bite site. 🔥 GMC - 2026\nSystemic scorpion toxicity: Sweating, salivation, vomiting, priapism, cardiovascular instability and pulmonary oedema, especially in children. 🔥 KMC - 2024\nSpanish fly — active principle: Blister beetle containing cantharidin. 🔥 KMC - 2024"},{"title":"MECHANICAL IRRITANT — POWDERED GLASS","section":true,"body":"KMU LOs: Describe the mechanism, clinical features, treatment, postmortem findings and medicolegal importance of powdered-glass poisoning (Block K LOs 295, 297)\n\n\nMechanism of Action\nMechanism: Sharp glass particles irritate and lacerate the gastrointestinal tract. 🔥 GMC - 2025\n\nClinical Features\nMouth and throat: Feeling of \"grittiness\" in the teeth, throat pain.\nGastrointestinal: Burning abdominal pain, vomiting, bloody stool.\nComplications: Ulcers, haemorrhage and perforation of the gut.\nTreatment\nBulky food (bananas, bread, boiled rice) to enclose the particles and protect the mucosa. 🔥 WMC - 2025\nPurgatives to speed expulsion, provided there is no perforation.\nSharp glass ingestion: Symptomatic cases need urgent assessment and endoscopy for accessible fragments. 🔥 KMC - 2023\nSymptomatic Glass Ingestion: Urgent endoscopy enables assessment and removal of sharp fragments.\n\nPostmortem Findings\nGastrointestinal tract: Inflammation, erosions, ulceration, haemorrhage and perforation; glass pieces found in the gut.\nAutopsy Clue: Sharp glass fragments embedded in eroded gastrointestinal mucosa. 🔥 GMC - 2026\n\nMedicolegal Importance\nHomicide: Rare, historical.\nSuicide: Used by prisoners. 🔥 WMC - 2025\nInfanticide."},{"title":"🎯 TOP MCQ POINTERS","section":false,"body":"Powdered glass — mechanism: Sharp glass particles irritate and lacerate the gastrointestinal tract. 🔥 GMC - 2025\nBulky food in powdered-glass ingestion — (bananas, bread, boiled rice) to enclose the particles and protect the mucosa. 🔥 WMC - 2025\nSharp glass ingestion — treatment: Symptomatic cases need urgent assessment and endoscopy for accessible fragments. 🔥 KMC - 2023\nPowdered glass — autopsy clue: Sharp glass fragments embedded in eroded gastrointestinal mucosa. 🔥 GMC - 2026\nPowdered glass used for suicide by — prisoners. 🔥 WMC - 2025"},{"title":"ABDOMINAL INJURIES","section":true,"body":"KMU LOs: Describe mechanisms and characteristic findings of abdominal injuries, especially injuries to the spleen and liver (Block K LOs 372)"},{"title":"1. Mechanisms of Abdominal Injury","section":false,"body":"Blunt trauma: Compression, crushing or deceleration injury.\nPenetrating trauma: Stab wounds and gunshot wounds. 🔥 AMC - 2023\nUnstable penetrating trauma: Immediate resuscitation and surgical exploration address life-threatening intra-abdominal bleeding. 🔥 KMU\nKicks and stamps: Can rupture the liver, spleen, pancreas and intestine, causing internal haemorrhage and peritonitis."},{"title":"2. Splenic Injuries","section":false,"body":"Frequency: The most common internal organ ruptured in blunt abdominal trauma.\nMechanism: Rotational and shearing forces can tear the spleen from its vascular pedicle at the hilum. 🔥 KMU\nSplenic laceration: Blunt trauma tears the capsule and parenchyma, causing intraperitoneal bleeding. 🔥 GMC - 2026\nSplenic Laceration: Blunt trauma tears the capsule and parenchyma, causing intraperitoneal haemorrhage.\nPredisposing Factor: Splenomegaly from malaria, typhoid or leukaemia increases the risk of rupture, even after minor trauma. 🔥 KMU\nKehr sign: Splenic trauma produces left shoulder pain and hyperaesthesia. 🔥 KMU ×2\nPost-splenectomy: Platelet counts rise transiently because splenic sequestration decreases. 🔥 KMU ×3\nOpen splenectomy: Left basal atelectasis is a common early postoperative complication. 🔥 WMC - 2023\nSplenic examination: The normal spleen is impalpable; massive enlargement reaches the right iliac fossa.\nSplenectomy indications: Trauma, abscess and selected haematological conditions; malaria receives disease-specific treatment. 🔥 KMU\nAccessory spleen: Most frequently lies at the splenic hilum. 🔥 KMU ×2\nSplenic abscess: Antibiotics with percutaneous image-guided drainage; splenectomy for complex disease or when drainage is unavailable. 🔥 KMU\nDelayed rupture: A subcapsular haematoma forms and ruptures days later.\nFatal complication: Splenic rupture causes hypovolaemic shock from concealed internal haemorrhage. 🔥 GMC - 2025\nFatal Splenic Rupture: Intraperitoneal haemorrhage causes hypovolaemic shock."},{"title":"3. Liver Injuries","section":false,"body":"Frequency: The 2nd most common organ injured.\nSite: Often the right lobe. 🔥 RMC - 2023\nLiver trauma: Contrast CT assesses stable patients; unstable patients require emergency resuscitation and exploration. 🔥 KMU\nTrauma complications: ARDS is systemic; liver haemorrhage and bile leakage are local complications. 🔥 KMU\nMechanism: Crushed against the vertebrae or ribs; steering-wheel impact in road traffic collisions."},{"title":"4. Stomach and Intestinal Injuries","section":false,"body":"Rupture: More likely if the organ is distended (full meal) at the time of impact.\nDuodenal intramural haematoma: Stable patients receive observation and gastrointestinal decompression. 🔥 KMU\nImmersion Blast: Shock waves from underwater explosions cause intestinal perforation and haemorrhage."},{"title":"5. Medicolegal Importance","section":false,"body":"Delayed splenic rupture: Links a death to an earlier assault.\nTraumatic asphyxia: Compression of the chest or abdomen prevents respiratory movement and venous return.\nMasque ecchymotique: Cyanosis and petechiae of the face and neck.\nTypical case: Buried under debris, with petechiae and engorged veins."},{"title":"🎯 TOP MCQ POINTERS","section":false,"body":"Penetrating abdominal trauma: Stab wounds and gunshot wounds. 🔥 AMC - 2023\nUnstable penetrating abdominal trauma: Immediate resuscitation and surgical exploration address life-threatening intra-abdominal bleeding. 🔥 KMU\nSplenic Injuries — mechanism: Rotational and shearing forces can tear the spleen from its vascular pedicle at the hilum. 🔥 KMU\nSplenic laceration: Blunt trauma tears the capsule and parenchyma, causing intraperitoneal bleeding. 🔥 GMC - 2026\nSplenic Injuries — predisposing factor: Splenomegaly from malaria, typhoid or leukaemia increases the risk of rupture, even after minor trauma. 🔥 KMU\nKehr sign: Splenic trauma produces left shoulder pain and hyperaesthesia. 🔥 KMU ×2\nSplenic Injuries — post-splenectomy: Platelet counts rise transiently because splenic sequestration decreases. 🔥 KMU ×3\nSplenic Injuries — open splenectomy: Left basal atelectasis is a common early postoperative complication. 🔥 WMC - 2023\nSplenic examination: The normal spleen is impalpable; massive enlargement reaches the right iliac fossa. 🔥 KMU\nSplenic Injuries — splenectomy indications: Trauma, abscess and selected haematological conditions; malaria receives disease-specific treatment. 🔥 KMU\nAccessory spleen: Most frequently lies at the splenic hilum. 🔥 KMU ×2\nSplenic abscess: Antibiotics plus splenectomy provide definitive source control for complex disease. 🔥 KMU\nSplenic rupture — fatal complication: Splenic rupture causes hypovolaemic shock from concealed internal haemorrhage. 🔥 GMC - 2025\nLiver Injuries — site: Often the right lobe. 🔥 RMC - 2023\nLiver trauma: Contrast CT assesses stable patients; unstable patients require emergency resuscitation and exploration. 🔥 KMU\nLiver trauma complications: ARDS is systemic; liver haemorrhage and bile leakage are local complications. 🔥 KMU\nDuodenal intramural haematoma: Stable patients receive observation and gastrointestinal decompression. 🔥 KMU\nTraumatic asphyxia after burial under debris: Petechiae and venous engorgement. 🔥 NWSM - 2025"},{"title":"FATAL DOSES, FATAL PERIODS AND KEY COMPARISONS","section":true,"body":"KMU LOs: Recall the fatal doses and periods of major poisons and compare their characteristic forensic findings (Block K LOs 94, 98, 108, 112, 116, 292, 300, 308)"},{"title":"1. Fatal Doses and Periods","section":false,"body":"A. Milligram-Dose Poisons\nPoison\tFatal Dose\tFatal Period\nNicotine\t60–100 mg\tMinutes\nPhosphorus\t120 mg\t20–24 hours\nArsenic\t120–200 mg\t12–48 hours\nCyanide (HCN)\t50 mg\t1–20 minutes\nPotassium cyanide (KCN)\t200–300 mg\tApproximately 30 minutes\nCantharidin\t10–60 mg\t24 hours\nStrychnine\t15–50 mg\t1–2 hours\nB. Gram- and Millilitre-Dose Poisons\nPoison\tFatal Dose\tFatal Period\nThallium\tApproximately 1 g\t2–3 days\nIodine\t2–4 g\t24 hours\nCarbolic acid (phenol)\t10–15 g\t3–4 hours\nSulphuric acid\t10–15 mL\t12–24 hours\nNitric acid\t15–20 mL\t3–24 hours\nHydrochloric acid\t5–18 mL\t24–30 hours\nOxalic acid\t15–20 g\t1–2 hours (shock)\nCopper sulphate\tAbout 30 g\t12–24 hours\nLead acetate\t20 g\tUsually chronic\nAbsolute alcohol\t150–250 mL\t12–24 hours\nMethyl alcohol\t60–200 mL\tNot specified\nMethanol Antidote: Ethanol competitively inhibits alcohol dehydrogenase, preventing toxic metabolite formation. 🔥 GMC - 2023\nC. Vegetable Seed Poisons\nPoison\tFatal Dose\tActive Principle\nAbrus precatorius\t1–2 seeds (crushed)\tAbrin\nCroton tiglium\t4 seeds (or 20 drops of oil)\tCrotin\nCastor (Ricinus)\tApproximately 10 seeds\tRicin\nDhatura\tApproximately 100 seeds\tHyoscine\nCapsicum\tNo specific seed count\tCapsaicin\nAnticholinergic plants: Dhatura (hyoscine) and Atropa belladonna (atropine) cause mydriasis, dry skin and delirium. 🔥 GMC - 2023; GMC - 2025; PIMC - 2025"},{"title":"2. Vegetable and Animal Poisons: Key Features","section":false,"body":"Poison\tActive Principle\tCharacteristic Finding\tMedicolegal Association\nRicinus (castor)\tRicin\tDiarrhoea\tAccidental poisoning\nCroton\tCrotin\tBlisters\tDrastic purgative\nAbrus (rati)\tAbrin\tViper-like bite\tCattle poisoning\nSemecarpus (marking nut)\tSemecarpol\tArtificial bruise\tFalse injury claims 🔥 NWSM - 2023; KMU\nSnakes\tVenom\tNeurotoxic or haemotoxic effects\tAccidental poisoning\nCantharides\tCantharidin\tPriapism\tAphrodisiac\nPoison hemlock: Conium maculatum contains coniine and was used to execute Socrates. 🔥 AMC - 2023\nSnake Venom Types\nVenom Type\tSnake\tCharacteristic Finding\nNeurotoxic\tCobra, krait\tPtosis\nHaemotoxic\tViper\tHaematuria\nMyotoxic\tSea snake\tMyoglobinuria\nCobra dry venom: Classical estimated fatal dose is 15 mg. 🔥 SMC - 2023"},{"title":"3. High-Yield Comparisons","section":false,"body":"High-Yield Distinctions\nFastest-Acting Fatal Poison: Hydrocyanic acid; inhalation acts almost instantly, ingestion within minutes.\nSmallest Fatal Dose Among Vegetable Seed Poisons: Abrus precatorius (1 crushed seed).\nSmallest Fatal Dose Among Mineral Poisons: Arsenic (approximately 0.1 g).\nMost Common Vitriolage Agent: Sulphuric acid (10–15 mL).\nCommon Rural Suicide Poisons: Organophosphates and aluminium phosphide (wheat pills).\nOther poisons: Iron—desferrioxamine; TEPP—organophosphorus pesticide; nerve agents—pralidoxime. 🔥 KMU; NWSM - 2023; AMC - 2023\nMethanol poisoning: Ethanol competitively inhibits alcohol dehydrogenase when fomepizole is unavailable.\nSalicylate toxicity: Intravenous sodium bicarbonate alkalinises serum and urine to enhance elimination. 🔥 GMC - 2026\nSevere salicylate poisoning: Haemodialysis treats significant acidosis, confusion or renal failure. 🔥 GMC - 2026\nCharacteristic Forensic Clues\nForensic Clue\tIdentification\nArtificial bruise\tJuice of marking nut (Semecarpus) or Calotropis\nArtificial vs true bruise\tArtificial has blisters, intense itching and a chemical in the fluid, with no colour-change pattern\nViper-bite mimic\tInjection of Abrus paste (sui)\nVitriolage\tThrown corrosive (acid or marking-nut juice)\nPriapism\tCantharides (Spanish fly)\nDrastic purgative\tCroton seeds\nYellow vomit and watery stool\tColocynth (Citrullus colocynthis) 🔥 NWSM - 2022; KMU\nFatal dose 4 seeds\tCroton\nTreatment for swallowed glass\tBulky food (bananas, rice)"},{"title":"🎯 TOP MCQ POINTERS","section":false,"body":"Methanol antidote: Ethanol competitively inhibits alcohol dehydrogenase, preventing toxic metabolite formation. 🔥 GMC - 2023\nAnticholinergic plants: Dhatura (hyoscine) and Atropa belladonna (atropine) cause mydriasis, dry skin and delirium. 🔥 GMC - 2023; GMC - 2025\nSemecarpus (marking nut): Semecarpol; Artificial bruise; False injury claims 🔥 NWSM - 2023; KMU\nPoison hemlock: Conium maculatum contains coniine and was used to execute Socrates. 🔥 AMC - 2023\nCobra dry venom: Classical estimated fatal dose is 15 mg. 🔥 SMC - 2023\nPoisons — identification and antidotes: Iron—desferrioxamine; TEPP—organophosphorus pesticide; nerve agents—pralidoxime. 🔥 KMU; NWSM - 2023; AMC - 2023\nSalicylate toxicity: Intravenous sodium bicarbonate alkalinises serum and urine to enhance elimination. 🔥 GMC - 2026\nSevere salicylate poisoning: Haemodialysis treats significant acidosis, confusion or renal failure. 🔥 GMC - 2026\nCharacteristic clue to colocynth poisoning: Yellow vomit and watery stool — Colocynth (Citrullus colocynthis) 🔥 NWSM - 2022; KMU"},{"title":"ADDITIONAL TOP MCQ POINTERS","section":true,"body":"About this section: These facts come from past-paper MCQs that could not be tagged under the topics above because they fall outside the syllabus, but they were asked in past papers."},{"title":"🎯 TOP MCQ POINTERS","section":false,"body":"Hexavalent Chromium: Industrial exposure causes corrosive gastroenteritis, shock and metabolic acidosis. 🔥 KMC - 2024\nBarium Carbonate: Rodenticide causing severe hypokalaemia, flaccid paralysis and ventricular arrhythmias. 🔥 GMC - 2023\nLAD occlusion: Causes anterior left ventricular and anterior septal infarction. 🔥 NWSM - 2025\nAcquired haemolysis: Autoimmune haemolytic anaemia differs from inherited spherocytosis, thalassaemia and G6PD deficiency. 🔥 KMU\nConfabulation: Unintentional fabricated memories fill gaps in recollection. 🔥 NWSM - 2025\nAlternating current: Sustained muscular tetany prevents release from an electrical source. 🔥 NWSM - 2025\nManual strangulation: Fingernail abrasions and hyoid fractures indicate throttling. 🔥 NWSM - 2025\nLigature strangulation: A low, horizontal neck furrow distinguishes it from hanging. 🔥 NWSM - 2025\nElectrical death: Ventricular fibrillation occurs even without visible electrical burns. 🔥 NWSM - 2025\nChoking: Laryngeal foreign bodies cause sudden fatal airway obstruction. 🔥 NWSM - 2025\nAntemortem fire exposure: Airway soot and elevated carboxyhaemoglobin establish smoke inhalation during life. 🔥 NWSM - 2025\nGagging: Forced material obstructing the mouth produces mechanical asphyxia. 🔥 NWSM - 2025\nReflex cardiac inhibition: Vagal overactivity causes sudden bradycardia or asystole. 🔥 NWSM - 2025\nHigh-voltage injury: Deep vascular injury and spasm cause delayed tissue necrosis. 🔥 NWSM - 2025\nAcute coronary occlusion: Ventricular fibrillation causes sudden arrhythmic death. 🔥 NWSM - 2025"}];
+let index=0,theme=localStorage.getItem('forensic-theme')||'light';
+const done=new Set(JSON.parse(localStorage.getItem('forensic-done')||'[]'));
+const $=id=>document.getElementById(id);
+document.body.dataset.theme=theme;
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function formatBody(body){return body.split(/\n/).map(line=>{let t=line.trim();if(!t)return '';if(/^🔥|^🎯|^🎯/.test(t))return '<p class="fire">'+safe(t)+'</p>';if(/^[A-Z][A-Za-z ()/'’&-]{2,65}$/.test(t)&&!t.includes(':'))return '<div class="sub">'+safe(t)+'</div>';if(/^[A-Za-z][^:]{1,45}:\s/.test(t)){let p=t.indexOf(':');return '<p class="plain"><strong>'+safe(t.slice(0,p+1))+'</strong>'+safe(t.slice(p+1))+'</p>';}if(/^[-•]/.test(t))return '<p class="bullet">'+safe(t.replace(/^[-•]\s*/,''))+'</p>';return '<p class="plain">'+safe(t)+'</p>';}).join('');}
+function render(){let s=slides[index];$('heading').textContent=s.title;$('content').innerHTML=formatBody(s.body);$('counter').textContent=(index+1)+' / '+slides.length+' slides · '+done.size+' completed';$('progress').style.width=(done.size/slides.length*100)+'%';$('mark').textContent=done.has(index)?'✓ Completed':'Mark done';$('mark').classList.toggle('done',done.has(index));$('prev').disabled=index===0;$('next').disabled=index===slides.length-1;document.querySelectorAll('.navitem').forEach((n,i)=>n.classList.toggle('active',i===index));}
+function buildNav(filter=''){ $('nav').innerHTML='';let visible=0;slides.forEach((s,i)=>{if(!s.title.toLowerCase().includes(filter.toLowerCase())&&!s.body.toLowerCase().includes(filter.toLowerCase()))return;visible++;let b=document.createElement('button');b.className='navitem';b.innerHTML='<span class="num">'+String(i+1).padStart(2,'0')+'</span>'+safe(s.title)+(done.has(i)?' <span style="float:right">✓</span>':'');b.onclick=()=>{index=i;render();if(innerWidth<760)$('sidebar').classList.add('hidden')};$('nav').appendChild(b)});$('count').textContent=visible+' topics';}
+function move(d){index=Math.max(0,Math.min(slides.length-1,index+d));render();}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('mark').onclick=()=>{done.has(index)?done.delete(index):done.add(index);localStorage.setItem('forensic-done',JSON.stringify([...done]));buildNav($('search').value);render();};
+$('toggleSide').onclick=()=>$('sidebar').classList.toggle('hidden');$('search').oninput=e=>buildNav(e.target.value);
+$('themeBtn').onclick=()=>{let ts=['light','dark','neon'];theme=ts[(ts.indexOf(theme)+1)%ts.length];document.body.dataset.theme=theme;localStorage.setItem('forensic-theme',theme);$('themeBtn').textContent='Theme: '+theme[0].toUpperCase()+theme.slice(1)};
+$('themeBtn').textContent='Theme: '+theme[0].toUpperCase()+theme.slice(1);
+$('fullBtn').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();move(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();move(-1)}if(e.key.toLowerCase()==='s')$('sidebar').classList.toggle('hidden');if(e.key.toLowerCase()==='f')$('fullBtn').click();if(e.key.toLowerCase()==='m')$('mark').click()});
+buildNav();render();
+</script></body></html>
